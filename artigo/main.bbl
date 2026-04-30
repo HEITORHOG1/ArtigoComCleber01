@@ -81,6 +81,37 @@
       \field{type}{Technical Report}
       \field{year}{2019}
     \endentry
+    \entry{abraman2024national}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=b39fb74d0c08b267fe8730d14175efc8}{%
+           family={{ABRAMAN}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Associação Brasileira de Manutenção e Gestão de Ativos}%
+      }
+      \list{location}{1}{%
+        {Rio de Janeiro}%
+      }
+      \strng{namehash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{fullhash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{fullhashraw}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{bibnamehash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{authorbibnamehash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{authornamehash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{authorfullhash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{authorfullhashraw}{b39fb74d0c08b267fe8730d14175efc8}
+      \field{extraname}{3}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Documento Nacional de Manutenção}
+      \field{type}{Technical Report}
+      \field{year}{2024}
+    \endentry
     \entry{bataineh2019sequential}{article}{}{}
       \name{author}{4}{}{%
         {{hash=4b33a73a145250c161cdd3820fca1b01}{%
@@ -128,6 +159,35 @@
       \verb{doi}
       \verb 10.1108/JQME-07-2017-0045
       \endverb
+    \endentry
+    \entry{ccps2018bowties}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=8576558cceb3322d500bdb3897386cc4}{%
+           family={{Center for Chemical Process Safety (CCPS)}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Hoboken, NJ}%
+      }
+      \list{publisher}{1}{%
+        {Wiley/AIChE}%
+      }
+      \strng{namehash}{8576558cceb3322d500bdb3897386cc4}
+      \strng{fullhash}{8576558cceb3322d500bdb3897386cc4}
+      \strng{fullhashraw}{8576558cceb3322d500bdb3897386cc4}
+      \strng{bibnamehash}{8576558cceb3322d500bdb3897386cc4}
+      \strng{authorbibnamehash}{8576558cceb3322d500bdb3897386cc4}
+      \strng{authornamehash}{8576558cceb3322d500bdb3897386cc4}
+      \strng{authorfullhash}{8576558cceb3322d500bdb3897386cc4}
+      \strng{authorfullhashraw}{8576558cceb3322d500bdb3897386cc4}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Bow Ties in Risk Management: A Concept Book for Process Safety}
+      \field{year}{2018}
     \endentry
     \entry{chemweno2015development}{article}{}{}
       \true{moreauthor}
@@ -238,6 +298,37 @@
       \field{title}{Maintenance and Reliability Best Practices}
       \field{year}{2020}
     \endentry
+    \entry{iso17776}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=7058e4bd76f877c52b621c942b30613c}{%
+           family={{International Organization for Standardization}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {ISO}%
+      }
+      \list{location}{1}{%
+        {Geneva}%
+      }
+      \strng{namehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \strng{bibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorbibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authornamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{ISO 17776:2016}
+      \field{title}{Petroleum and natural gas industries --- Offshore production installations --- Major accident hazard management during the design of new installations}
+      \field{type}{International Standard}
+      \field{year}{2016}
+    \endentry
     \entry{labib1998worldclass}{article}{}{}
       \name{author}{1}{}{%
         {{hash=e8c1b352bfc2e50a0e64f3e99d06aa5a}{%
@@ -270,6 +361,37 @@
       \verb{doi}
       \verb 10.1108/13552519810207470
       \endverb
+    \endentry
+    \entry{landsberger1958hawthorne}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=6ec9a29ceafa764512ed2eb977d11aa2}{%
+           family={Landsberger},
+           familyi={L\bibinitperiod},
+           given={Henry\bibnamedelima A.},
+           giveni={H\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Ithaca, NY}%
+      }
+      \list{publisher}{1}{%
+        {Cornell University}%
+      }
+      \strng{namehash}{6ec9a29ceafa764512ed2eb977d11aa2}
+      \strng{fullhash}{6ec9a29ceafa764512ed2eb977d11aa2}
+      \strng{fullhashraw}{6ec9a29ceafa764512ed2eb977d11aa2}
+      \strng{bibnamehash}{6ec9a29ceafa764512ed2eb977d11aa2}
+      \strng{authorbibnamehash}{6ec9a29ceafa764512ed2eb977d11aa2}
+      \strng{authornamehash}{6ec9a29ceafa764512ed2eb977d11aa2}
+      \strng{authorfullhash}{6ec9a29ceafa764512ed2eb977d11aa2}
+      \strng{authorfullhashraw}{6ec9a29ceafa764512ed2eb977d11aa2}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Hawthorne Revisited: Management and the Worker, Its Critics, and Developments in Human Relations in Industry}
+      \field{year}{1958}
     \endentry
     \entry{macchi2013maintenance}{article}{}{}
       \name{author}{2}{}{%
@@ -384,6 +506,38 @@
       \verb{doi}
       \verb 10.1080/09537287.2018.1542175
       \endverb
+    \endentry
+    \entry{palmer2012maintenance}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=2d9d2cdfc8c791e6ae66e5c6b654e1c8}{%
+           family={Palmer},
+           familyi={P\bibinitperiod},
+           given={Doc},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {McGraw-Hill}%
+      }
+      \strng{namehash}{2d9d2cdfc8c791e6ae66e5c6b654e1c8}
+      \strng{fullhash}{2d9d2cdfc8c791e6ae66e5c6b654e1c8}
+      \strng{fullhashraw}{2d9d2cdfc8c791e6ae66e5c6b654e1c8}
+      \strng{bibnamehash}{2d9d2cdfc8c791e6ae66e5c6b654e1c8}
+      \strng{authorbibnamehash}{2d9d2cdfc8c791e6ae66e5c6b654e1c8}
+      \strng{authornamehash}{2d9d2cdfc8c791e6ae66e5c6b654e1c8}
+      \strng{authorfullhash}{2d9d2cdfc8c791e6ae66e5c6b654e1c8}
+      \strng{authorfullhashraw}{2d9d2cdfc8c791e6ae66e5c6b654e1c8}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{3}
+      \field{title}{Maintenance Planning and Scheduling Handbook}
+      \field{year}{2012}
     \endentry
     \entry{salonen2021practices}{article}{}{}
       \name{author}{2}{}{%

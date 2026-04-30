@@ -2412,52 +2412,78 @@
     <bcf:citekey order="35" intorder="1">cholasuke2004status</bcf:citekey>
     <bcf:citekey order="36" intorder="1">abraman2019national</bcf:citekey>
     <bcf:citekey order="36" intorder="2">abraman2017situation</bcf:citekey>
+    <bcf:citekey order="36" intorder="3">abraman2024national</bcf:citekey>
     <bcf:citekey order="37" intorder="1">abraman2017situation</bcf:citekey>
     <bcf:citekey order="37" intorder="2">abraman2019national</bcf:citekey>
-    <bcf:citekey order="38" intorder="1">chemweno2015development</bcf:citekey>
-    <bcf:citekey order="39" intorder="1">chemweno2015development</bcf:citekey>
-    <bcf:citekey order="40" intorder="1">bataineh2019sequential</bcf:citekey>
-    <bcf:citekey order="41" intorder="1">bataineh2019sequential</bcf:citekey>
-    <bcf:citekey order="42" intorder="1">macchi2013maintenance</bcf:citekey>
-    <bcf:citekey order="42" intorder="2">tortora2025assessment</bcf:citekey>
-    <bcf:citekey order="43" intorder="1">yin2018case</bcf:citekey>
-    <bcf:citekey order="44" intorder="1">yin2018case</bcf:citekey>
-    <bcf:citekey order="45" intorder="1">yin2018case</bcf:citekey>
-    <bcf:citekey order="46" intorder="1">salonen2021practices</bcf:citekey>
-    <bcf:citekey order="47" intorder="1">salonen2021practices</bcf:citekey>
-    <bcf:citekey order="48" intorder="1">wireman2003benchmarking</bcf:citekey>
-    <bcf:citekey order="49" intorder="1">wireman2003benchmarking</bcf:citekey>
-    <bcf:citekey order="50" intorder="1">wireman2003benchmarking</bcf:citekey>
+    <bcf:citekey order="37" intorder="3">abraman2024national</bcf:citekey>
+    <bcf:citekey order="38" intorder="1">abraman2024national</bcf:citekey>
+    <bcf:citekey order="39" intorder="1">iso17776</bcf:citekey>
+    <bcf:citekey order="39" intorder="2">ccps2018bowties</bcf:citekey>
+    <bcf:citekey order="40" intorder="1">ccps2018bowties</bcf:citekey>
+    <bcf:citekey order="41" intorder="1">chemweno2015development</bcf:citekey>
+    <bcf:citekey order="42" intorder="1">chemweno2015development</bcf:citekey>
+    <bcf:citekey order="43" intorder="1">bataineh2019sequential</bcf:citekey>
+    <bcf:citekey order="44" intorder="1">bataineh2019sequential</bcf:citekey>
+    <bcf:citekey order="45" intorder="1">macchi2013maintenance</bcf:citekey>
+    <bcf:citekey order="45" intorder="2">tortora2025assessment</bcf:citekey>
+    <bcf:citekey order="46" intorder="1">yin2018case</bcf:citekey>
+    <bcf:citekey order="47" intorder="1">yin2018case</bcf:citekey>
+    <bcf:citekey order="48" intorder="1">yin2018case</bcf:citekey>
+    <bcf:citekey order="49" intorder="1">salonen2021practices</bcf:citekey>
+    <bcf:citekey order="50" intorder="1">salonen2021practices</bcf:citekey>
     <bcf:citekey order="51" intorder="1">wireman2003benchmarking</bcf:citekey>
     <bcf:citekey order="52" intorder="1">wireman2003benchmarking</bcf:citekey>
     <bcf:citekey order="53" intorder="1">wireman2003benchmarking</bcf:citekey>
-    <bcf:citekey order="54" intorder="1">oliveira2019development</bcf:citekey>
+    <bcf:citekey order="54" intorder="1">wireman2003benchmarking</bcf:citekey>
     <bcf:citekey order="55" intorder="1">wireman2003benchmarking</bcf:citekey>
     <bcf:citekey order="56" intorder="1">wireman2003benchmarking</bcf:citekey>
-    <bcf:citekey order="57" intorder="1">wireman2003benchmarking</bcf:citekey>
+    <bcf:citekey order="57" intorder="1">oliveira2019development</bcf:citekey>
     <bcf:citekey order="58" intorder="1">wireman2003benchmarking</bcf:citekey>
-    <bcf:citekey order="59" intorder="1">salonen2021practices</bcf:citekey>
-    <bcf:citekey order="60" intorder="1">salonen2021practices</bcf:citekey>
-    <bcf:citekey order="61" intorder="1">bataineh2019sequential</bcf:citekey>
-    <bcf:citekey order="62" intorder="1">bataineh2019sequential</bcf:citekey>
-    <bcf:citekey order="63" intorder="1">bataineh2019sequential</bcf:citekey>
-    <bcf:citekey order="64" intorder="1">bataineh2019sequential</bcf:citekey>
-    <bcf:citekey order="65" intorder="1">macchi2013maintenance</bcf:citekey>
-    <bcf:citekey order="66" intorder="1">macchi2013maintenance</bcf:citekey>
-    <bcf:citekey order="67" intorder="1">oliveira2019development</bcf:citekey>
-    <bcf:citekey order="68" intorder="1">oliveira2019development</bcf:citekey>
-    <bcf:citekey order="69" intorder="1">tortora2025assessment</bcf:citekey>
-    <bcf:citekey order="70" intorder="1">tortora2025assessment</bcf:citekey>
-    <bcf:citekey order="71" intorder="1">salonen2021practices</bcf:citekey>
-    <bcf:citekey order="72" intorder="1">salonen2021practices</bcf:citekey>
-    <bcf:citekey order="73" intorder="1">oliveira2019development</bcf:citekey>
-    <bcf:citekey order="74" intorder="1">wireman2003benchmarking</bcf:citekey>
-    <bcf:citekey order="75" intorder="1">yin2018case</bcf:citekey>
-    <bcf:citekey order="76" intorder="1">yin2018case</bcf:citekey>
-    <bcf:citekey order="77" intorder="1">macchi2013maintenance</bcf:citekey>
-    <bcf:citekey order="78" intorder="1">macchi2013maintenance</bcf:citekey>
-    <bcf:citekey order="79" intorder="1">tortora2025assessment</bcf:citekey>
-    <bcf:citekey order="80" intorder="1">tortora2025assessment</bcf:citekey>
+    <bcf:citekey order="59" intorder="1">wireman2003benchmarking</bcf:citekey>
+    <bcf:citekey order="60" intorder="1">wireman2003benchmarking</bcf:citekey>
+    <bcf:citekey order="61" intorder="1">wireman2003benchmarking</bcf:citekey>
+    <bcf:citekey order="62" intorder="1">wireman2003benchmarking</bcf:citekey>
+    <bcf:citekey order="63" intorder="1">wireman2003benchmarking</bcf:citekey>
+    <bcf:citekey order="64" intorder="1">salonen2021practices</bcf:citekey>
+    <bcf:citekey order="65" intorder="1">salonen2021practices</bcf:citekey>
+    <bcf:citekey order="66" intorder="1">bataineh2019sequential</bcf:citekey>
+    <bcf:citekey order="67" intorder="1">bataineh2019sequential</bcf:citekey>
+    <bcf:citekey order="68" intorder="1">bataineh2019sequential</bcf:citekey>
+    <bcf:citekey order="69" intorder="1">bataineh2019sequential</bcf:citekey>
+    <bcf:citekey order="70" intorder="1">gulati2020maintenance</bcf:citekey>
+    <bcf:citekey order="71" intorder="1">gulati2020maintenance</bcf:citekey>
+    <bcf:citekey order="72" intorder="1">wireman2003benchmarking</bcf:citekey>
+    <bcf:citekey order="73" intorder="1">wireman2003benchmarking</bcf:citekey>
+    <bcf:citekey order="74" intorder="1">palmer2012maintenance</bcf:citekey>
+    <bcf:citekey order="75" intorder="1">palmer2012maintenance</bcf:citekey>
+    <bcf:citekey order="76" intorder="1">abraman2019national</bcf:citekey>
+    <bcf:citekey order="77" intorder="1">abraman2019national</bcf:citekey>
+    <bcf:citekey order="94" intorder="1">gulati2020maintenance</bcf:citekey>
+    <bcf:citekey order="95" intorder="1">gulati2020maintenance</bcf:citekey>
+    <bcf:citekey order="96" intorder="1">wireman2003benchmarking</bcf:citekey>
+    <bcf:citekey order="97" intorder="1">wireman2003benchmarking</bcf:citekey>
+    <bcf:citekey order="98" intorder="1">palmer2012maintenance</bcf:citekey>
+    <bcf:citekey order="99" intorder="1">palmer2012maintenance</bcf:citekey>
+    <bcf:citekey order="100" intorder="1">abraman2019national</bcf:citekey>
+    <bcf:citekey order="101" intorder="1">abraman2019national</bcf:citekey>
+    <bcf:citekey order="102" intorder="1">macchi2013maintenance</bcf:citekey>
+    <bcf:citekey order="103" intorder="1">macchi2013maintenance</bcf:citekey>
+    <bcf:citekey order="104" intorder="1">oliveira2019development</bcf:citekey>
+    <bcf:citekey order="105" intorder="1">oliveira2019development</bcf:citekey>
+    <bcf:citekey order="106" intorder="1">tortora2025assessment</bcf:citekey>
+    <bcf:citekey order="107" intorder="1">tortora2025assessment</bcf:citekey>
+    <bcf:citekey order="108" intorder="1">salonen2021practices</bcf:citekey>
+    <bcf:citekey order="109" intorder="1">salonen2021practices</bcf:citekey>
+    <bcf:citekey order="110" intorder="1">oliveira2019development</bcf:citekey>
+    <bcf:citekey order="111" intorder="1">wireman2003benchmarking</bcf:citekey>
+    <bcf:citekey order="112" intorder="1">yin2018case</bcf:citekey>
+    <bcf:citekey order="113" intorder="1">yin2018case</bcf:citekey>
+    <bcf:citekey order="114" intorder="1">landsberger1958hawthorne</bcf:citekey>
+    <bcf:citekey order="115" intorder="1">oliveira2019development</bcf:citekey>
+    <bcf:citekey order="116" intorder="1">macchi2013maintenance</bcf:citekey>
+    <bcf:citekey order="117" intorder="1">macchi2013maintenance</bcf:citekey>
+    <bcf:citekey order="118" intorder="1">tortora2025assessment</bcf:citekey>
+    <bcf:citekey order="119" intorder="1">tortora2025assessment</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nyt">

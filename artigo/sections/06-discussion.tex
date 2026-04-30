@@ -9,7 +9,7 @@
 
 \textbf{RQ2.} \emph{What improvement potential is achievable through sequential implementation of the foundational lines?} The +31.68\,pp gain represents an improvement of 51\,\% in relative terms. The trajectory is monotonic and clearly partitioned by phase: the increments are largest at the bottom of the Pyramid (L1, L2) and smaller as foundational practices accumulate (L4), consistent with the diminishing-returns logic articulated in Section~\ref{sec:disc-diminishing}. Sequential implementation delivered both the magnitude of the gain and the diagnostic clarity that allowed each line's contribution to be isolated.
 
-\textbf{RQ3.} \emph{How can organisations attain world-class performance focused exclusively on fundamental practices?} The Bow-Tie--Pyramid framework developed in Section~\ref{sec:framework} provides the operational answer: by treating each foundational line as a preventive barrier against a specific threat, by sequencing the barriers in dependency order (L1 first, then L2, L3 and L4), and by activating mitigative barriers (protocol, metrics, maturity model) to contain residual risk on the consequence side. World-class performance, on this reading, is the outcome of a complete preventive barrier set rather than of any single advanced technique.
+\textbf{RQ3.} \emph{Can foundational maintenance practices alone, sequenced according to the Pyramid, bring equipment availability above the $\geq 85\,\%$ world-class threshold?} Yes, in the case organisation. The intervention reached 88.09\,\% at the end of Phase~2 (after L1 and L2) and 93.81\,\% at the end of Phase~4, both above the $\geq 85\,\%$ threshold of \textcite{wireman2003benchmarking}, with no technique from the intermediate (L5--L7) or advanced (L8--L10) blocks deployed during the observation window. The Bow-Tie--Pyramid framework developed in Section~\ref{sec:framework} explains the result structurally: each foundational line operates as a preventive barrier against a specific threat, the barriers are sequenced in dependency order (L1, then L2, L3 and L4), and mitigative barriers (protocol, metrics, maturity model) contain residual risk on the consequence side. World-class availability, on this reading, is the outcome of a complete preventive barrier set rather than of any single advanced technique. Generalisation of the magnitude of the gain to other settings is constrained by the single-case design (Section~\ref{sec:conc-limitations}).
 
 \textbf{RQ4.} \emph{How does the Bow-Tie framing make explicit the failure modes of simultaneous adoption?} The Bow-Tie barrier map identifies four distinct preventive controls (L1--L4), each intercepting a specific causal threat to programme outcomes. Simultaneous adoption distributes implementation effort across multiple barriers and across the consequence side at once, with two predictable failure modes. The first is barrier dilution: when resources are spread thinly, no single preventive barrier reaches the depth required to fully intercept its threat, leaving causal chains open even when every line is nominally active. The second is dependency violation: L2 cannot operate without the procedural data L1 produces, L3 cannot prioritise spares without L2's planning horizon, and L4 cannot generate reliability data without the L1--L3 infrastructure; deploying these lines in parallel forces each to operate on incomplete inputs from the others. Convergent evidence is provided by the case organisation's documented prior history of unsuccessful simultaneous-adoption attempts and by the gap patterns reported in JQME by \textcite{salonen2021practices} and \textcite{bataineh2019sequential}.
 
@@ -32,6 +32,28 @@ The asymmetry has a managerial implication: investments that strengthen preventi
 \textcite{bataineh2019sequential} report a 62.6\,\% gain in OEE over nine months from a thirteen-step sequential TPM scheme. The numerical magnitude of the gain is in the same range as the +51\,\% relative improvement in availability reported here, despite the different metric (OEE vs.\ availability) and the different framework (TPM vs.\ Pyramid). Two convergences are notable. Both interventions achieved substantial gains without recourse to advanced RE techniques, supporting the broader claim that foundational practice is the dominant lever; and both relied on sequencing as the organising principle, supporting the broader claim that the order of implementation matters as much as the choice of practices.
 
 The Bow-Tie reading developed in this paper extends Bataineh et al.'s contribution by providing an analytical structure for \emph{why} sequencing matters: each step in the sequence corresponds to a preventive barrier against a specific causal threat, and out-of-order or partial implementation leaves causal chains open.
+
+The financial magnitude of the case-study gains can be situated against the published international ranges (Table~\ref{tab:roi-comparison}). The 685\,\% / 46-day headline reported here exceeds the central range of 200--500\,\% reported by \textcite{gulati2020maintenance} for mature condition-based programmes, by \textcite{wireman2003benchmarking} for fully built-out WCM programmes and by \textcite{palmer2012maintenance} for planning-and-scheduling investments, and exceeds substantially the Brazilian-average band of 150--300\,\% documented by \textcite{abraman2019national}. Two readings of this gap are consistent with the data: first, the case organisation's low maturity baseline (Section~\ref{sec:method-case}) created an unusually large foundational delta to capture, and benchmarks calibrated on already-mature plants understate this; second, the conservative-case sensitivity scenario (Table~\ref{tab:roi-sensitivity}) collapses to 383\,\%, which sits inside the upper international range. Both readings reinforce the qualitative conclusion that foundational practice is the dominant financial lever, even when the headline figure is discounted.
+
+\begin{table}[ht]
+\centering
+\caption{International comparison of maintenance-programme ROI.}\label{tab:roi-comparison}
+\small
+\begin{tabularx}{\linewidth}{@{}lXrr@{}}
+\toprule
+\textbf{Source}                                  & \textbf{Programme context}              & \textbf{ROI (\%)} & \textbf{Payback} \\
+\midrule
+\textcite{gulati2020maintenance}                 & Mature CBM programmes                   & 200--400 & 6--12\,m  \\
+\textcite{wireman2003benchmarking}               & Full WCM build-out                      & 300--500 & 12--24\,m \\
+\textcite{palmer2012maintenance}                 & Planning and scheduling investments     & 300--500 & 6--12\,m  \\
+\textcite{abraman2019national}                   & Brazilian average across sectors        & 150--300 & 8--18\,m  \\
+\midrule
+\textbf{This study}                              & \textbf{Foundational block only}        & \textbf{685} & \textbf{46\,days} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize Source: prepared by the authors. Ranges reproduced from the cited sources; the case-study figure is the headline computation reported in Table~\ref{tab:financial}.}
+\end{table}
 
 \subsection{Implications for maintenance maturity research}\label{sec:disc-maturity}
 

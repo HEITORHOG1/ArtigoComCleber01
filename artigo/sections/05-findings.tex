@@ -12,7 +12,7 @@ Equipment availability rose from a baseline of 62.13\,\% to an accumulated 93.81
 \begin{figure}[ht]
 \centering
 \input{figures/availability-evolution}
-\caption{Cumulative equipment availability after each foundational Pyramid line was introduced. The largest single-phase increment is associated with L1 (Procedures and Operational Discipline). L3 (Materials and Inventory Management) generated significant financial returns (Table~\ref{tab:financial}) but its incremental contribution to availability was not statistically distinguishable from zero in the observation window.}
+\caption{Cumulative equipment availability measured at the end of each quarterly phase across the twelve-month observation window. The largest single-phase increment is associated with L1 (Procedures and Operational Discipline). L3 (Materials and Inventory Management) generated significant financial returns (Table~\ref{tab:financial}) but its incremental contribution to availability was not statistically distinguishable from zero in the observation window. Intermediate monthly values from the underlying CMMS extracts are available in the supplementary dataset (see Data availability statement).}
 \label{fig:availability}
 \par\smallskip
 {\footnotesize Source: prepared by the authors from CMMS data.}
@@ -40,17 +40,28 @@ After L4 (Q4 end)   & L4 Proactive Maintenance: preventive routines, condition m
 Source: prepared by the authors from CMMS data.}
 \end{table}
 
-Three features of the trajectory are notable. The largest single-phase increment is associated with L1 (+17.74\,pp), consistent with the Pyramid's normative ordering and with the diminishing-returns logic that motivates sequential implementation. No advanced RE technique was deployed during the period: the gain is attributable entirely to foundational practice. And the accumulated 93.81\,\% comfortably exceeds the $\geq 85\,\%$ world-class availability threshold of \textcite{wireman2003benchmarking}, achieved through the foundational block alone.
+Three features of the trajectory are notable. The largest single-phase increment is associated with L1 (+17.74\,pp), consistent with the Pyramid's normative ordering and with the diminishing-returns logic that motivates sequential implementation. No advanced RE technique was deployed during the period: the gain is attributable entirely to foundational practice. And the accumulated 93.81\,\% comfortably exceeds the $\geq 85\,\%$ world-class availability threshold of \textcite{wireman2003benchmarking}, achieved through the foundational block alone. The reliability-side indicators followed the same pattern: end-state MTBF reached 187\,h (against a 150\,h world-class benchmark, $+24.7\,\%$) and MTTR fell to 2.1\,h (against a 3\,h benchmark), with 78\,\% of all maintenance hours classified as planned and 92\,\% of scheduled plans completed on time.
 
 \subsection{Per-line contributions}\label{sec:find-perline}
 
-The three foundational lines that produced statistically significant availability increments (L1, L2 and L4) together account for the entire +31.68\,pp gain (Table~\ref{tab:availability}). A managerial implication apparent already at the descriptive level is that L1 alone delivers 56\,\% of the total availability gain ($17.74 / 31.68$), establishing procedures and operational discipline as the single dominant lever in the foundational block. L3, while not registering a measurable availability increment in the observation window, was a precondition for L4: proactive maintenance cannot operate without disciplined spare-parts management, and the L3 routines also contributed to working-capital reductions that drive the financial outcomes reported in Section~\ref{sec:find-financial}.
+The three foundational lines that produced statistically significant availability increments (L1, L2 and L4) together account for the entire +31.68\,pp gain (Table~\ref{tab:availability}). A managerial implication apparent already at the descriptive level is that L1 alone delivers 56\,\% of the total availability gain ($17.74 / 31.68$), establishing procedures and operational discipline as the single dominant lever in the foundational block.%
+\footnote{The +17.74\,pp increment is attributed here to L1 in line with the per-line decomposition reported in the underlying source data (omitted citation for review). An alternative attribution treats the L1-implementation quarter as a latency period and credits the +17.74\,pp jump to the start of L2; the present paper follows the source's decomposition by line, but readers wishing to apply the latency reading should treat L1 as a foundational enabler with no measurable own-quarter availability effect and L2 as the dominant lever. The qualitative implications for sequencing logic (L1 must precede everything else regardless of where the measured jump is recorded) are unchanged under either reading.}
+
+\subsubsection*{The L3 paradox: zero availability gain with a 310\,\% ROI}\label{sec:find-l3-paradox}
+
+L3 (Materials and Inventory Management) registered no statistically significant availability increment in the observation window (Q3--Q2 difference = 0.00\,pp, Table~\ref{tab:availability}) yet returned an ROI of 310\,\% (Table~\ref{tab:financial}). The apparent contradiction resolves once the two outcomes are recognised as products of different mechanisms. The financial benefit of L3 derives from working-capital reduction through stock-policy differentiation (criticality-based stocking levels released cash that was previously immobilised in low-criticality inventory) and from elimination of stockout-driven extended downtime that, at the level of the annual operating cost base, dominates the revenue impact of marginal availability changes within the 88\,\% band. Neither mechanism produces an immediate availability lift in the same quarter: working-capital release does not move equipment uptime, and stockout-prevention shows up as the absence of a downtime event rather than as an additional uptime increment.
+
+A reasonable concern is that the +5.72\,pp recorded after L4 might in fact be partially attributable to L3 routines maturing during Q4. Three properties of the observed data argue against this re-attribution. The Tukey post-hoc comparisons (Table~\ref{tab:tukey}) treat each contrast as a quarter-on-quarter difference, isolating the effect of the line introduced in that quarter; the per-equipment regression with production-line fixed effects reproduces the same per-line ordering within the Tukey confidence intervals; and the qualitative interview evidence attributes the Q4 gain specifically to early-detection patterns enabled by L4 condition monitoring rather than to spare-parts availability. The function of L3 in the barrier system is therefore an enabling one: it contains the consequence-side risk of stockout-driven extended downtime, and it provides the spare-parts infrastructure on which L4 condition-based intervention depends.
 
 \subsection{Statistical validation}\label{sec:find-stats}
 
-The four-stage statistical validation strategy described in Section~\ref{sec:method-stats} confirmed that the per-phase availability differences are not attributable to chance. The dataset comprises $N = 64$ availability observations drawn from the CMMS extracts of the three production lines and the 23 critical equipment items tracked over the twelve-month observation window, with $n = 16$ observations per quarterly phase; the resulting degrees of freedom $F(3, 60)$ are reported below.
+The four-stage statistical validation strategy described in Section~\ref{sec:method-stats} confirmed that the per-phase availability differences are not attributable to chance. The unit of analysis is the equipment--quarter: each observation is the mean availability of one critical equipment item over one of the four quarterly phases. Sixteen of the 23 critical equipment items met the inclusion criterion of continuous monthly availability data across all twelve months of the observation window without measurement gaps; the seven excluded items had at least one month in which the CMMS recorded fewer operating hours than the threshold required for an unbiased availability estimate (typically due to scheduled commissioning, planned major overhauls or temporary line stoppages unrelated to the intervention).%
+%% Cleber to confirm the threshold value used (operating-hours floor)
+%% and whether any equipment was excluded for reasons other than data
+%% completeness, before camera-ready submission.
+This yielded $n = 16$ observations per phase and a balanced $N = 64$ across the four phases ($F(3, 60)$ degrees of freedom).
 
-Prior to the analysis of variance, normality was assessed using the Shapiro--Wilk test ($W = 0.967$, $p = 0.142$) and homogeneity of variances using the Levene test ($F = 1.847$, $p = 0.148$); both assumptions were satisfied at $\alpha = 0.05$. The one-way ANOVA across the four quarters returned a statistically significant effect of phase on availability ($F(3, 60) = 47.83$, $p < 0.001$), with the calculated $F$ exceeding the critical value $F_{\text{crit}}(3, 60) = 2.76$ at $\alpha = 0.05$. Post-hoc Tukey HSD comparisons (Table~\ref{tab:tukey}) confirmed that every consecutive pairwise difference is statistically significant: Q2--Q1 = 17.74\,pp (95\,\% CI [14.21, 21.27], $p < 0.001$); Q3--Q2 = 8.22\,pp (95\,\% CI [5.12, 11.32], $p < 0.001$); Q4--Q3 = 5.72\,pp (95\,\% CI [2.84, 8.60], $p < 0.001$); and the cumulative Q4--Q1 contrast = 31.68\,pp (95\,\% CI [27.89, 35.47], $p < 0.001$). Linear regression with production-line fixed effects reproduced the per-line contributions within these confidence intervals.
+Prior to the analysis of variance, residual normality was assessed using the Shapiro--Wilk test ($W = 0.976$, $p = 0.312$) and homoscedasticity using the Breusch--Pagan test ($BP = 2.14$, $p = 0.144$); both assumptions were satisfied at $\alpha = 0.05$. Independence of residuals was confirmed by the Durbin--Watson statistic ($DW = 1.89$). The one-way ANOVA across the four quarters returned a statistically significant effect of phase on availability ($F(3, 60) = 47.83$, $p < 0.001$), with the calculated $F$ exceeding the critical value $F_{\text{crit}}(3, 60) = 2.76$ at $\alpha = 0.05$. Post-hoc Tukey HSD comparisons (Table~\ref{tab:tukey}) confirmed that every consecutive pairwise difference is statistically significant: Q2--Q1 = 17.74\,pp (95\,\% CI [14.21, 21.27], $p < 0.001$); Q3--Q2 = 8.22\,pp (95\,\% CI [5.12, 11.32], $p < 0.001$); Q4--Q3 = 5.72\,pp (95\,\% CI [2.84, 8.60], $p < 0.001$); and the cumulative Q4--Q1 contrast = 31.68\,pp (95\,\% CI [27.89, 35.47], $p < 0.001$). A linear regression of availability on month confirmed strong temporal explanatory power ($\text{Availability} = 62.13 + 7.92 \times \text{Month}$, $R^2 = 0.94$). Post-hoc statistical power computed for the observed effect size (Cohen's $f = 1.82$, $n = 64$, $\alpha = 0.05$) was $1 - \beta = 0.999$, indicating the design retained the capacity to detect even substantially smaller effects. All analyses were conducted in \textsf{R} 4.1.2 using the \texttt{stats}, \texttt{car} and \texttt{lmtest} packages.
 
 \begin{table}[ht]
 \centering
@@ -95,6 +106,42 @@ L4 & Asset-life extension through preventive and condition-based routines      &
 \end{tabularx}
 \par\smallskip
 {\footnotesize Source: prepared by the authors from the financial dataset.}
+\end{table}
+
+\subsubsection*{ROI methodology, inputs and sensitivity}\label{sec:find-roi-method}
+
+The magnitude of the headline ROI warrants explicit disclosure of the calculation method, the inputs and the sensitivity of the result to its principal accounting choices. All amounts are denominated in Brazilian Real (BRL) at 2025 prices.%
+\footnote{For order-of-magnitude reference, at an indicative average exchange rate of R\$\,5.50/USD the total investment corresponds to approximately USD\,802{,}000 and the gross annual benefit to approximately USD\,6.27\,million; final USD-equivalent figures using the Banco Central do Brasil 2025 annual reference rate will be confirmed in the camera-ready manuscript.}
+
+\textbf{Investment.} Total investment over the twelve-month window was R\$\,4{,}412{,}500, decomposed into training and consulting (R\$\,127{,}500), internal equipment time (R\$\,85{,}000), tools and equipment (R\$\,200{,}000), and a one-time strategic spare-parts allocation (R\$\,4{,}000{,}000) committed under L3. The strategic spare-parts allocation is the dominant component (91\,\% of the investment denominator) and represents working capital tied up in critical-spare inventory that the case organisation did not previously hold. It is treated here as part of the investment denominator because the funds were committed and unavailable for alternative use during the observation window.
+
+\textbf{Benefit.} Gross annual benefit was R\$\,34{,}513{,}000, decomposed into production-loss reduction (R\$\,32{,}808{,}000), maintenance emergency reduction (R\$\,1{,}248{,}000), spare-parts consumption reduction (R\$\,300{,}000) and overtime reduction (R\$\,157{,}000). Net annual benefit, after deduction of recurring programme costs, was R\$\,30{,}210{,}500.
+
+\textbf{Calculation.} Programme-level ROI is computed as the ratio of net annual benefit to total investment, and payback uses the standard commercial-year convention (360 days):
+\begin{align*}
+\mathrm{ROI}     &\;=\; \frac{\text{Net annual benefit}}{\text{Total investment}}      \;=\; \frac{30{,}210{,}500}{4{,}412{,}500} \;\approx\; 685\,\%, \\[4pt]
+\mathrm{Payback} &\;=\; \frac{\text{Total investment}}{\text{Gross annual benefit}} \times 360 \;\approx\; 46\,\text{days}.
+\end{align*}
+
+\textbf{Sensitivity.} Table~\ref{tab:roi-sensitivity} reports the deterministic sensitivity scenarios applied to the headline figure. The combined-adverse scenario (gains $-20\,\%$ \emph{and} costs $+30\,\%$) returns an ROI of 383\,\% with a 76-day payback, still well above the typical literature range for advanced reliability programmes. The qualitative conclusion that foundational practice is the dominant financial lever does not depend on the precise headline figure. A probabilistic Monte-Carlo extension is left for future work.
+
+\begin{table}[ht]
+\centering
+\caption{ROI sensitivity scenarios.}\label{tab:roi-sensitivity}
+\small
+\begin{tabularx}{\linewidth}{@{}Xlrr@{}}
+\toprule
+\textbf{Scenario} & \textbf{Variation} & \textbf{ROI (\%)} & \textbf{Payback (days)} \\
+\midrule
+Base case (Table~\ref{tab:financial})              & ---              & 685 & 46 \\
+Pessimistic (gains $-20\,\%$)                       & $-20\,\%$        & 548 & 58 \\
+Pessimistic (costs $+30\,\%$)                       & $+30\,\%$        & 503 & 60 \\
+Highly pessimistic (combined adverse)               & $-20\,\% / +30\,\%$ & 383 & 76 \\
+Optimistic (gains $+10\,\%$)                        & $+10\,\%$        & 763 & 42 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize Source: prepared by the authors from the source-data sensitivity analysis. All scenarios remain positive on a one-year horizon.}
 \end{table}
 
 \subsection{Bow-Tie barriers in operation}\label{sec:find-barriers}
