@@ -1,0 +1,589 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{abraman2017situation}{inproceedings}{}{}
+      \name{author}{1}{}{%
+        {{hash=b39fb74d0c08b267fe8730d14175efc8}{%
+           family={{ABRAMAN}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Curitiba}%
+      }
+      \list{organization}{1}{%
+        {Associação Brasileira de Manutenção e Gestão de Ativos}%
+      }
+      \strng{namehash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{fullhash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{fullhashraw}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{bibnamehash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{authorbibnamehash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{authornamehash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{authorfullhash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{authorfullhashraw}{b39fb74d0c08b267fe8730d14175efc8}
+      \field{extraname}{1}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Anais do Congresso Brasileiro de Manutenção e Gestão de Ativos}
+      \field{title}{A Situação da Manutenção no {Brasil}}
+      \field{year}{2017}
+    \endentry
+    \entry{abraman2019national}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=b39fb74d0c08b267fe8730d14175efc8}{%
+           family={{ABRAMAN}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Associação Brasileira de Manutenção e Gestão de Ativos}%
+      }
+      \list{location}{1}{%
+        {Rio de Janeiro}%
+      }
+      \strng{namehash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{fullhash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{fullhashraw}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{bibnamehash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{authorbibnamehash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{authornamehash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{authorfullhash}{b39fb74d0c08b267fe8730d14175efc8}
+      \strng{authorfullhashraw}{b39fb74d0c08b267fe8730d14175efc8}
+      \field{extraname}{2}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Documento Nacional de Manutenção}
+      \field{type}{Technical Report}
+      \field{year}{2019}
+    \endentry
+    \entry{bataineh2019sequential}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=4b33a73a145250c161cdd3820fca1b01}{%
+           family={Bataineh},
+           familyi={B\bibinitperiod},
+           given={Omar},
+           giveni={O\bibinitperiod}}}%
+        {{hash=9e537d38ed74aa4da5ae4ee08db73cdc}{%
+           family={Al-Hawari},
+           familyi={A\bibinithyphendelim H\bibinitperiod},
+           given={Tarek},
+           giveni={T\bibinitperiod}}}%
+        {{hash=0d2607c5610c0cc98c5aa5064efe2e2c}{%
+           family={Alshraideh},
+           familyi={A\bibinitperiod},
+           given={Hussam},
+           giveni={H\bibinitperiod}}}%
+        {{hash=059fc8f6090af2a0b6ac1ad14822d295}{%
+           family={Dalalah},
+           familyi={D\bibinitperiod},
+           given={Dorid},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{6a506efc42f2dcea922224b3e65f244a}
+      \strng{fullhash}{23e967e69036b4757377cc90613c69bd}
+      \strng{fullhashraw}{23e967e69036b4757377cc90613c69bd}
+      \strng{bibnamehash}{23e967e69036b4757377cc90613c69bd}
+      \strng{authorbibnamehash}{23e967e69036b4757377cc90613c69bd}
+      \strng{authornamehash}{6a506efc42f2dcea922224b3e65f244a}
+      \strng{authorfullhash}{23e967e69036b4757377cc90613c69bd}
+      \strng{authorfullhashraw}{23e967e69036b4757377cc90613c69bd}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Quality in Maintenance Engineering}
+      \field{number}{1}
+      \field{title}{A sequential {TPM}-based scheme for improving production effectiveness presented with a case study}
+      \field{volume}{25}
+      \field{year}{2019}
+      \field{pages}{144\bibrangedash 161}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1108/JQME-07-2017-0045
+      \endverb
+    \endentry
+    \entry{chemweno2015development}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{1}{}{%
+        {{hash=f60c684603cf07da007dff5ca3391dfb}{%
+           family={Chemweno},
+           familyi={C\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{aeb013be70366fd3c1cbe4543857fc04}
+      \strng{fullhash}{aeb013be70366fd3c1cbe4543857fc04}
+      \strng{fullhashraw}{aeb013be70366fd3c1cbe4543857fc04}
+      \strng{bibnamehash}{aeb013be70366fd3c1cbe4543857fc04}
+      \strng{authorbibnamehash}{aeb013be70366fd3c1cbe4543857fc04}
+      \strng{authornamehash}{aeb013be70366fd3c1cbe4543857fc04}
+      \strng{authorfullhash}{aeb013be70366fd3c1cbe4543857fc04}
+      \strng{authorfullhashraw}{aeb013be70366fd3c1cbe4543857fc04}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Production Economics}
+      \field{title}{Development of a risk assessment selection methodology for asset maintenance decision making: an analytic network process ({ANP}) approach}
+      \field{volume}{170}
+      \field{year}{2015}
+      \field{pages}{663\bibrangedash 676}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1016/j.ijpe.2015.03.017
+      \endverb
+    \endentry
+    \entry{cholasuke2004status}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=2a2ef8676fac2d73ca46bc8adff4f8d1}{%
+           family={Cholasuke},
+           familyi={C\bibinitperiod},
+           given={Chompunuch},
+           giveni={C\bibinitperiod}}}%
+        {{hash=f4a80c6188ef711a47369a87febe2246}{%
+           family={Bhardwa},
+           familyi={B\bibinitperiod},
+           given={Ramnik},
+           giveni={R\bibinitperiod}}}%
+        {{hash=314c8d98d838dab5cdc040028cd9ad11}{%
+           family={Antony},
+           familyi={A\bibinitperiod},
+           given={Jiju},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{49c0c29635f741d510c7b879e7a6e5d9}
+      \strng{fullhash}{c9faa4df6f7be1d33439d32885300edb}
+      \strng{fullhashraw}{c9faa4df6f7be1d33439d32885300edb}
+      \strng{bibnamehash}{c9faa4df6f7be1d33439d32885300edb}
+      \strng{authorbibnamehash}{c9faa4df6f7be1d33439d32885300edb}
+      \strng{authornamehash}{49c0c29635f741d510c7b879e7a6e5d9}
+      \strng{authorfullhash}{c9faa4df6f7be1d33439d32885300edb}
+      \strng{authorfullhashraw}{c9faa4df6f7be1d33439d32885300edb}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Quality in Maintenance Engineering}
+      \field{number}{1}
+      \field{title}{The status of maintenance management in {UK} manufacturing organisations: results from a pilot survey}
+      \field{volume}{10}
+      \field{year}{2004}
+      \field{pages}{5\bibrangedash 15}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1108/13552510410526820
+      \endverb
+    \endentry
+    \entry{gulati2020maintenance}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=d8fab37e9dfa5cef825c3aac9319cc5f}{%
+           family={Gulati},
+           familyi={G\bibinitperiod},
+           given={Ramesh},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {Industrial Press}%
+      }
+      \strng{namehash}{d8fab37e9dfa5cef825c3aac9319cc5f}
+      \strng{fullhash}{d8fab37e9dfa5cef825c3aac9319cc5f}
+      \strng{fullhashraw}{d8fab37e9dfa5cef825c3aac9319cc5f}
+      \strng{bibnamehash}{d8fab37e9dfa5cef825c3aac9319cc5f}
+      \strng{authorbibnamehash}{d8fab37e9dfa5cef825c3aac9319cc5f}
+      \strng{authornamehash}{d8fab37e9dfa5cef825c3aac9319cc5f}
+      \strng{authorfullhash}{d8fab37e9dfa5cef825c3aac9319cc5f}
+      \strng{authorfullhashraw}{d8fab37e9dfa5cef825c3aac9319cc5f}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{3rd}
+      \field{title}{Maintenance and Reliability Best Practices}
+      \field{year}{2020}
+    \endentry
+    \entry{labib1998worldclass}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=e8c1b352bfc2e50a0e64f3e99d06aa5a}{%
+           family={Labib},
+           familyi={L\bibinitperiod},
+           given={Ashraf\bibnamedelima W.},
+           giveni={A\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \strng{namehash}{e8c1b352bfc2e50a0e64f3e99d06aa5a}
+      \strng{fullhash}{e8c1b352bfc2e50a0e64f3e99d06aa5a}
+      \strng{fullhashraw}{e8c1b352bfc2e50a0e64f3e99d06aa5a}
+      \strng{bibnamehash}{e8c1b352bfc2e50a0e64f3e99d06aa5a}
+      \strng{authorbibnamehash}{e8c1b352bfc2e50a0e64f3e99d06aa5a}
+      \strng{authornamehash}{e8c1b352bfc2e50a0e64f3e99d06aa5a}
+      \strng{authorfullhash}{e8c1b352bfc2e50a0e64f3e99d06aa5a}
+      \strng{authorfullhashraw}{e8c1b352bfc2e50a0e64f3e99d06aa5a}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Quality in Maintenance Engineering}
+      \field{number}{1}
+      \field{title}{World-class maintenance using a computerised maintenance management system}
+      \field{volume}{4}
+      \field{year}{1998}
+      \field{pages}{66\bibrangedash 75}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1108/13552519810207470
+      \endverb
+    \endentry
+    \entry{macchi2013maintenance}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=7d1a6db75f06093f0f168df024673b2b}{%
+           family={Macchi},
+           familyi={M\bibinitperiod},
+           given={Marco},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d0e402bd5b6db6e9aba399d0ae339fc1}{%
+           family={Fumagalli},
+           familyi={F\bibinitperiod},
+           given={Luca},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{d5573b6ecfc3ed8cfede17b2f3110f4a}
+      \strng{fullhash}{d5573b6ecfc3ed8cfede17b2f3110f4a}
+      \strng{fullhashraw}{d5573b6ecfc3ed8cfede17b2f3110f4a}
+      \strng{bibnamehash}{d5573b6ecfc3ed8cfede17b2f3110f4a}
+      \strng{authorbibnamehash}{d5573b6ecfc3ed8cfede17b2f3110f4a}
+      \strng{authornamehash}{d5573b6ecfc3ed8cfede17b2f3110f4a}
+      \strng{authorfullhash}{d5573b6ecfc3ed8cfede17b2f3110f4a}
+      \strng{authorfullhashraw}{d5573b6ecfc3ed8cfede17b2f3110f4a}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Quality in Maintenance Engineering}
+      \field{number}{3}
+      \field{title}{A maintenance maturity assessment method for the manufacturing industry}
+      \field{volume}{19}
+      \field{year}{2013}
+      \field{pages}{295\bibrangedash 315}
+      \range{pages}{21}
+      \verb{doi}
+      \verb 10.1108/JQME-05-2013-0027
+      \endverb
+    \endentry
+    \entry{moubray1997rcm}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=afdd636579e8de058688526a2e3d4b71}{%
+           family={Moubray},
+           familyi={M\bibinitperiod},
+           given={John},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {Industrial Press}%
+      }
+      \strng{namehash}{afdd636579e8de058688526a2e3d4b71}
+      \strng{fullhash}{afdd636579e8de058688526a2e3d4b71}
+      \strng{fullhashraw}{afdd636579e8de058688526a2e3d4b71}
+      \strng{bibnamehash}{afdd636579e8de058688526a2e3d4b71}
+      \strng{authorbibnamehash}{afdd636579e8de058688526a2e3d4b71}
+      \strng{authornamehash}{afdd636579e8de058688526a2e3d4b71}
+      \strng{authorfullhash}{afdd636579e8de058688526a2e3d4b71}
+      \strng{authorfullhashraw}{afdd636579e8de058688526a2e3d4b71}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2nd}
+      \field{note}{RCM II}
+      \field{title}{Reliability-Centered Maintenance}
+      \field{year}{1997}
+    \endentry
+    \entry{oliveira2019development}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=2536f6953ca8bc7aff878ee6c041429c}{%
+           family={Oliveira},
+           familyi={O\bibinitperiod},
+           given={Marcelo},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d055f8b63a48143619c76b40c7d37815}{%
+           family={Lopes},
+           familyi={L\bibinitperiod},
+           given={Isabel},
+           giveni={I\bibinitperiod}}}%
+        {{hash=b9cf2528d70d7e6bb14e3912de8620ed}{%
+           family={Rodrigues},
+           familyi={R\bibinitperiod},
+           given={Armando},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{7f07ab151b08246008a5bc32cefe70e9}
+      \strng{fullhash}{e90581ad7dfc68b6821602ed479c9279}
+      \strng{fullhashraw}{e90581ad7dfc68b6821602ed479c9279}
+      \strng{bibnamehash}{e90581ad7dfc68b6821602ed479c9279}
+      \strng{authorbibnamehash}{e90581ad7dfc68b6821602ed479c9279}
+      \strng{authornamehash}{7f07ab151b08246008a5bc32cefe70e9}
+      \strng{authorfullhash}{e90581ad7dfc68b6821602ed479c9279}
+      \strng{authorfullhashraw}{e90581ad7dfc68b6821602ed479c9279}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Production Planning \& Control}
+      \field{number}{7}
+      \field{title}{Development of a maturity model for maintenance management}
+      \field{volume}{30}
+      \field{year}{2019}
+      \field{pages}{564\bibrangedash 578}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1080/09537287.2018.1542175
+      \endverb
+    \endentry
+    \entry{salonen2021practices}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=1e59962e4d5e9336d8ed60e9a7fb54dd}{%
+           family={Salonen},
+           familyi={S\bibinitperiod},
+           given={Antti},
+           giveni={A\bibinitperiod}}}%
+        {{hash=b77c492b882f9973cee46751147a11ad}{%
+           family={Gopalakrishnan},
+           familyi={G\bibinitperiod},
+           given={Maheshwaran},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{935e1638f78795ecc3ce4a9e3f9394f7}
+      \strng{fullhash}{935e1638f78795ecc3ce4a9e3f9394f7}
+      \strng{fullhashraw}{935e1638f78795ecc3ce4a9e3f9394f7}
+      \strng{bibnamehash}{935e1638f78795ecc3ce4a9e3f9394f7}
+      \strng{authorbibnamehash}{935e1638f78795ecc3ce4a9e3f9394f7}
+      \strng{authornamehash}{935e1638f78795ecc3ce4a9e3f9394f7}
+      \strng{authorfullhash}{935e1638f78795ecc3ce4a9e3f9394f7}
+      \strng{authorfullhashraw}{935e1638f78795ecc3ce4a9e3f9394f7}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Quality in Maintenance Engineering}
+      \field{number}{2}
+      \field{title}{Practices of preventive maintenance planning in discrete manufacturing industry}
+      \field{volume}{27}
+      \field{year}{2021}
+      \field{pages}{331\bibrangedash 350}
+      \range{pages}{20}
+      \verb{doi}
+      \verb 10.1108/JQME-04-2019-0041
+      \endverb
+    \endentry
+    \entry{seecharan2018maintenance}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=f5837e05f9eb3397ccc46ce9dc489a89}{%
+           family={Seecharan},
+           familyi={S\bibinitperiod},
+           given={Turuna},
+           giveni={T\bibinitperiod}}}%
+        {{hash=d46669e10ea0c3c7363e76235288d5e4}{%
+           family={Labib},
+           familyi={L\bibinitperiod},
+           given={Ashraf},
+           giveni={A\bibinitperiod}}}%
+        {{hash=9a37490ccaab7573fbf28944aaf142f6}{%
+           family={Jardine},
+           familyi={J\bibinitperiod},
+           given={Andrew},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{c05f9e3048404eb44fbed18f5860fbea}
+      \strng{fullhash}{f309e5d698824dd1ecc52516c6eade07}
+      \strng{fullhashraw}{f309e5d698824dd1ecc52516c6eade07}
+      \strng{bibnamehash}{f309e5d698824dd1ecc52516c6eade07}
+      \strng{authorbibnamehash}{f309e5d698824dd1ecc52516c6eade07}
+      \strng{authornamehash}{c05f9e3048404eb44fbed18f5860fbea}
+      \strng{authorfullhash}{f309e5d698824dd1ecc52516c6eade07}
+      \strng{authorfullhashraw}{f309e5d698824dd1ecc52516c6eade07}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Quality in Maintenance Engineering}
+      \field{number}{1}
+      \field{title}{Maintenance strategies: {D}ecision {M}aking {G}rid vs {J}ack-{K}nife {D}iagram}
+      \field{volume}{24}
+      \field{year}{2018}
+      \field{pages}{61\bibrangedash 78}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1108/JQME-06-2016-0023
+      \endverb
+    \endentry
+    \entry{tortora2025assessment}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=bd189e7543b7617d5411c2a281dd7da4}{%
+           family={Tortora},
+           familyi={T\bibinitperiod},
+           given={Alessia\bibnamedelimb Maria\bibnamedelima Rosaria},
+           giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=91edc663e8e4de6ef6b12cbd4571f599}{%
+           family={Di\bibnamedelima Pasquale},
+           familyi={D\bibinitperiod\bibinitdelim P\bibinitperiod},
+           given={Valentina},
+           giveni={V\bibinitperiod}}}%
+        {{hash=f5657a37540093a3792e752025188307}{%
+           family={Luisi},
+           familyi={L\bibinitperiod},
+           given={Gerardo},
+           giveni={G\bibinitperiod}}}%
+        {{hash=7b4997bbe7b4f073307ef676dcc10ba2}{%
+           family={Ferretti},
+           familyi={F\bibinitperiod},
+           given={Marco},
+           giveni={M\bibinitperiod}}}%
+        {{hash=6653c9ec1c588a328c25268a2a739af3}{%
+           family={Iannone},
+           familyi={I\bibinitperiod},
+           given={Raffaele},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{61e9fba03728458d56dd34785a5d0741}
+      \strng{fullhash}{4169b866bcf2bf6be47f3e9b226cbd15}
+      \strng{fullhashraw}{4169b866bcf2bf6be47f3e9b226cbd15}
+      \strng{bibnamehash}{4169b866bcf2bf6be47f3e9b226cbd15}
+      \strng{authorbibnamehash}{4169b866bcf2bf6be47f3e9b226cbd15}
+      \strng{authornamehash}{61e9fba03728458d56dd34785a5d0741}
+      \strng{authorfullhash}{4169b866bcf2bf6be47f3e9b226cbd15}
+      \strng{authorfullhashraw}{4169b866bcf2bf6be47f3e9b226cbd15}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Quality in Maintenance Engineering}
+      \field{number}{5}
+      \field{title}{An assessment procedure to measure and improve the maintenance management information practices maturity: a case study}
+      \field{volume}{31}
+      \field{year}{2025}
+      \field{pages}{43\bibrangedash 67}
+      \range{pages}{25}
+      \verb{doi}
+      \verb 10.1108/JQME-02-2024-0018
+      \endverb
+    \endentry
+    \entry{wireman2003benchmarking}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=b12d1eed423b5918d1fbba6a1144567f}{%
+           family={Wireman},
+           familyi={W\bibinitperiod},
+           given={Terry},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {Industrial Press}%
+      }
+      \strng{namehash}{b12d1eed423b5918d1fbba6a1144567f}
+      \strng{fullhash}{b12d1eed423b5918d1fbba6a1144567f}
+      \strng{fullhashraw}{b12d1eed423b5918d1fbba6a1144567f}
+      \strng{bibnamehash}{b12d1eed423b5918d1fbba6a1144567f}
+      \strng{authorbibnamehash}{b12d1eed423b5918d1fbba6a1144567f}
+      \strng{authornamehash}{b12d1eed423b5918d1fbba6a1144567f}
+      \strng{authorfullhash}{b12d1eed423b5918d1fbba6a1144567f}
+      \strng{authorfullhashraw}{b12d1eed423b5918d1fbba6a1144567f}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2nd}
+      \field{title}{Benchmarking Best Practices in Maintenance Management}
+      \field{year}{2003}
+    \endentry
+    \entry{yin2018case}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=bf7eb9dbb747f641a5083488354145d6}{%
+           family={Yin},
+           familyi={Y\bibinitperiod},
+           given={Robert\bibnamedelima K.},
+           giveni={R\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Los Angeles}%
+      }
+      \list{publisher}{1}{%
+        {SAGE Publications}%
+      }
+      \strng{namehash}{bf7eb9dbb747f641a5083488354145d6}
+      \strng{fullhash}{bf7eb9dbb747f641a5083488354145d6}
+      \strng{fullhashraw}{bf7eb9dbb747f641a5083488354145d6}
+      \strng{bibnamehash}{bf7eb9dbb747f641a5083488354145d6}
+      \strng{authorbibnamehash}{bf7eb9dbb747f641a5083488354145d6}
+      \strng{authornamehash}{bf7eb9dbb747f641a5083488354145d6}
+      \strng{authorfullhash}{bf7eb9dbb747f641a5083488354145d6}
+      \strng{authorfullhashraw}{bf7eb9dbb747f641a5083488354145d6}
+      \field{sortinit}{Y}
+      \field{sortinithash}{fd67ad5a9ef0f7456bdd9aab10fe1495}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{6th}
+      \field{title}{Case Study Research and Applications: Design and Methods}
+      \field{year}{2018}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

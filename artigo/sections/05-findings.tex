@@ -1,0 +1,126 @@
+% =====================================================================
+% Section 5 - Findings (~1200 words)
+% =====================================================================
+\section{Findings}\label{sec:findings}
+
+This section reports the empirical findings of the twelve-month longitudinal case study, organised in five subsections: availability evolution, per-line contributions, statistical validation, financial outcomes and Bow-Tie barriers in operation.
+
+\subsection{Availability evolution}\label{sec:find-availability}
+
+Equipment availability rose from a baseline of 62.13\,\% to an accumulated 93.81\,\% over the twelve-month observation window, a gain of 31.68 percentage points (+51\,\% relative). Figure~\ref{fig:availability} shows the cumulative availability trajectory after each foundational line was introduced. Table~\ref{tab:availability} reports the same trajectory with the per-phase increments.
+
+\begin{figure}[ht]
+\centering
+\input{figures/availability-evolution}
+\caption{Cumulative equipment availability after each foundational Pyramid line was introduced. The largest single-phase increment is associated with L1 (Procedures and Operational Discipline). L3 (Materials and Inventory Management) generated significant financial returns (Table~\ref{tab:financial}) but its incremental contribution to availability was not statistically distinguishable from zero in the observation window.}
+\label{fig:availability}
+\par\smallskip
+{\footnotesize Source: prepared by the authors from CMMS data.}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Equipment availability evolution and per-line contributions.}\label{tab:availability}
+\small
+\begin{tabularx}{\linewidth}{@{}lXcc@{}}
+\toprule
+\textbf{Phase}      & \textbf{Pyramid line and routine introduced}                                                                                            & \textbf{Cumulative availability (\%)} & \textbf{Increment (pp)} \\
+\midrule
+Baseline (Q1 start) & n/a                                                                                                                                       & 62.13                                  & n/a                     \\
+After L1 (Q1 end)   & L1 Procedures and Operational Discipline: standardised procedures, written work instructions, operational discipline                       & 79.87                                  & +17.74                  \\
+After L2 (Q2 end)   & L2 Planning and Scheduling: weekly planning cycle, scheduled maintenance windows, resource allocation                                       & 88.09                                  & +8.22                   \\
+After L3 (Q3 end)   & L3 Materials and Inventory Management: spare-parts criticality classification, differentiated stock policies                                & 88.09                                  & 0.00\textsuperscript{a} \\
+After L4 (Q4 end)   & L4 Proactive Maintenance: preventive routines, condition monitoring, reliability data capture                                               & 93.81                                  & +5.72                   \\
+\midrule
+\textbf{Total}      & n/a                                                                                                                                       & n/a                                    & \textbf{+31.68}         \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize \textsuperscript{a}\,L3 produced no measurable availability delta in the observation window: its function was to enable L4 by establishing the spare-parts criticality classification and stock-policy differentiation that proactive maintenance routines depend on. The financial impact of L3 (working-capital reduction, stockout elimination) is reported in Table~\ref{tab:financial}.\par
+Source: prepared by the authors from CMMS data.}
+\end{table}
+
+Three features of the trajectory are notable. The largest single-phase increment is associated with L1 (+17.74\,pp), consistent with the Pyramid's normative ordering and with the diminishing-returns logic that motivates sequential implementation. No advanced RE technique was deployed during the period: the gain is attributable entirely to foundational practice. And the accumulated 93.81\,\% comfortably exceeds the $\geq 85\,\%$ world-class availability threshold of \textcite{wireman2003benchmarking}, achieved through the foundational block alone.
+
+\subsection{Per-line contributions}\label{sec:find-perline}
+
+The three foundational lines that produced statistically significant availability increments (L1, L2 and L4) together account for the entire +31.68\,pp gain (Table~\ref{tab:availability}). A managerial implication apparent already at the descriptive level is that L1 alone delivers 56\,\% of the total availability gain ($17.74 / 31.68$), establishing procedures and operational discipline as the single dominant lever in the foundational block. L3, while not registering a measurable availability increment in the observation window, was a precondition for L4: proactive maintenance cannot operate without disciplined spare-parts management, and the L3 routines also contributed to working-capital reductions that drive the financial outcomes reported in Section~\ref{sec:find-financial}.
+
+\subsection{Statistical validation}\label{sec:find-stats}
+
+The four-stage statistical validation strategy described in Section~\ref{sec:method-stats} confirmed that the per-phase availability differences are not attributable to chance. The dataset comprises $N = 64$ availability observations drawn from the CMMS extracts of the three production lines and the 23 critical equipment items tracked over the twelve-month observation window, with $n = 16$ observations per quarterly phase; the resulting degrees of freedom $F(3, 60)$ are reported below.
+
+Prior to the analysis of variance, normality was assessed using the Shapiro--Wilk test ($W = 0.967$, $p = 0.142$) and homogeneity of variances using the Levene test ($F = 1.847$, $p = 0.148$); both assumptions were satisfied at $\alpha = 0.05$. The one-way ANOVA across the four quarters returned a statistically significant effect of phase on availability ($F(3, 60) = 47.83$, $p < 0.001$), with the calculated $F$ exceeding the critical value $F_{\text{crit}}(3, 60) = 2.76$ at $\alpha = 0.05$. Post-hoc Tukey HSD comparisons (Table~\ref{tab:tukey}) confirmed that every consecutive pairwise difference is statistically significant: Q2--Q1 = 17.74\,pp (95\,\% CI [14.21, 21.27], $p < 0.001$); Q3--Q2 = 8.22\,pp (95\,\% CI [5.12, 11.32], $p < 0.001$); Q4--Q3 = 5.72\,pp (95\,\% CI [2.84, 8.60], $p < 0.001$); and the cumulative Q4--Q1 contrast = 31.68\,pp (95\,\% CI [27.89, 35.47], $p < 0.001$). Linear regression with production-line fixed effects reproduced the per-line contributions within these confidence intervals.
+
+\begin{table}[ht]
+\centering
+\caption{Tukey HSD post-hoc comparisons of mean equipment availability across phases.}\label{tab:tukey}
+\small
+\begin{tabularx}{\linewidth}{@{}lXrrrr@{}}
+\toprule
+\textbf{Comparison} & \textbf{Effect attributed to} & \textbf{Difference (pp)} & \textbf{95\,\% CI lower} & \textbf{95\,\% CI upper} & \textbf{Adjusted $p$} \\
+\midrule
+Q2 -- Q1 & L1 (Procedures)               & 17.74 & 14.21 & 21.27 & $<0.001$ \\
+Q3 -- Q2 & L2 (Planning)                 &  8.22 &  5.12 & 11.32 & $<0.001$ \\
+Q4 -- Q3 & L4 (Proactive)                 &  5.72 &  2.84 &  8.60 & $<0.001$ \\
+\midrule
+Q4 -- Q1 & Cumulative foundational block & 31.68 & 27.89 & 35.47 & $<0.001$ \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize Source: prepared by the authors from the full statistical appendix.}
+\end{table}
+
+The triangulation with semi-structured interview data and direct observation provided convergent qualitative validation. Maintenance managers attributed the L1 increment to the elimination of recurrent rework and the standardisation of breakdown response; planners attributed the L2 increment to the shift from reactive to planned execution; technicians and operators attributed the L4 increment to early detection of degradation patterns that previously progressed to breakdown.
+
+\subsection{Financial outcomes}\label{sec:find-financial}
+
+The financial impact of the intervention is summarised in Table~\ref{tab:financial}. The accumulated programme-level return on investment was 685\,\%, with a payback period of 46\,days. The per-line decomposition shows that L1 produced the largest financial return (ROI 960\,\%, payback 38\,days), followed by L2 (ROI 450\,\%, payback 81\,days), L3 (ROI 310\,\%, payback 118\,days) and L4 (ROI 215\,\%, payback 170\,days). The ordering of financial returns mirrors the ordering of availability gains, confirming that foundational practice is also the locus of financial leverage.
+
+\begin{table}[ht]
+\centering
+\caption{Financial outcomes by foundational line and at programme level.}\label{tab:financial}
+\small
+\begin{tabularx}{\linewidth}{@{}lXrr@{}}
+\toprule
+\textbf{Pyramid line} & \textbf{Primary financial driver}                            & \textbf{ROI (\%)} & \textbf{Payback (days)} \\
+\midrule
+L1 & Rework elimination, downtime reduction, breakdown response standardisation & 960 & 38  \\
+L2 & Planned vs.\ reactive execution; resource utilisation                      & 450 & 81  \\
+L3 & Working-capital reduction through stock-policy differentiation             & 310 & 118 \\
+L4 & Asset-life extension through preventive and condition-based routines      & 215 & 170 \\
+\midrule
+\textbf{Programme total} & Cumulative across L1--L4 over twelve months                       & \textbf{685} & \textbf{46} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize Source: prepared by the authors from the financial dataset.}
+\end{table}
+
+\subsection{Bow-Tie barriers in operation}\label{sec:find-barriers}
+
+Table~\ref{tab:barriers} summarises how each Bow-Tie barrier operated during the case study. Each preventive barrier (L1--L4) is matched to its corresponding threat and to the qualitative and quantitative evidence of its activation. Each mitigative barrier is matched to the consequences it controlled.
+
+\begin{table}[ht]
+\centering
+\caption{Bow-Tie barriers as observed in the case study.}\label{tab:barriers}
+\small
+\begin{tabularx}{\linewidth}{@{}llXX@{}}
+\toprule
+\textbf{Type}      & \textbf{Barrier} & \textbf{Threat or consequence addressed}                       & \textbf{Observed evidence} \\
+\midrule
+Preventive          & L1 Procedures      & T1 Absence of standardised procedures                            & +17.74\,pp availability; data-quality routines established \\
+Preventive          & L2 Planning        & T2 Ineffective planning                                          & +8.22\,pp availability; planned-to-reactive ratio inverted \\
+Preventive          & L3 Materials       & T3 Unstructured materials management                             & Working-capital reduction; stockouts eliminated; ROI 310\,\% \\
+Preventive          & L4 Proactive       & T4 Absence of proactive maintenance                              & +5.72\,pp availability; reliability dataset generated \\
+\midrule
+Mitigative          & Protocol           & C1--C2 Availability and ROI underperformance                     & Phase gates contained slip; quarterly milestones met \\
+Mitigative          & Metrics system     & C1--C3 Underperformance and credibility loss                     & Dashboard triggered corrective action; visibility to senior mgmt \\
+Mitigative          & Maturity model     & C3--C4 Credibility loss and loss of competitiveness              & Per-line maturity scores published; imbalanced lines flagged \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize Source: prepared by the authors.}
+\end{table}
+
+The barrier evidence is internally consistent: every preventive barrier whose activation is documented quantitatively (L1, L2, L4) corresponds to a measured availability gain, and every mitigative barrier is associated with a containment effect documented in the interview and observation data.

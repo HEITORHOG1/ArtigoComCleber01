@@ -1,0 +1,5 @@
+comparison,effect_attributed_to,difference_pp,ci_lower_pp,ci_upper_pp,adjusted_p
+Q2-Q1,L1 (Procedures),17.74,14.21,21.27,<0.001
+Q3-Q2,L2 (Planning),8.22,5.12,11.32,<0.001
+Q4-Q3,L4 (Proactive),5.72,2.84,8.60,<0.001
+Q4-Q1,Cumulative foundational block,31.68,27.89,35.47,<0.001

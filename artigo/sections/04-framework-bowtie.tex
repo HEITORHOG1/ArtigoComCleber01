@@ -1,0 +1,86 @@
+% =====================================================================
+% Section 4 - Framework: Bow-Tie + Wireman Pyramid (~1200 words)
+% =====================================================================
+\section{The Bow-Tie--Pyramid framework}\label{sec:framework}
+
+This section develops the analytical framework that integrates the World-Class Maintenance Pyramid with Bow-Tie risk analysis. Section~\ref{sec:fr-pyramid} re-reads the Pyramid as a barrier system. Section~\ref{sec:fr-topevent} specifies the top event. Sections~\ref{sec:fr-threats}--\ref{sec:fr-mitigative} identify threats, consequences, and preventive and mitigative barriers. Section~\ref{sec:fr-diagram} presents the integrated diagram.
+
+\subsection{The Pyramid as a barrier system}\label{sec:fr-pyramid}
+
+The Wireman Pyramid (Figure~\ref{fig:pyramid}) orders ten organisational practices in three blocks. The foundational block (L1--L4) covers procedures and operational discipline, planning and scheduling, materials and inventory management, and proactive maintenance. The intermediate block (L5--L7) adds predictive maintenance, root cause analysis and modification management. The advanced block (L8--L10) brings reliability engineering, life cycle analysis and total cost optimisation. The Pyramid's normative content is that lines higher in the hierarchy depend on the lines below; investment in advanced practices yields diminishing or negative returns when the foundational block is weak.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/wireman-pyramid}}
+\caption{The World-Class Maintenance Pyramid: ten lines in three blocks. The foundational block (L1--L4) is the focus of the case-study intervention; the intermediate (L5--L7) and advanced (L8--L10) blocks were not deployed during the observation window.}
+\label{fig:pyramid}
+\par\smallskip
+{\footnotesize Source: prepared by the authors based on \textcite{wireman2003benchmarking}.}
+\end{figure}
+
+Re-read through the Bow-Tie lens, each foundational line corresponds to a \emph{preventive barrier}: a control whose presence intercepts a specific causal chain leading to programme failure. This re-reading is not metaphorical. The criterion for a Bow-Tie preventive barrier (a discrete, observable control that breaks the path from a specific threat to the top event) is met by each of L1 to L4 when defined as operational routines (standardised work, planning cycles, inventory policies, proactive task lists). The Pyramid orders these controls by dependency; the Bow-Tie shows what each control protects against.
+
+\subsection{Top event}\label{sec:fr-topevent}
+
+The top event is specified as \textquote{failure of a maintenance excellence programme due to premature adoption of advanced reliability engineering techniques}. The specification matters in three respects for the subsequent analysis. The failure is located at the \emph{programme} level rather than at the level of an individual asset or technique: the loss is the programme's overall ability to deliver world-class equipment availability and acceptable financial returns. The qualifier \emph{premature} locates the cause in the temporal ordering of practices rather than in the techniques themselves; advanced RE is not faulted in absolute terms, only when deployed before foundational barriers are in place. And the top event is observable through the joint trajectory of equipment availability and ROI: both must depart from world-class benchmarks for the top event to be considered realised.
+
+\subsection{Threats}\label{sec:fr-threats}
+
+Four threats are identified, each paired with a missing foundational barrier:
+
+\begin{description}
+\item[T1: Absence of standardised procedures and operational discipline.] Maintenance work is performed inconsistently, technician decisions are not anchored in written standards, and operational discipline is enforced informally if at all. The causal chain to the top event runs through high task variability, recurrent rework and the impossibility of deriving reliable failure data.
+\item[T2: Ineffective planning and scheduling.] Maintenance work is unplanned or planned reactively, parts and labour are mobilised in emergency mode, and routine preventive activities are postponed in favour of breakdown response. The chain runs through chronic backlog, asset starvation and inability to execute the maintenance strategy.
+\item[T3: Unstructured materials and inventory management.] Spare parts are not classified, stock policies are not differentiated by criticality, and supplier lead times are not managed. The chain runs through stockouts at the moment of failure, prolonged downtime and inflated working capital tied up in unprioritised inventory.
+\item[T4: Absence of proactive maintenance.] Maintenance is dominated by reactive intervention, with no systematic preventive or condition-based programme. The chain runs through accelerated equipment degradation and the inability to extract reliability data of the quality required by advanced RE techniques.
+\end{description}
+
+When any of these threats is unmitigated, the corresponding causal chain remains open and the programme is exposed to the top event regardless of investment in advanced techniques.
+
+\subsection{Consequences}\label{sec:fr-consequences}
+
+Four consequences capture the operational and organisational outcomes of the top event:
+
+\begin{description}
+\item[C1: Equipment availability below world-class benchmark.] Availability remains in the 60--80\,\% band typical of premature-adoption sites, well below the $\geq 85\,\%$ world-class threshold of \textcite{wireman2003benchmarking}.
+\item[C2: Negative or marginal return on investment.] Spending on advanced RE techniques and tooling exceeds the operational gains they produce, yielding payback periods that extend beyond the planning horizon.
+\item[C3: Organisational frustration and loss of credibility for the maintenance function.] Repeated failure of high-profile RE initiatives erodes trust between maintenance, operations and senior management, making future investments harder to authorise.
+\item[C4: Loss of competitiveness.] At plant level, sustained underperformance translates into higher production cost, lower throughput and reduced ability to compete on delivery and quality.
+\end{description}
+
+\subsection{Preventive barriers}\label{sec:fr-preventive}
+
+The four foundational lines of the Pyramid map directly onto the four threats:
+
+\begin{itemize}
+\item L1 (Procedures and Operational Discipline) intercepts T1 by establishing standardised work, written procedures and the operational discipline to follow them. L1 is also the precondition for the data-quality routines on which all subsequent barriers depend.
+\item L2 (Planning and Scheduling) intercepts T2 by introducing planned maintenance horizons, structured weekly schedules and resource allocation discipline. L2 transforms maintenance from a reactive function into a planned operation.
+\item L3 (Materials and Inventory Management) intercepts T3 by classifying spare parts by criticality, differentiating stock policies and integrating supplier management with the planning cycle.
+\item L4 (Proactive Maintenance) intercepts T4 by deploying systematic preventive and condition-based interventions, generating the reliability data quality on which any subsequent advanced RE programme would depend.
+\end{itemize}
+
+The barriers are interdependent: L2 cannot operate without the routines and data L1 produces; L3 cannot prioritise spares without the planning horizon L2 establishes; L4 cannot generate reliability data without the procedures, planning and materials infrastructure of L1--L3. The Pyramid's ordering is, in Bow-Tie terms, a barrier-dependency graph.
+
+\subsection{Mitigative barriers}\label{sec:fr-mitigative}
+
+Mitigative barriers act on the consequence side of the diagram, reducing the severity of the top event when it occurs and preventing escalation. Four mitigative barriers were activated in the case study:
+
+\begin{description}
+\item[M1: Implementation protocol.] A four-phase quarterly protocol governs the order, scope and review cadence of foundational-line deployment. The protocol contains slip and overrun by enforcing phase gates and milestone reviews.
+\item[M2: Metrics system.] A structured dashboard tracks availability, MTBF, MTTR and per-line maturity scores. The metrics system contains the consequence pathway by detecting deterioration early and triggering corrective action before availability drops back below the world-class threshold.
+\item[M3: Maturity model.] A $5 \times 10$ maturity matrix \parencite{oliveira2019development} tracks per-line maturity over time, exposing imbalanced configurations (advanced lines deployed without foundational support) and feeding the diagnostic loop that informs the next phase of investment.
+\item[M4: Continuous review.] Quarterly steering meetings close the loop by linking metric trends to maturity assessments and to the implementation protocol, preventing programme drift between phase gates.
+\end{description}
+
+\subsection{Integrated diagram}\label{sec:fr-diagram}
+
+Figure~\ref{fig:bowtie} presents the integrated Bow-Tie--Pyramid diagram. Threats are arranged on the left, consequences on the right, with the top event at the centre. Each preventive barrier is positioned between its corresponding threat and the top event; each mitigative barrier is positioned between the top event and the consequence pathway it controls. The diagram exposes a structural property of the framework: the four foundational lines of the Pyramid form a complete preventive barrier set against the four threats, and any unmitigated threat leaves the corresponding causal chain open. This is the analytical content that frames the empirical findings reported in Section~\ref{sec:findings}.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/bowtie-diagram}}
+\caption{Bow-Tie--Pyramid framework. The four foundational lines (L1--L4) act as preventive barriers, each intercepting a specific threat. The implementation protocol, metrics system and maturity model act as mitigative barriers on the consequence side.}
+\label{fig:bowtie}
+\par\smallskip
+{\footnotesize Source: prepared by the authors.}
+\end{figure}

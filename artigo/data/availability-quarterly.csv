@@ -1,0 +1,6 @@
+phase,period,month_end,availability_pct,increment_pp,line_introduced,line_routine
+Baseline,Q1 start,0,62.13,,,
+After L1,Q1 end,3,79.87,17.74,L1 Procedures and Operational Discipline,"standardised procedures, written work instructions, operational discipline"
+After L2,Q2 end,6,88.09,8.22,L2 Planning and Scheduling,"weekly planning cycle, scheduled maintenance windows, resource allocation"
+After L3,Q3 end,9,88.09,0.00,L3 Materials and Inventory Management,"spare-parts criticality classification, differentiated stock policies"
+After L4,Q4 end,12,93.81,5.72,L4 Proactive Maintenance,"preventive routines, condition monitoring, reliability data capture"

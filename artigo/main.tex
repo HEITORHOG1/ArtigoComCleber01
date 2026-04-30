@@ -1,0 +1,107 @@
+% =====================================================================
+% Bow-Tie risk assessment of premature reliability engineering adoption
+% Submission target: Journal of Quality in Maintenance Engineering (JQME)
+% Author metadata is held in title-page.tex (anonymised here for double-blind review)
+% Compile with: pdflatex -> biber -> pdflatex -> pdflatex
+% Anonymise this file (remove \author) before uploading the PDF to ScholarOne
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --- Encoding & language (British English per Emerald) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} % scalable Type 1 fonts (required by microtype)
+\usepackage[british]{babel}
+\usepackage{csquotes}
+
+% --- Layout ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{parskip}
+
+% --- Bibliography (Harvard author-year for Emerald) ---
+\usepackage[backend=biber,style=authoryear-comp,natbib=true,
+            maxcitenames=2,maxbibnames=99,
+            uniquename=false,uniquelist=false]{biblatex}
+\addbibresource{references.bib}
+
+% --- Tables and figures ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\usepackage{siunitx}
+\sisetup{group-separator={,},output-decimal-marker={.}}
+
+% --- TikZ ---
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing}
+
+% --- Math ---
+\usepackage{amsmath,amssymb}
+
+% --- Section style (Emerald uses numbered sections) ---
+\usepackage{titlesec}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+
+% --- Hyperlinks (load last) ---
+\usepackage[hidelinks]{hyperref}
+
+% --- Title block (anonymous; author metadata lives in title-page.tex) ---
+\title{From 62\,\% to 94\,\% Availability:\\
+A Bow-Tie Risk Assessment of Sequential vs.\ Simultaneous Implementation of World-Class Maintenance Practices. A Longitudinal Case Study}
+
+\author{Anonymised for double-blind review}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/00-abstract}
+
+\input{sections/01-introduction}
+\input{sections/02-literature-review}
+\input{sections/03-methodology}
+\input{sections/04-framework-bowtie}
+\input{sections/05-findings}
+\input{sections/06-discussion}
+\input{sections/07-conclusion}
+
+% =====================================================================
+% Declarations (Emerald submission requirements)
+% =====================================================================
+\section*{Declarations}
+
+\paragraph{Conflict of interest.} The authors declare no competing interests.
+
+\paragraph{Funding.}%
+%% Default: no external funding. If Cleber confirms a grant
+%% (CAPES / CNPq / FAPERJ / UCP institutional), update this line.
+This research received no specific grant from any funding agency in the public, commercial or not-for-profit sectors.
+
+\paragraph{Data availability.} The aggregated dataset supporting the findings of this study --- including the quarterly availability series, the Tukey HSD comparisons, the per-line ROI table and the service-order counts --- is openly available at%
+%% TBD: replace placeholder with the actual repository URL (and DOI if minted)
+%% before submission. Suggested host: GitHub or Zenodo with a CC-BY licence.
+\href{https://github.com/<TBD>/jqme-bowtie-pyramid-data}{\texttt{github.com/<TBD>/jqme-bowtie-pyramid-data}}.
+The underlying equipment-level CMMS records and individual interview transcripts are withheld under the case organisation's anonymity agreement and are available from the corresponding author upon reasonable request.
+
+\paragraph{Ethics statement.}%
+%% TBD: confirm whether the interview protocol was reviewed by an
+%% institutional research-ethics committee, or treated as exempt.
+All interview participants gave informed consent prior to participation; identifying details of individuals and of the case organisation were anonymised in line with the data agreement governing access to the site.
+
+\paragraph{AI usage statement.} The authors used AI-assisted writing tools for language editing and structural feedback during manuscript preparation. All scientific claims, data analysis and interpretation are the authors' own.
+
+%% Acknowledgements live on the separate title-page.tex per Emerald
+%% submission convention; not included in the anonymous manuscript.
+
+\printbibliography[title={References}]
+
+\end{document}

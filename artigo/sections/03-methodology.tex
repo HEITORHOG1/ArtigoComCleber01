@@ -1,0 +1,58 @@
+% =====================================================================
+% Section 3 - Methodology (~900 words)
+% =====================================================================
+\section{Methodology}\label{sec:methodology}
+
+\subsection{Research design}\label{sec:method-design}
+
+The study adopts a single longitudinal case-study design with a mixed-methods data strategy. Case-study methodology is appropriate when the research questions are explanatory and the phenomenon under study cannot be separated from its real-world context \parencite{yin2018case}. The case is selected as a critical and longitudinal instance in the sense of \textcite{yin2018case}: critical because the case organisation matches the boundary conditions of the premature-adoption pattern documented by \textcite{salonen2021practices}, with a baseline well below the world-class availability threshold, prior unsuccessful attempts at advanced RE deployment and an organisational predisposition to deploy advanced techniques out of sequence, providing a clean test of the Pyramid's diminishing-returns prediction; longitudinal because the twelve-month observation window isolates the marginal contribution of each foundational line as it is introduced, in a way that cross-sectional designs cannot. The mixed-methods element triangulates quantitative CMMS data with semi-structured interviews and direct observation, addressing the standard validity concerns of single-case research.
+
+The Bow-Tie frame is applied retrospectively as an analytical lens. The empirical intervention itself was structured around the Wireman Pyramid, not around Bow-Tie; the contribution of the Bow-Tie reading is to make the implicit sequencing logic explicit and to expose the barrier architecture that the Pyramid only orders.
+
+\subsection{Case organisation}\label{sec:method-case}
+
+The case organisation is a Brazilian discrete-manufacturing plant employing approximately 850 staff and operating three production lines.\footnote{The organisation is anonymised in this manuscript per the agreement with the case site. Geographic region (south-eastern Brazil) and broad sector (discrete manufacturing) are reported as contextual variables relevant to external validity.} Equipment availability at baseline was 62.13\,\%, well below the $\geq 85\,\%$ world-class threshold established by \textcite{wireman2003benchmarking}. The organisation had previously attempted, without sustained success, to adopt advanced RE techniques, representing a textbook instance of the premature-adoption pattern that motivates this study.
+
+\subsection{Phasing and intervention protocol}\label{sec:method-phasing}
+
+The intervention was structured in four quarterly phases over the calendar year (Table~\ref{tab:phases}). Line~1 (Procedures and Operational Discipline) was launched in Phase~1 and sustained throughout the twelve-month period, recognising its cross-cutting role as the foundation of the Pyramid. The remaining foundational lines were sequenced one per quarter: planning and scheduling in Phase~2, materials and inventory management in Phase~3, and proactive maintenance in Phase~4. No line of the intermediate or advanced blocks (L5--L10) was introduced during the study period, preserving the experimental contrast between fundamentals-only and the simultaneous advanced-techniques pattern that the literature documents.
+
+\begin{table}[ht]
+\centering
+\caption{Quarterly phasing of the sequential intervention.}\label{tab:phases}
+\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+\textbf{Phase} & \textbf{Pyramid line introduced} & \textbf{Status of L1} \\
+\midrule
+Q1 & Diagnostic baseline; L1 Procedures and Operational Discipline launched & Active \\
+Q2 & L2 Planning and Scheduling                                              & Active \\
+Q3 & L3 Materials and Inventory Management                                   & Active \\
+Q4 & L4 Proactive Maintenance                                                & Active \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize Source: prepared by the authors.}
+\end{table}
+
+\subsection{Data sources and triangulation}\label{sec:method-data}
+
+Three data sources were combined.
+
+\textbf{Quantitative CMMS data.} Equipment availability, mean time between failures (MTBF) and mean time to repair (MTTR) were extracted from the organisation's CMMS for each of the three production lines and for the 23 critical equipment items tracked over the twelve-month observation window. The CMMS held five years of historical maintenance records, supporting baseline establishment and the longitudinal contrast against the intervention period. Over the twelve-month window, 1\,247 service orders (487 preventive, 623 corrective and 137 predictive) and 342 unplanned-downtime events were recorded. The CMMS configuration and data-quality routines were themselves an outcome of L1, providing both the dependent variable and a quality-control mechanism for the dataset.
+
+\textbf{Semi-structured interviews.} Maintenance managers, planners, technicians and machine operators were interviewed at the close of each phase. The interview protocol probed perceived changes in routine, barriers to adoption and the qualitative interpretation of the quantitative trends. Interview data were analysed thematically and used to validate the quantitative findings and to populate the Bow-Tie barrier evidence (Section~\ref{sec:findings}).
+
+\textbf{Direct observation.} One of the authors was present on-site for structured observation periods during each phase, focusing on the operational implementation of the corresponding Pyramid line and on deviations from the intended routine.
+
+\subsection{Statistical validation}\label{sec:method-stats}
+
+Quantitative claims about per-line contributions were validated through a four-stage statistical strategy. Analysis of variance (ANOVA) was used to test whether availability differences across phases were statistically significant. Post-hoc Tukey honestly significant difference (HSD) tests identified which phase pairs differed reliably. Linear regression quantified the marginal contribution of each foundational line, controlling for production-line fixed effects. A statistical power analysis confirmed that the sample size and effect sizes observed allowed conclusions to be drawn with adequate power.\footnote{Full statistical output is available from the authors upon request.}
+
+\subsection{Application of the Bow-Tie frame}\label{sec:method-bowtie}
+
+Construction of the Bow-Tie frame proceeded in three steps. The top event was specified as \textquote{failure of a maintenance excellence programme due to premature adoption of advanced reliability engineering techniques}. Four threats were then derived from the foundational lines of the Pyramid: absence of standardised procedures, ineffective planning, unstructured materials management and absence of proactive maintenance. The four foundational lines themselves were mapped as preventive barriers (one per threat), with the implementation protocol, the metrics system and the maturity model mapped as mitigative barriers acting on the consequence side. The resulting diagram (Figure~\ref{fig:bowtie}) provides the analytical structure used in Sections~\ref{sec:framework} and \ref{sec:findings}.
+
+\subsection{Validity and limitations}\label{sec:method-validity}
+
+Internal validity is supported by triangulation across quantitative, interview and observational data, and by the four-stage statistical validation. External validity is the principal limitation: the single-case design precludes statistical generalisation, and the case-organisation context (Brazilian discrete manufacturing, mid-sized plant) constrains the range of settings to which the magnitude of the gains can be extrapolated. Construct validity for the Bow-Tie frame depends on the mapping between Pyramid lines and barriers, which is justified theoretically in Section~\ref{sec:framework}.
