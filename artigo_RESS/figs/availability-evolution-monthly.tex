@@ -1,0 +1,79 @@
+% =====================================================================
+% Monthly availability evolution (TikZ + pgfplots)
+% 12 monthly observations across the four quarterly phases, with vertical
+% phase-end markers at months 3 / 6 / 9 / 12.
+%
+% IMPORTANT: the y values below are PLACEHOLDERS keyed only to the
+% known quarter-end values from Tables 2-3 (62.13 baseline, 79.87 after
+% L1 at month 3, 88.09 after L2 at month 6, 88.09 after L3 at month 9,
+% 93.81 after L4 at month 12). The intermediate monthly values must be
+% replaced with the real CMMS extracts before the figure is included in
+% main.tex.
+%
+% TBD with Cleber: the 12 monthly availability values (per line or
+% aggregated). Do NOT \input this file until those values are provided.
+% =====================================================================
+\begin{tikzpicture}
+\begin{axis}[
+  width=13.0cm, height=8.0cm,
+  xmin=0, xmax=12,
+  ymin=55, ymax=100,
+  xtick={0,1,2,3,4,5,6,7,8,9,10,11,12},
+  ytick={60,70,80,85,90,100},
+  xlabel={Month of observation},
+  ylabel={Equipment availability (\%)},
+  ymajorgrids=true,
+  grid style={dashed, gray!30},
+  axis line style={black},
+  tick style={black},
+  legend style={
+    at={(0.98,0.05)}, anchor=south east,
+    font=\footnotesize, draw=gray!50
+  },
+  clip=false
+]
+
+% --- Monthly trajectory (PLACEHOLDER values; to be replaced with CMMS) ---
+\addplot+[
+  mark=*, mark size=2pt,
+  color=blue!70!black, line width=1.0pt,
+  mark options={fill=blue!70!black}
+] coordinates {
+  (0,  62.13) %% baseline (month 0)
+  (1,  68.00) %% TBD: real CMMS value
+  (2,  74.50) %% TBD: real CMMS value
+  (3,  79.87) %% Q1 close (after L1) -- known
+  (4,  82.50) %% TBD: real CMMS value
+  (5,  85.20) %% TBD: real CMMS value
+  (6,  88.09) %% Q2 close (after L2) -- known
+  (7,  87.80) %% TBD: real CMMS value
+  (8,  87.95) %% TBD: real CMMS value
+  (9,  88.09) %% Q3 close (after L3) -- known
+  (10, 89.40) %% TBD: real CMMS value
+  (11, 91.60) %% TBD: real CMMS value
+  (12, 93.81) %% Q4 close (after L4) -- known
+};
+\addlegendentry{Monthly availability (placeholder)}
+
+% --- Phase-end vertical markers at months 3 / 6 / 9 / 12 ---
+\draw[gray!60!black, dashed, line width=0.5pt]
+  (axis cs:3,55) -- (axis cs:3,100)
+  node[above, font=\footnotesize, text=gray!60!black] {Q1: L1};
+\draw[gray!60!black, dashed, line width=0.5pt]
+  (axis cs:6,55) -- (axis cs:6,100)
+  node[above, font=\footnotesize, text=gray!60!black] {Q2: L2};
+\draw[gray!60!black, dashed, line width=0.5pt]
+  (axis cs:9,55) -- (axis cs:9,100)
+  node[above, font=\footnotesize, text=gray!60!black] {Q3: L3};
+\draw[gray!60!black, dashed, line width=0.5pt]
+  (axis cs:12,55) -- (axis cs:12,100)
+  node[above, font=\footnotesize, text=gray!60!black] {Q4: L4};
+
+% --- World-class threshold line (>= 85 %, Wireman 2003) ---
+\draw[red!70!black, dashed, line width=0.7pt]
+  (axis cs:0,85) -- (axis cs:12,85);
+\node[font=\footnotesize, text=red!70!black, fill=white, inner sep=1.5pt]
+  at (axis cs:0.5, 85) [above right=1pt] {World-class threshold ($\geq$\,85\,\%, Wireman 2003)};
+
+\end{axis}
+\end{tikzpicture}

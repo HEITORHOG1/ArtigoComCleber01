@@ -1,0 +1,6 @@
+intervention_stage,period_start,period_end,stage_index,active_barriers,design_note,dataset_id,generator_seed,data_origin
+pre_intervention,2024-01,2024-12,0,none,Twelve-month pre-period,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B1_active,2025-01,2025-03,1,B1,Three-month synthetic sequential activation stage,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B1_B2_active,2025-04,2025-06,2,B1|B2,Three-month synthetic sequential activation stage,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B1_B2_B3_active,2025-07,2025-09,3,B1|B2|B3,Three-month synthetic sequential activation stage,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B1_B2_B3_B4_active,2025-10,2025-12,4,B1|B2|B3|B4,Three-month synthetic sequential activation stage,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE

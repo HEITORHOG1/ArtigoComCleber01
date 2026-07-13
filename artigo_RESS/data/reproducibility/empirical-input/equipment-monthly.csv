@@ -1,0 +1,1 @@
+equipment_id,observation_month,scheduled_hours,uptime_hours,downtime_hours,failure_events,mtbf_hours,mttr_hours,availability,source_system,source_record_id,extracted_at

@@ -1,0 +1,33 @@
+%% Figure 6 — DAG da rede Bayesiana (estrutura exata da extracao, p. 37:
+%% T1-T4 -> B1-B4 -> TE -> M1-M3; setas tracejadas vermelhas B1 -> B2,B3,B4).
+\begin{tikzpicture}[
+  font=\footnotesize,
+  rv/.style={draw=black!70, circle, minimum size=8mm, inner sep=0pt, fill=black!4},
+  tev/.style={rv, fill=red!10, line width=0.8pt},
+  lk/.style={-{Stealth[length=1.9mm]}, black!60, line width=0.55pt},
+  dep/.style={-{Stealth[length=1.9mm]}, red!75!black, dashed, line width=0.6pt},
+]
+% threats
+\node[rv] (t1) at (0,2.1)   {T1};
+\node[rv] (t2) at (2.2,2.1) {T2};
+\node[rv] (t3) at (4.4,2.1) {T3};
+\node[rv] (t4) at (6.6,2.1) {T4};
+% preventive barriers
+\node[rv] (b1) at (0,0)   {B1};
+\node[rv] (b2) at (2.2,0) {B2};
+\node[rv] (b3) at (4.4,0) {B3};
+\node[rv] (b4) at (6.6,0) {B4};
+% top event
+\node[tev] (te) at (3.3,-1.9) {TE};
+% mitigative barriers
+\node[rv] (m1) at (1.1,-3.7) {M1};
+\node[rv] (m2) at (3.3,-3.7) {M2};
+\node[rv] (m3) at (5.5,-3.7) {M3};
+% static Bow-Tie structure (solid)
+\foreach \i in {1,2,3,4} { \draw[lk] (t\i) -- (b\i); \draw[lk] (b\i) -- (te); }
+\foreach \j in {1,2,3} { \draw[lk] (te) -- (m\j); }
+% conditional dependence of B2-B4 on B1 (dashed red)
+\draw[dep] (b1) to[bend left=22] (b2);
+\draw[dep] (b1) to[bend left=28] (b3);
+\draw[dep] (b1) to[bend left=32] (b4);
+\end{tikzpicture}

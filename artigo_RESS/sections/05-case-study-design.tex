@@ -1,0 +1,38 @@
+﻿\section{Case-study design}\label{sec:case}
+
+\subsection{Case selection and unit of analysis}\label{sec:case-selection}
+The case is a Brazilian discrete-manufacturing plant with approximately 850 staff distributed across operations and maintenance functions, with the maintenance function organised as a shared service across three production lines. The plant operates a multi-shift regime typical of mid-to-large discrete-manufacturing operations in the Brazilian sector benchmarked by \cite{abraman2024national}; specific sector code, revenue band and equipment-vintage detail are not reported under the anonymity agreement with the case organisation. The plant is selected as a critical case \cite{yin2018case} matching the boundary conditions of the premature-adoption pattern documented in the literature \cite{salonen2021practices,abraman2024national}: prior investment in advanced reliability-engineering tools (condition monitoring, predictive maintenance pilots, an installed CMMS) coexisting with a baseline availability ($A_0 = 0.6213$) deep in the below-threshold band identified by \cite{abraman2024national}. Of the 23 items classified as critical under the ABC-criticality scheme adopted during the planning phase (Table~\ref{tab:intervention}, Q2), $n = 16$ items satisfied the data-completeness criterion (continuous monthly availability series across the twelve months in the CMMS). Unit of analysis is the equipment-quarter; the retained $n = 16$ items pooled across four quarters yield $N = 64$ observations. The seven excluded items were either commissioned mid-period, undergoing major refurbishment, or had chronic CMMS recording gaps. Because the three lines are exposed to identical phases of the intervention and share the same maintenance organisation, the primary analysis pools across lines; line-level effects are reported only descriptively and the limitation that this introduces is discussed in Section~\ref{sec:limitations}.
+
+\subsection{Intervention protocol}\label{sec:protocol}
+The intervention is structured in four quarterly phases with one preventive barrier activated per phase. Activation is instrumented with specific deliverables (Table~\ref{tab:intervention}) and measured by the compliance proxy defined in Section~\ref{sec:proxy-pfd}.
+
+\begin{table}[pos=htbp]
+\centering
+\caption{Intervention phasing and deliverables.}\label{tab:intervention}
+\begin{tabular}{@{}llp{6.2cm}l@{}}
+\toprule
+Phase & Barrier & Principal deliverables & Compliance target \\
+\midrule
+Q1 & B1 (L1) & 127 tasks mapped; 45 standard operating procedures written; 70 technicians trained; audit routine launched & Procedural adherence $\geq 80\%$ \\
+Q2 & B2 (L2) & ABC-criticality classification of 300 items; 847-order pre-intervention backlog prioritised (subset of the 1{,}247 total orders processed in-window); weekly schedule; planning meetings & Schedule compliance $\geq 90\%$ \\
+Q3 & B3 (L3) & Full inventory; 2{,}347 SKUs ABC-classified; differentiated min/max stock policies; supplier contracts & Critical-SKU stockout $\leq 2\%$ \\
+Q4 & B4 (L4) & Preventive plans on all critical equipment; 12 inspection routes; CBM-driven work-order generation & Early-detection rate $\geq 70\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data sources and triangulation}\label{sec:data}
+Three data sources are combined: (i) CMMS data covering equipment availability, mean time between failures (MTBF), mean time to repair (MTTR), and a population of 1{,}247 service orders processed in the twelve-month observation window (of which 342 originate from unplanned-downtime events and 847 represent the pre-intervention backlog prioritised during Q2); (ii) semi-structured interviews at the end of each phase; (iii) direct observation on-site during each phase. The three streams are cross-validated to mitigate single-source bias and CMMS data-quality dependence (Section~\ref{sec:proxy-pfd}).
+
+The compliance indicators are measured over different observation windows and against different denominators---audited task samples for B1, on-time plan closures for B2, Class-A stock exposure for B3, monitored events for B4---and these are not directly comparable across barriers; the per-indicator observation window, numerator, denominator, source and exclusion rule are documented in Appendix~\ref{app:pfd} and, in fuller form, in the supplementary provenance table released with the dataset. Two disclosures belong here as well. First, the authors participated in the design and delivery of the intervention as well as in its evaluation; this implementer--evaluator dual role is declared as a competing interest and analysed as a threat to internal validity in Section~\ref{sec:limitations}. Second, the interview and observation components involved maintenance staff with informed, voluntary participation, and all operational and personnel data are anonymised and reported only in aggregate (see the Ethics declaration).
+
+\subsection{Statistical analysis strategy}\label{sec:stats}
+Because the same $n = 16$ equipment items are measured across four quarterly phases, the availability trajectory has a repeated-measures structure that violates the independence assumption of one-way ANOVA. The primary analysis is therefore the linear mixed-effects model of Eq.~\eqref{eq:lmm}, which represents the repeated-measures dependence explicitly through an equipment-level random intercept; the one-way ANOVA is retained only as a secondary, sensitivity analysis, reported because it remains the convention in the maintenance literature \cite{salonen2021practices,oliveira2019development} and because its residual diagnostics (Shapiro--Wilk for normality; Breusch--Pagan for homoscedasticity; Durbin--Watson for residual auto-correlation) and post-hoc Tukey HSD pairwise comparisons document where the simpler model is and is not adequate. Effect size is reported as partial $\eta^2$ for the ANOVA and through the variance components (intraclass correlation) for the mixed model. The mixed-effects phase effect is re-estimated under the model
+\begin{equation}\label{eq:lmm}
+A_{ij} = \mu + \tau_j + b_i + \varepsilon_{ij},
+\qquad
+b_i \sim \mathcal{N}(0, \sigma_b^2),
+\quad
+\varepsilon_{ij} \sim \mathcal{N}(0, \sigma^2),
+\end{equation}
+where $A_{ij}$ is the availability of equipment $i$ in phase $j$, $\tau_j$ is the fixed effect of phase $j$, $b_i$ is an equipment-specific random intercept and $\varepsilon_{ij}$ is the residual. The Durbin--Watson statistic from the one-way ANOVA is the primary diagnostic of the residual auto-correlation that the random-intercept term in Eq.~\eqref{eq:lmm} is intended to absorb. All analyses are implemented in R 4.1.2 (\texttt{stats}, \texttt{car}, \texttt{lmtest}, \texttt{lme4}, \texttt{lmerTest}, \texttt{emmeans}).

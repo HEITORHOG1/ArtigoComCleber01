@@ -1,0 +1,5 @@
+barrier,barrier_name,period,demands_n,conforming_n,proxy_definition,observation_window,status
+B1,Procedures,post-Q1,999,999,Procedural-adherence audit samples,fill-real-dates,EXEMPLO_APAGAR
+B2,Planning,post-Q2,999,999,On-time closure of scheduled plans,fill-real-dates,EXEMPLO_APAGAR
+B3,Materials,post-Q3,999,999,Class-A stock-withdrawal demands (NOT SKU-days),fill-real-dates,EXEMPLO_APAGAR
+B4,Proactive,post-Q4,999,999,Early-detection on monitored failure events,fill-real-dates,EXEMPLO_APAGAR

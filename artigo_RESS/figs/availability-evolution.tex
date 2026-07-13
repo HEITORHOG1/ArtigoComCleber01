@@ -1,0 +1,88 @@
+% =====================================================================
+% Availability evolution (TikZ + pgfplots)
+% Equipment availability across the twelve-month observation window,
+% sampled at the four quarter-end checkpoints. Self-contained; embed
+% inside a figure environment.
+% Numbers consistent with Table 2 (tab:availability).
+% =====================================================================
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.5cm, height=8.0cm,
+  xmin=-0.5, xmax=13,
+  ymin=55, ymax=100,
+  xtick={0,3,6,9,12},
+  xticklabels={Month 0, Month 3, Month 6, Month 9, Month 12},
+  xticklabel style={font=\footnotesize, yshift=-2pt},
+  ytick={60,70,80,85,90,100},
+  ylabel={Equipment availability (\%)},
+  xlabel={Months from baseline (Q1 end = month 3, Q2 end = 6, Q3 end = 9, Q4 end = 12)},
+  ymajorgrids=true,
+  grid style={dashed, gray!30},
+  axis line style={black},
+  tick style={black},
+  clip=false
+]
+
+% --- Phase boundary markers (drawn first so they sit behind the data line) ---
+\draw[gray!50!black, dashed, line width=0.4pt]
+  (axis cs:3,55) -- (axis cs:3,100);
+\draw[gray!50!black, dashed, line width=0.4pt]
+  (axis cs:6,55) -- (axis cs:6,100);
+\draw[gray!50!black, dashed, line width=0.4pt]
+  (axis cs:9,55) -- (axis cs:9,100);
+\draw[gray!50!black, dashed, line width=0.4pt]
+  (axis cs:12,55) -- (axis cs:12,100);
+
+% --- Reference line at the world-class threshold ---
+\draw[red!70!black, dashed, line width=0.7pt]
+  (axis cs:-0.5,85) -- (axis cs:13,85);
+\node[font=\footnotesize, text=red!70!black, fill=white, inner sep=1.5pt]
+  at (axis cs:0, 85) [above right=1pt] {World-class threshold ($\geq$\,85\,\%, Wireman 2003)};
+
+% --- Quarter-end trajectory (5 anchor points, all observed) ---
+\addplot+[
+  mark=*, mark size=2.6pt,
+  color=blue!70!black, line width=1.0pt,
+  mark options={fill=blue!70!black, draw=blue!70!black}
+] coordinates {
+  (0,  62.13)
+  (3,  79.87)
+  (6,  88.09)
+  (9,  88.09)
+  (12, 93.81)
+};
+
+% --- Phase labels at the top of the chart ---
+\node[font=\footnotesize, text=gray!60!black]
+  at (axis cs:1.5,  98) {Q1: L1};
+\node[font=\footnotesize, text=gray!60!black]
+  at (axis cs:4.5,  98) {Q2: L2};
+\node[font=\footnotesize, text=gray!60!black]
+  at (axis cs:7.5,  98) {Q3: L3};
+\node[font=\footnotesize, text=gray!60!black]
+  at (axis cs:10.5, 98) {Q4: L4};
+
+% --- Per-phase increment annotations ---
+\node[font=\footnotesize\bfseries, text=blue!70!black]
+  at (axis cs:3,  79.87) [above=4pt] {+17.74\,pp};
+\node[font=\footnotesize\bfseries, text=blue!70!black]
+  at (axis cs:6,  88.09) [above=4pt] {+8.22\,pp};
+\node[font=\footnotesize\bfseries, text=gray!60!black]
+  at (axis cs:9,  88.09) [above=4pt] {0.00\,pp};
+\node[font=\footnotesize\bfseries, text=blue!70!black]
+  at (axis cs:12, 93.81) [above=4pt] {+5.72\,pp};
+
+% --- Numerical values at each marker ---
+\node[font=\footnotesize, text=blue!70!black]
+  at (axis cs:0,  62.13) [below=4pt] {62.13\,\%};
+\node[font=\footnotesize, text=blue!70!black]
+  at (axis cs:3,  79.87) [below=4pt] {79.87\,\%};
+\node[font=\footnotesize, text=blue!70!black]
+  at (axis cs:6,  88.09) [below right=2pt] {88.09\,\%};
+\node[font=\footnotesize, text=blue!70!black]
+  at (axis cs:9,  88.09) [below left=2pt] {88.09\,\%};
+\node[font=\footnotesize, text=blue!70!black]
+  at (axis cs:12, 93.81) [below=4pt] {93.81\,\%};
+
+\end{axis}
+\end{tikzpicture}

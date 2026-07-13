@@ -4,18 +4,20 @@ Skills locais ao projeto, organizadas por escopo. Carregamento automatico pelo C
 
 **Projeto:** artigo cientifico co-autorado entre **Cleber Mange Esteves** (autor principal) e **Heitor Oliveira Goncalves** (co-autor), derivado da dissertacao do Cleber defendida na UCP em 10/01/2026.
 
-**Titulo de trabalho:** "From 62% to 94% Availability: A Bow-Tie Risk Assessment of Sequential vs. Simultaneous Implementation of World-Class Maintenance Practices - A Longitudinal Case Study"
+**Dois manuscritos derivados** (atualizado 2026-07-13):
 
-**Venue alvo:** Journal of Quality in Maintenance Engineering (JQME), Emerald, Q2.
+- **Artigo A (JQME, Emerald Q2)** - `artigo/` - "From 62% to 94% Availability: A Bow-Tie Risk Assessment of Sequential Implementation..." - draft completo, lente Bow-Tie qualitativa, Harvard.
+- **Artigo B (RESS, Elsevier Q1) <- alvo atual** - `artigo_RESS/` - "Quantitative Bow-Tie and Bayesian-Network Modelling of Maintenance-Programme Failure..." - base: Manuscrito_JRESS.pdf (~90-95%), refs numericas; plano em `artigo_RESS/PLANO-PUBLICACAO-RESS.md`.
 
-**Status:** artigo nao iniciado - apenas planejamento e preparacao.
+Mesmos dados, contribuicoes distintas: nao submeter simultaneamente sem declaracao mutua (ver `dissertacao-contexto`).
 
 ## As skills
 
 | Skill | Quando usar | Carregamento |
 | --- | --- | --- |
 | [`dissertacao-contexto`](dissertacao-contexto/SKILL.md) | Sempre que mencionar dissertacao, Cleber, Piramide, EC, RQ ou qualquer tema do projeto | **Auto** (contexto base) |
-| [`submissao-jqme`](submissao-jqme/SKILL.md) | Ao preparar manuscrito ou planejar submissao para JQME | Auto / via menu |
+| [`submissao-ress`](submissao-ress/SKILL.md) | Ao preparar manuscrito ou planejar submissao para RESS (Artigo B - alvo atual) | Auto / via menu |
+| [`submissao-jqme`](submissao-jqme/SKILL.md) | Ao preparar manuscrito ou planejar submissao para JQME (Artigo A) | Auto / via menu |
 | [`pesquisar-referencias`](pesquisar-referencias/SKILL.md) | Para buscar e adicionar refs ao BibTeX do artigo | `/pesquisar-referencias [tema]` |
 | [`validar-referencias`](validar-referencias/SKILL.md) | Para validar integridade do BibTeX e citacoes | `/validar-referencias` |
 | [`validar-coerencia`](validar-coerencia/SKILL.md) | Para verificar coerencia interna abstract <-> conclusion <-> RQs <-> Bow-Tie | `/validar-coerencia` |
@@ -32,6 +34,13 @@ Skills locais ao projeto, organizadas por escopo. Carregamento automatico pelo C
 - Disciplina zero-invencao (nao inventar dados, refs, DOIs)
 - Divergencia conhecida da dissertacao: ROI 685% (PT) vs 8.582% (EN) - usar 685% e confirmar com Cleber
 - Mapeamento Bow-Tie: top event, ameacas (causas), consequencias, barreiras preventivas (Linhas 1-4) e mitigativas (protocolo + metricas + maturidade)
+
+### `submissao-ress`
+
+- Regras RESS/Elsevier: <13k palavras incl. refs, abstract <=200 palavras, <=6 keywords, highlights 3-5 bullets <=85 chars em arquivo separado, refs numericas por ordem de aparicao
+- Itens obrigatorios: 4 revisores sugeridos, competing interests (.docx oficial), CRediT, data availability sem placeholders, declaracao de IA
+- Editorial Manager ([editorialmanager.com/jress](https://www.editorialmanager.com/jress/)), single anonymized, Your Paper Your Way
+- Estrategia anti-desk-rejection (vender a metodologia, nao o caso) + escada de fallback
 
 ### `submissao-jqme`
 

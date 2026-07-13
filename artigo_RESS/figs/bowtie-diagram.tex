@@ -1,0 +1,101 @@
+% =====================================================================
+% Bow-Tie diagram (TikZ)
+% Threats (left) -> preventive barriers -> top event -> mitigative
+% barriers -> consequences (right).
+% Self-contained tikzpicture; embed inside a figure environment.
+% Wrap with \resizebox{\linewidth}{!}{...} when including for fit.
+% =====================================================================
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  threat/.style={
+    rectangle, draw=red!60!black, fill=red!8,
+    rounded corners=2pt, text width=2.7cm, align=center,
+    minimum height=0.9cm, inner sep=3pt
+  },
+  consequence/.style={
+    rectangle, draw=orange!85!black, fill=orange!10,
+    rounded corners=2pt, text width=2.7cm, align=center,
+    minimum height=0.9cm, inner sep=3pt
+  },
+  pbarrier/.style={
+    rectangle, draw=green!55!black, fill=green!18,
+    text width=1.9cm, align=center,
+    minimum height=0.8cm, font=\sffamily\footnotesize\bfseries,
+    inner sep=3pt
+  },
+  mbarrier/.style={
+    rectangle, draw=teal!70!black, fill=teal!12,
+    text width=1.9cm, align=center,
+    minimum height=0.8cm, font=\sffamily\footnotesize\bfseries,
+    inner sep=3pt
+  },
+  topevent/.style={
+    rectangle, draw=black, fill=yellow!35, very thick,
+    text width=3.0cm, align=center,
+    minimum height=2.3cm, font=\sffamily\bfseries
+  },
+  >={Stealth[length=2.2mm,width=1.6mm]},
+  arrow/.style={->, line width=0.6pt, draw=black!70}
+]
+
+  % --- Top event (centre) ---
+  \node[topevent] (TE) at (0,0)
+    {Failure of maintenance excellence programme due to premature RE adoption};
+
+  % --- Threats (left, vertical column) ---
+  \node[threat] (T1) at (-8.0, 3.2) {T1: No standardised procedures};
+  \node[threat] (T2) at (-8.0, 1.1) {T2: Ineffective planning};
+  \node[threat] (T3) at (-8.0,-1.1) {T3: Unstructured materials};
+  \node[threat] (T4) at (-8.0,-3.2) {T4: No proactive maintenance};
+
+  % --- Preventive barriers (left, between threats and TE) ---
+  \node[pbarrier] (B1) at (-4.0, 3.2) {L1\\Procedures};
+  \node[pbarrier] (B2) at (-4.0, 1.1) {L2\\Planning};
+  \node[pbarrier] (B3) at (-4.0,-1.1) {L3\\Materials};
+  \node[pbarrier] (B4) at (-4.0,-3.2) {L4\\Proactive};
+
+  % --- Consequences (right, vertical column) ---
+  \node[consequence] (C1) at (8.0, 3.2) {C1: Availability below WC band};
+  \node[consequence] (C2) at (8.0, 1.1) {C2: Negative or marginal ROI};
+  \node[consequence] (C3) at (8.0,-1.1) {C3: Organisational frustration};
+  \node[consequence] (C4) at (8.0,-3.2) {C4: Loss of competitiveness};
+
+  % --- Mitigative barriers (right, between TE and consequences) ---
+  \node[mbarrier] (M1) at (4.0, 3.2) {M1\\Protocol};
+  \node[mbarrier] (M2) at (4.0, 1.1) {M2\\Metrics};
+  \node[mbarrier] (M3) at (4.0,-1.1) {M3\\Maturity};
+  \node[mbarrier] (M4) at (4.0,-3.2) {M4\\Review};
+
+  % --- Threats -> preventive barriers ---
+  \draw[arrow] (T1) -- (B1);
+  \draw[arrow] (T2) -- (B2);
+  \draw[arrow] (T3) -- (B3);
+  \draw[arrow] (T4) -- (B4);
+
+  % --- Preventive barriers -> Top event ---
+  \draw[arrow] (B1) -- (TE.north west);
+  \draw[arrow] (B2) -- (TE.west);
+  \draw[arrow] (B3) -- (TE.west);
+  \draw[arrow] (B4) -- (TE.south west);
+
+  % --- Top event -> Mitigative barriers ---
+  \draw[arrow] (TE.north east) -- (M1);
+  \draw[arrow] (TE.east) -- (M2);
+  \draw[arrow] (TE.east) -- (M3);
+  \draw[arrow] (TE.south east) -- (M4);
+
+  % --- Mitigative barriers -> Consequences ---
+  \draw[arrow] (M1) -- (C1);
+  \draw[arrow] (M2) -- (C2);
+  \draw[arrow] (M3) -- (C3);
+  \draw[arrow] (M4) -- (C4);
+
+  % --- Side labels: prevent / mitigate ---
+  \node[font=\sffamily\bfseries\small, text=green!50!black] at (-6,4.4) {Preventive side};
+  \node[font=\sffamily\bfseries\small, text=teal!60!black]  at ( 6,4.4) {Mitigative side};
+
+  % --- Top labels: threats / consequences ---
+  \node[font=\sffamily\bfseries\small, text=red!70!black]    at (-8,4.4) {Threats};
+  \node[font=\sffamily\bfseries\small, text=orange!90!black] at ( 8,4.4) {Consequences};
+
+\end{tikzpicture}

@@ -1,0 +1,51 @@
+%% Figure 5 — forest plot dos pfds pos-ativacao (valores exatos do PDF-fonte,
+%% Tabela 6 / Figura 5: B1 0.20 [0.15,0.25]; B2 0.08 [0.06,0.10];
+%% B3 2.1e-5 Bayes (CrI < 1e-3); B4 0.29 [0.19,0.42]; teto SIL-1 em 0.10).
+%% Marca unica em tinta neutra (linhas ja identificadas no eixo Y); referencia
+%% tracejada; rotulos de valor diretos acima de cada intervalo.
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.94\linewidth, height=5.6cm,
+  xmin=-0.015, xmax=0.52,
+  ymin=0.55, ymax=4.95,
+  xlabel={Post-activation $\mathrm{pfd}$ with Wilson 95\,\% confidence interval},
+  xtick={0,0.10,0.20,0.30,0.40,0.50},
+  x tick label style={font=\footnotesize, /pgf/number format/fixed, /pgf/number format/precision=2},
+  ytick={4,3,2,1},
+  yticklabels={B1 Procedures, B2 Planning, B3 Materials, B4 Proactive},
+  y tick label style={font=\footnotesize},
+  label style={font=\footnotesize},
+  xmajorgrids, grid style={black!12},
+  axis line style={black!55}, tick style={black!55},
+  clip=false,
+]
+% pfd = 0.10 reference level (IEC 61511-3 SIL-1 pfd_avg band; reference only, no SIL claim)
+\draw[dashed, black!55] (axis cs:0.10,0.55) -- (axis cs:0.10,4.95)
+  node[above, font=\scriptsize, black!70, align=center] {$\mathrm{pfd}=0.10$ (ref.)};
+% B1: 0.20 [0.15, 0.25]
+\addplot[only marks, mark=*, mark size=1.9pt, black,
+  error bars/.cd, x dir=both, x explicit,
+  error bar style={black, line width=0.8pt},
+  error mark options={rotate=90, black, mark size=1.6pt, line width=0.8pt}]
+  coordinates { (0.20,4) +- (0.05,0) };
+\node[above, font=\scriptsize, yshift=1.4mm] at (axis cs:0.20,4) {0.20 [0.15, 0.25]};
+% B2: 0.08 [0.06, 0.10]
+\addplot[only marks, mark=*, mark size=1.9pt, black,
+  error bars/.cd, x dir=both, x explicit,
+  error bar style={black, line width=0.8pt},
+  error mark options={rotate=90, black, mark size=1.6pt, line width=0.8pt}]
+  coordinates { (0.08,3) +- (0.02,0) };
+\node[above, font=\scriptsize, yshift=1.4mm, anchor=south east, xshift=1mm] at (axis cs:0.08,3) {0.08 [0.06, 0.10]};
+% B3: 2.1e-5 (Bayes; CrI < 1e-3) — ponto ~0 na escala linear, sem barra visivel
+\addplot[only marks, mark=*, mark size=1.9pt, black] coordinates { (0.000021,2) };
+\node[right, font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:0.018,2)
+  {$2.1\times10^{-5}$ (Bayes; CrI ${<}\,10^{-3}$)};
+% B4: 0.29 [0.19, 0.42] — assimetrico
+\addplot[only marks, mark=*, mark size=1.9pt, black,
+  error bars/.cd, x dir=both, x explicit,
+  error bar style={black, line width=0.8pt},
+  error mark options={rotate=90, black, mark size=1.6pt, line width=0.8pt}]
+  coordinates { (0.29,1) += (0.13,0) -= (0.10,0) };
+\node[above, font=\scriptsize, yshift=1.4mm] at (axis cs:0.29,1) {0.29 [0.19, 0.42]};
+\end{axis}
+\end{tikzpicture}

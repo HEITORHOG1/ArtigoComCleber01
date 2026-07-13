@@ -1,0 +1,23 @@
+﻿%% Figure 4 — pipeline analitico em 7 passos (rotulos exatos da extracao, p. 25).
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  stp/.style={draw=black!70, rounded corners=2pt, align=center, inner sep=3.5pt,
+               text width=29mm, minimum height=13mm, fill=blue!6},
+  lk/.style={-{Stealth[length=2mm]}, black!60, line width=0.6pt},
+]
+\node[stp] (s1) at (0,0)    {\textbf{1.~Case setup}\\ 16 critical equipment\\ $\times$ 4 quarters};
+\node[stp] (s2) at (3.75,0) {\textbf{2.~Bow-Tie model}\\ 4 preventive +\\ 3 mitigative barriers};
+\node[stp] (s3) at (7.5,0)  {\textbf{3.~PFD estimation}\\ Compliance proxy\\ $\rightarrow$ Wilson 95\,\% CI};
+\node[stp] (s4) at (11.25,0){\textbf{4.~LOPA + $\beta$}\\ Aggregate rrf;\\ $\beta \in \{0.05, 0.10, 0.20\}$};
+\node[stp] (s5) at (1.9,-2.5)  {\textbf{5.~Statistical val.}\\ ANOVA $F(3,60)$ +\\ LMM random intercept};
+\node[stp] (s6) at (5.65,-2.5) {\textbf{6.~Bayesian network}\\ Forward + backward inference;\\ B4 dynamic update};
+\node[stp] (s7) at (9.4,-2.5)  {\textbf{7.~Monte Carlo ROI}\\ $B = 10\,000$ triangular replicates\\ $\rightarrow$ ROI\,/\,payback distr.};
+\draw[lk] (s1) -- (s2);
+\draw[lk] (s2) -- (s3);
+\draw[lk] (s3) -- (s4);
+\draw[lk] (s4.south) .. controls +(0,-1.1) and +(1.6,0.9) .. (s5.north east);
+\draw[lk] (s5) -- (s6);
+\draw[lk] (s6) -- (s7);
+\end{tikzpicture}%
+}

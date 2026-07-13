@@ -1,0 +1,10 @@
+claim_id,metric,ress_manuscript_value,dissertation_value,legacy_csv_value,status,resolution_rule
+C01,Final availability (%),93.40,93.81,93.81,UNRESOLVED,Recompute from the real equipment-month panel and update every output
+C02,Cumulative availability change (pp),31.27,31.68,31.68,UNRESOLVED,Recompute from the same primary cohort and phase definition
+C03,ANOVA F(3;60),48.21,47.83,47.83,UNRESOLVED,Recompute from the 64 real equipment-quarter observations
+C04,Tukey Q4-Q3 adjusted p,0.233,<0.001,<0.001,UNRESOLVED,Recompute from the real observations; never edit manually
+C05,Mixed-model chi-square(3),80.51,NOT_REPORTED,NOT_AVAILABLE,UNSUPPORTED,Requires the real repeated-measures panel
+C06,ICC,0.156,NOT_REPORTED,NOT_AVAILABLE,UNSUPPORTED,Requires fitted mixed-model variance components
+C07,Programme ROI (%),682,685,685,UNRESOLVED,Recompute from dated and sourced financial records
+C08,Simple payback (days),47,46,46,UNRESOLVED,Recompute from the agreed cash-flow convention
+C09,Out-of-sample validation,NOT_PERFORMED,NOT_PERFORMED,NOT_AVAILABLE,NOT_PERFORMED,Do not claim validation until a prespecified holdout is executed

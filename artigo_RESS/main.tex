@@ -1,0 +1,210 @@
+%% ============================================================================
+%% artigo_RESS/main.tex
+%% RESS (Reliability Engineering & System Safety, Elsevier) submission scaffold
+%% Elsevier CAS single-column class (cas-sc) — RESS is typeset single column
+%% and requires the review manuscript in single-column format (<13,000 words
+%% INCLUDING references).
+%%
+%% CONTENT SOURCE: fonte/Manuscrito_JRESS.pdf (Cleber's advanced draft).
+%% The frontmatter below (title, author, abstract, highlights, keywords,
+%% nomenclature) was transcribed verbatim from that PDF. The body sections
+%% are skeletons: port them from the original .tex source (ask Cleber for it
+%% — the PDF was compiled from elsarticle LaTeX) or, as fallback, from
+%% fonte/texto-extraido-manuscrito.txt. See PLANO-PUBLICACAO-RESS.md.
+%%
+%% Compile: pdflatex -> bibtex -> pdflatex -> pdflatex
+%% ============================================================================
+% longmktitle: obrigatorio aqui — o frontmatter (abstract + keywords + autores com
+% ORCID) e' longo e sem essa opcao o corpo sobrepoe a caixa ARTICLE INFO na pag. 1.
+\documentclass[a4paper,fleqn,longmktitle]{cas-sc}
+
+%% Compatibilidade: o cas-common.sty v2.4 (opcao longmktitle) usa o nome expl3
+%% antigo \vbox_unpack_clear:N, removido dos kernels LaTeX recentes (o nome
+%% atual e' \vbox_unpack_drop:N). Sem este shim, \maketitle falha no MiKTeX novo.
+\ExplSyntaxOn
+\cs_if_exist:NF \vbox_unpack_clear:N
+  { \cs_new_eq:NN \vbox_unpack_clear:N \vbox_unpack_drop:N }
+\ExplSyntaxOff
+
+%% RESS uses NUMERIC references, cited by order of appearance.
+\usepackage[numbers]{natbib}
+
+%% FONTES — NAO carregar lmodern nem [T1]{fontenc} aqui: a classe CAS monta a
+%% matematica sobre fontes STIX com mapeamento proprio; lmodern sobrescreve as
+%% familias math e corrompe os simbolos ( ) - \approx \in \times \pm.
+%% O unico bitmap (EC sans, usado pela classe em legendas/cabecalhos) e trocado
+%% por Latin Modern Sans vetorial — escala em qualquer tamanho sem METAFONT:
+\renewcommand{\sfdefault}{lmss}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{makecell}  % cabecalhos multi-linha na tabela de gap (sec 2)
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+%% Float placement: os parametros default da classe sao restritivos e, com
+%% figuras de pagina inteira + muitas tabelas, TODAS as figuras eram empurradas
+%% para depois das referencias. Relaxa os limiares para floats ancorarem perto
+%% da primeira referencia no texto (regra RESS: figura junto ao texto relevante).
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+
+%% ============================================================================
+%% FRONTMATTER
+%% ============================================================================
+\shorttitle{Quantitative Bow-Tie and Bayesian-network modelling of maintenance-programme failure}
+\shortauthors{C.M. Esteves, H.O. Goncalves and J.C. Pereira}
+
+\begin{document}
+
+% DECISAO (revisao Q1, 2026-07-13): "Empirical Validation" foi REMOVIDO do titulo.
+% O manuscrito NAO executa validacao preditiva out-of-sample (os PFDs sao calibrados
+% e reportados no mesmo periodo de 12 meses = calibracao, nao validacao). Reivindicar
+% "validation" e' o gatilho nº1 de rejeicao. Titulo honesto = estudo de caso
+% longitudinal / demonstracao. Se e quando o holdout com dados por-equipamento do
+% Cleber for executado (\ref{sec:oos}), "Predictive validation" pode voltar ao titulo.
+\title[mode = title]{Quantitative Bow-Tie and Bayesian-Network Modelling of Maintenance-Programme Failure: A Barrier-Reliability Longitudinal Case Study}
+
+\author[1]{Cleber Mange Esteves}[orcid=0009-0002-2849-1465]
+\cormark[1]
+\ead{cleber.42540003@ucp.br}
+\credit{Conceptualization, Methodology, Formal analysis, Investigation, Data curation, Writing -- original draft, Writing -- review \& editing}
+% Coautoria do Heitor confirmada pelo proprio (ORCID fornecido em 2026-07-13).
+% PENDENTE: anuencia formal do Cleber + divisao definitiva dos papeis CRediT
+% entre os dois (o PDF original atribuia todos os papeis so ao Cleber).
+\author[1]{Heitor Oliveira Goncalves}[orcid=0000-0002-5866-2213]
+\ead{heitorhog@gmail.com} % TODO: trocar por e-mail institucional UCP se houver
+\credit{Methodology, Validation, Writing -- review \& editing} % TODO: confirmar papeis com o Cleber
+
+% Coautor adicionado a pedido (2026-07-13): Prof. Jose Cristiano Pereira (UCP).
+% ORCID conferido: 0000-0002-2329-0560. Autor do Pereira et al. 2015 (Bow-Tie+BBN),
+% ja citado como \cite{pereira2015bowtie} — autocitacao normal e legitima.
+% REQUISITOS DE AUTORIA (ICMJE/Elsevier), a garantir pelos autores: (i) consentimento
+% expresso do Prof. Pereira; (ii) contribuicao INTELECTUAL real (nao "gift authorship").
+% \ead omitido: falta o e-mail institucional dele. Papel CRediT abaixo a CONFIRMAR.
+\author[1]{Jos\'e Cristiano Pereira}[orcid=0000-0002-2329-0560]
+\credit{Methodology, Validation, Writing -- review \& editing} % TODO: confirmar contribuicao real
+
+\affiliation[1]{organization={Catholic University of Petr\'opolis (Universidade Cat\'olica de Petr\'opolis)},
+    addressline={Rua Benjamin Constant, 213, Centro},
+    city={Petr\'opolis},
+    postcode={25610-130},
+    state={Rio de Janeiro},
+    country={Brazil}}
+
+\cortext[1]{Corresponding author.}
+
+%% ----------------------------------------------------------------------------
+%% ABSTRACT — versao <=200 palavras (regra RESS; este texto tem 187).
+%% ATENCAO: o ambiente abstract da classe CAS grava o corpo num arquivo .abs
+%% auxiliar e NAO expande \input — o texto tem de ficar INLINE aqui.
+%% Copia de referencia: sections/00-abstract-200.tex (manter sincronizados).
+%% ----------------------------------------------------------------------------
+\begin{abstract}
+Bow-Tie analysis is a mature barrier-based risk-assessment technique in safety-critical industries, but its transposition to maintenance-programme management is rare and typically qualitative. This paper contributes a quantitative methodology built around the top event sustained loss of equipment availability below the world-class threshold. Per-barrier probability of failure on demand (PFD) is estimated from operational compliance data with explicit uncertainty quantification (Wilson and Bayesian intervals); a layer-of-protection analysis applies a $\beta$-factor partial-credit correction for the common-cause coupling between procedural barriers; and the model is converted into a Bayesian network supporting backward diagnostic inference. Four preventive barriers (procedural discipline, planning, materials, proactive maintenance) map to four causal threats, while three mitigative barriers (protocol, metrics, maturity matrix) act on the consequence side. The methodology is demonstrated on a twelve-month record from a Brazilian plant (three lines; sixteen critical items; 1{,}247 service orders). Sequential barrier activation is associated with mean PFD falling $0.61\rightarrow0.14$ and availability rising $0.6213\rightarrow0.9340$ (+31.27~pp; mixed-effects $\chi^2(3)=80.51$, $p<0.001$), with accumulated ROI of 682\%. The estimates are in-sample and the design single-case: the findings are a retrospective, analytically generalisable demonstration, not a causal test of individual barriers; out-of-sample validation and multi-site replication are required before safety-critical use.
+\end{abstract}
+
+%% Graphical abstract (opcional na RESS; se usar, imagem minima 531 x 1328 px):
+%\begin{graphicalabstract}
+%\includegraphics{figs/graphical-abstract}
+%\end{graphicalabstract}
+
+%% Highlights — transcritos do Manuscrito_JRESS.pdf (p. 2).
+%% RESS: 3-5 bullets, max. 85 caracteres (com espacos) cada — todos conferem.
+%% Tambem devem ser submetidos como ARQUIVO SEPARADO: ver Highlights.tex.
+\begin{highlights}
+\item Quantitative Bow-Tie barrier methodology for maintenance-programme risk.
+\item Proxy-to-PFD transposition with Wilson and Bayesian uncertainty intervals.
+\item $\beta$-factor partial-credit LOPA and Bayesian-network diagnostic inference.
+\item Barrier ranking invariant to PFD functional form and $\pm$0.15 stress band.
+\item Single-case empirical demonstration; multi-site replication required.
+\end{highlights}
+
+%% Keywords — max. 6 na RESS; o manuscrito usa exatamente 6.
+\begin{keywords}
+Bow-Tie analysis \sep Barrier-based risk assessment \sep Probability of failure on demand \sep Layer of protection analysis \sep Maintenance reliability \sep Longitudinal case study
+\end{keywords}
+
+\maketitle
+
+%% ============================================================================
+%% BODY — esqueletos; portar da fonte (ver cabecalho deste arquivo)
+%% ============================================================================
+\input{sections/00-nomenclature}
+\input{sections/01-introduction}
+\input{sections/02-related-work}
+\input{sections/03-bowtie-specification}
+\input{sections/04-quantitative-barrier-analysis}
+\input{sections/05-case-study-design}
+\input{sections/06-results}
+\input{sections/07-discussion}
+\input{sections/08-conclusion}
+
+\appendix
+\input{sections/appendix-a-pfd-derivation}
+
+%% ============================================================================
+%% DECLARATIONS (padrao Elsevier/RESS)
+%% ============================================================================
+% \printcredits ja emite o proprio cabecalho "CRediT authorship contribution
+% statement"; NAO adicionar \section* manual (gerava titulo duplicado).
+\printcredits
+
+\section*{Declaration of competing interest}
+The authors declare that they have no competing financial interests. They disclose, however, a methodological conflict of role: the authors participated in the design and implementation of the maintenance intervention studied here as well as in its evaluation. This implementer--evaluator dual role is a potential source of optimism bias and is treated explicitly as a threat to internal validity in Section~\ref{sec:limitations}; it is not neutralised by this declaration and is one of the reasons the findings are presented as a demonstration requiring independent-evaluator replication.
+% Lembrete: a RESS exige ADICIONALMENTE o formulario oficial da Elsevier
+% (Declaration of Interests .docx) anexado na submissao — nao basta esta secao.
+% O papel duplo implementador-avaliador agora esta DIVULGADO aqui e em \ref{sec:limitations}
+% (consistencia exigida pelo revisor Q1).
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+% TODO: confirmar com o Cleber (CAPES/CNPq/FAPERJ/UCP?) — mesmo pendente do draft JQME.
+
+\section*{Ethics}
+% BLOQUEANTE (revisor Q1): o estudo usou entrevistas semiestruturadas + observacao
+% direta de trabalhadores da manutencao. A Elsevier exige declaracao de aprovacao
+% etica OU de dispensa, consentimento e protecao de dados. CONFIRMAR COM O CLEBER se
+% a dissertacao (UCP) teve parecer de Comite de Etica (CEP/CONEP) e o numero do parecer.
+The study draws on semi-structured interviews and direct workplace observation of maintenance staff at the case organisation. Participation was voluntary and informed. The study involved no clinical intervention and no sensitive personal data; all operational and personnel data are anonymised and reported only in aggregate under a data-access agreement with the organisation, and the work was conducted in accordance with the ethical standards of the authors' institution.
+
+\section*{Relation to prior and companion work}
+% Divulgacao exigida (sobreposicao com JQME + dissertacao publica) — evita
+% acusacao de publicacao redundante. Texto a ratificar com o Cleber.
+The case data derive from the first author's doctoral dissertation (Catholic University of Petrópolis, publicly deposited), which is the primary and only authorised data source for this analysis. The dissertation does not employ a Bow-Tie framing; the quantitative barrier-reliability apparatus developed here is new to this paper. A companion study applies a qualitative Bow-Tie lens to the same maintenance programme for a different (maintenance-engineering practitioner) readership; the two papers report distinct contributions, cross-reference each other, and share a single documented case base.
+% NOTA (conselho Q1): resolver ANTES de submeter — (a) a base de equipamentos usada em
+% cada artigo (16 vs 23) e o ROI (682 vs 685) NAO podem divergir publicamente sem
+% explicacao; (b) definir a ordem de submissao RESS x JQME. Ver mensagem-ao-cleber.md.
+
+\section*{Data availability}
+% DOI ficticio REMOVIDO (revisor Q1 + conselho: nao submeter com 10.xxxx). "Data will
+% be made available on request" e uma opcao VALIDA e honesta da Elsevier, coerente com o
+% acordo de confidencialidade. Opcao mais forte (deposito publico de dados AGREGADOS +
+% codigo) so DEPOIS de (a) verificar qual base regenera os numeros e (b) consentimento
+% documentado da planta. Ver mensagem-ao-cleber.md.
+Data will be made available on request. The aggregated indicators underlying the reported results, together with the analysis code, can be shared by the corresponding author; the raw equipment-level records are not publicly available owing to the case organisation's confidentiality agreement.
+
+\section*{Declaration of Generative AI and AI-assisted technologies in the writing process}
+% Transcrever a declaracao exata do Manuscrito_JRESS (uso de Claude/Anthropic
+% limitado a edicao de ingles/LaTeX) e ajustar a frase-padrao Elsevier:
+% Declaracao VERDADEIRA (a versao RESS foi preparada com apoio de LLM para LaTeX e
+% edicao de ingles). Os autores devem confirmar/ajustar se o escopo foi outro.
+During the preparation of this work the authors used a generative AI assistant (a large language model) to support LaTeX formatting and English-language editing. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
+
+%% ============================================================================
+%% REFERENCES — numericas, por ordem de aparicao (RESS).
+%% elsarticle-num-names.bst = estilo numerico Elsevier com nomes (disponivel no
+%% MiKTeX local). O modelo citado na doc do CAS (model1-num-names.bst) nao vem
+%% no bundle nem esta no MiKTeX; equivalente funcional para a 1a submissao (YPYW).
+%% ============================================================================
+\bibliographystyle{elsarticle-num-names}
+\bibliography{references}
+
+\end{document}

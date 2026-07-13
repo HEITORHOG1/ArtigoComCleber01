@@ -1,0 +1,50 @@
+%% Figure 1 — Bow-Tie barrier model (reconstruida fielmente dos nos da extracao,
+%% pp. 17 do PDF-fonte; conferir contra o TikZ original do Cleber).
+%% Correcao obrigatoria: o PDF-fonte mostra "M1 PFD = 0.00"; aqui M1 usa o
+%% estimador de Jeffreys Beta(0.5,4.5) sobre n=4 demandas (mediana ~6e-2),
+%% consistente com o Appendix A. Jamais zero literal.
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=black!70, rounded corners=2pt, align=center, inner sep=3pt, minimum height=9mm},
+  threat/.style={box, text width=20mm, fill=black!5},
+  barrier/.style={box, text width=23mm, fill=blue!9},
+  mit/.style={box, text width=20mm, fill=teal!9},
+  cons/.style={box, text width=21mm, fill=black!5},
+  tev/.style={box, text width=20mm, fill=red!10, line width=0.8pt},
+  lk/.style={-{Stealth[length=1.8mm]}, black!60, line width=0.5pt},
+  lkm/.style={-{Stealth[length=1.6mm]}, black!45, line width=0.4pt},
+]
+% ---- threats -------------------------------------------------------------
+\node[threat] (t1) at (0, 2.85) {T1: No standardised procedures};
+\node[threat] (t2) at (0, 0.95) {T2: Ineffective planning};
+\node[threat] (t3) at (0,-0.95) {T3: Unstructured materials};
+\node[threat] (t4) at (0,-2.85) {T4: No proactive maintenance};
+% ---- preventive barriers --------------------------------------------------
+\node[barrier] (b1) at (3.2, 2.85) {\textbf{B1 Procedures}\\ pfd $0.65 \rightarrow 0.20$\\ rrf $= 5.0$};
+\node[barrier] (b2) at (3.2, 0.95) {\textbf{B2 Planning}\\ pfd $0.60 \rightarrow 0.08$\\ rrf $= 12.5$};
+\node[barrier] (b3) at (3.2,-0.95) {\textbf{B3 Materials}\\ pfd $0.45 \rightarrow {<}10^{-3}$\\ rrf $> 10^{3}$};
+\node[barrier] (b4) at (3.2,-2.85) {\textbf{B4 Proactive}\\ pfd $0.75 \rightarrow 0.29$\\ rrf $= 3.4$};
+% ---- top event -------------------------------------------------------------
+\node[tev] (te) at (6.5, 0) {\textbf{TOP EVENT}\\ Sustained $A<0.85$\\ over 180 days};
+% ---- mitigative barriers ----------------------------------------------------
+\node[mit] (m1) at (9.6, 1.7)  {\textbf{M1 Protocol}\\ pfd $\approx 6\times10^{-2}$};
+\node[mit] (m2) at (9.6, 0)    {\textbf{M2 Metrics}\\ pfd $= 0.08$};
+\node[mit] (m3) at (9.6,-1.7)  {\textbf{M3 Maturity}\\ pfd $= 0.20$};
+% ---- consequences ------------------------------------------------------------
+\node[cons] (c1) at (12.7, 2.85) {C1: $A<0.85$ sustained};
+\node[cons] (c2) at (12.7, 0.95) {C2: Marginal or negative ROI};
+\node[cons] (c3) at (12.7,-0.95) {C3: Credibility loss};
+\node[cons] (c4) at (12.7,-2.85) {C4: Loss of competitiveness};
+% ---- left side edges -----------------------------------------------------------
+\foreach \i in {1,2,3,4} { \draw[lk] (t\i) -- (b\i); \draw[lk] (b\i) -- (te); }
+% ---- right side edges (M->C conforme sec. 3.2: M1->C1,C2; M2->C1,C2,C3; M3->C3,C4)
+\foreach \j in {1,2,3} { \draw[lk] (te) -- (m\j); }
+\draw[lkm] (m1) -- (c1); \draw[lkm] (m1) -- (c2);
+\draw[lkm] (m2) -- (c1); \draw[lkm] (m2) -- (c2); \draw[lkm] (m2) -- (c3);
+\draw[lkm] (m3) -- (c3); \draw[lkm] (m3) -- (c4);
+% ---- column headers --------------------------------------------------------------
+\foreach \x/\t in {0/Threats, 3.2/{Preventive barriers}, 6.5/{Top event}, 9.6/{Mitigative barriers}, 12.7/Consequences}
+  \node[font=\scriptsize\bfseries, black!60] at (\x,-4.05) {\t};
+\end{tikzpicture}%
+}

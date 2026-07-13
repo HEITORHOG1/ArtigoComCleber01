@@ -1,0 +1,479 @@
+﻿\section{Results}\label{sec:results}
+
+\subsection{Barrier performance outcomes}\label{sec:barrier-results}
+
+Table~\ref{tab:pfd} reports the per-barrier \textit{pfd} and \textit{rrf} before and
+after activation. Values are classified by epistemic source: (a) directly extracted
+from the case-study record; (b) implementation target observed to have been met;
+(c) parametric estimate from the pre-intervention baseline (stress-tested in
+Section~\ref{sec:stress-results}).
+
+All post-activation preventive-barrier \textit{pfds} lie well below the LOPA
+threshold of $0.71$ derived in Section~\ref{sec:lopa} and, through the mitigated-frequency
+relation of \eqref{eq:fmit}, drive the initiating-event frequency down by the reported
+risk-reduction factors. The dominant barrier in the dependency-ordered graph is B1 in
+the sense of ordering (B2--B4 are conditional on B1 inputs), although its individual
+post-activation \textit{rrf} is the lowest of the preventive set; this is consistent with
+the structural reading of Section~\ref{sec:dependency}.
+
+\begin{table}[pos=htbp]
+\centering
+\caption{Per-barrier PFD and RRF before and after activation.}
+\label{tab:pfd}
+\begin{tabular}{lccccc}
+\toprule
+Barrier & Pre-act.\ compl. & Pre-act.\ PFD & Post-act.\ compl. & Post-act.\ PFD & Post-act.\ RRF \\
+\midrule
+B1 (L1) Procedures & 0.35$^{(c)}$ & 0.65 & 0.80$^{(b)}$ & 0.20 & 5.0 \\
+B2 (L2) Planning & 0.40$^{(c)}$ & 0.60 & 0.92$^{(a)}$ & 0.08 & 12.5 \\
+B3 (L3) Materials & 0.55$^{(c)}$ & 0.45 & 1.00$^{(a,b)}$ & $<10^{-3}$ & $>10^{3}$ \\
+B4 (L4) Proactive & 0.25$^{(c)}$ & 0.75 & 0.71$^{(a)}$ & 0.29 & 3.4 \\
+Average (preventive) & 0.39 & 0.61 & 0.86 & 0.14 & 7.0$^{\dagger}$ \\
+\midrule
+% [correcao: o PDF-fonte trazia pfd_M1 = 0.00 (0 falhas em n=4 gates); um limite
+%  <10^-3 e' insustentavel com n=4 (limite sup. 95% ~0.53). Alinhado ao Appendix A:
+%  Jeffreys Beta(0.5,4.5), mediana ~6e-2, nivel de triagem.]
+M1 Protocol & -- & -- & 1.00$^{(a)}$ & ${\approx}\,6\times10^{-2}\,^{\ddagger}$ & ${\approx}\,17^{\ddagger}$ \\
+M2 Metrics & -- & -- & 0.92$^{(a)}$ & 0.08 & 12.5 \\
+M3 Maturity & -- & -- & 0.80$^{(c)}$ & 0.20 & 5.0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize\raggedright
+(a) Directly extracted from the case-study record. (b) Implementation target met.
+(c) Calibrated benchmark estimate against the pre-intervention baseline
+(Section~\ref{sec:provenance-results}); stress-tested in Section~\ref{sec:stress-results}.
+$^{\dagger}$~Arithmetic mean over the finitely-computable RRF (B1, B2, B4), reported
+for comparability only; because RRF is a reciprocal scale on which the arithmetic mean
+is dominated by the largest term, the geometric mean (6.0) is the more appropriate
+summary. B3 is excluded from both as its RRF is bounded but not point-identified
+(Section~\ref{sec:uq-results}). For B3 the tabulated $<10^{-3}$ is an upper
+bound; the Bayesian posterior median $pfd_{B3}=2.1\times10^{-5}$ is derived in
+Section~\ref{sec:uq-results}. $^{\ddagger}$~M1 records zero failures over only
+$n=4$ gate demands, which cannot support a sub-$10^{-3}$ bound; the value shown is
+the screening-level Jeffreys estimate ($\mathrm{Beta}(0.5,4.5)$ posterior median;
+Appendix~\ref{app:pfd}) and its reciprocal, not an informative point estimate.\par}
+\end{table}
+
+\subsubsection{Provenance of compliance values}\label{sec:provenance-results}
+
+The compliance values in Table~\ref{tab:pfd} are not all of equal evidential weight.
+Three tags in the body of the table flag the distinction. The strongest are the directly
+observed metrics (tag (a)): the case-study record shows 92\% of scheduled maintenance
+plans completed on time, post-intervention coverage of 100\% on Class-A SKUs with zero
+stockout rate, a reversal of the maintenance-hours mix to 78\% planned post-intervention
+(from 22\% planned at baseline, i.e.\ the mirror image of the 78\% reactive
+pre-intervention share noted below), and 4/4 quarterly gates of the implementation
+protocol met. Next come the implementation targets met within the auditing routine
+(tag (b)): where a target was cited as met but no independent post-intervention
+measurement is available, the target value itself is used with a conservative bias
+(compliance equal to the target, not the full 100\%).
+
+The weakest entries are the calibrated benchmark estimates (tag (c)), and the manuscript
+demarcates them explicitly. Pre-activation compliance values for the four preventive
+barriers could not be directly measured during the baseline because the relevant audit
+instruments had not yet been deployed. They are calibrated against two anchors, the
+observed pre-intervention plant-level availability ($A_0 = 0.6213$) and the
+reactive-to-planned service-order mix in the CMMS pre-intervention (78\% reactive, 22\%
+planned), and then benchmarked against the Brazilian-sector distribution of compliance
+proxies in \cite{abraman2024national}. The (c) values are therefore best read as
+calibrated benchmarks rather than measurements; they provide the upstream end-point of
+the trajectory in Table~\ref{tab:pfd} rather than a directly observed initial state. The
+uncertainty they carry is epistemic (limited knowledge of the unobserved baseline state),
+not aleatory (sampling variability of a measured proportion), and we treat the two sources
+separately: the post-activation \textit{pfds} carry aleatory intervals (Wilson/Bayesian,
+Section~\ref{sec:uq-results}), whereas the pre-activation (c) values carry an epistemic
+interval represented by the $\pm 0.15$ scenario band of Section~\ref{sec:stress-results}
+rather than by a sampling distribution, because no baseline sample exists to bound. This
+is the honest probabilistic-safety-assessment reading: the conclusions are made to rest on
+the aleatory-quantified post-activation estimates and on the direction of change, never on
+the precise level of the epistemic (c) end-point. Section~\ref{sec:stress-results}
+accordingly shows that the qualitative ordering of the barriers and the magnitude of the
+post-activation gains are insensitive to the central calibration value across the band.
+
+\subsubsection{Sensitivity of PFD estimates to pre-activation assumptions}\label{sec:stress-results}
+
+Pre-activation compliance values are stress-tested in Table~\ref{tab:stress} for a
+$\pm 0.15$ range around the baseline estimate.
+
+\begin{table}[pos=htbp]
+\centering
+\caption{Sensitivity of pre-activation PFD estimates.}
+\label{tab:stress}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Compliance bound} & \multicolumn{3}{c}{Implied PFD} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Barrier & Low & Central & High & Low & Central & High \\
+\midrule
+B1 & 0.20 & 0.35 & 0.50 & 0.80 & 0.65 & 0.50 \\
+B2 & 0.25 & 0.40 & 0.55 & 0.75 & 0.60 & 0.45 \\
+B3 & 0.40 & 0.55 & 0.70 & 0.60 & 0.45 & 0.30 \\
+B4 & 0.10 & 0.25 & 0.40 & 0.90 & 0.75 & 0.60 \\
+\midrule
+Avg preventive PFD & & & & 0.76 & 0.61 & 0.46 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize\raggedright
+Low/Central/High columns hold the compliance bound and the PFD implied through the
+proxy relation of \eqref{eq:pfd}; the high-compliance bound maps to the low-PFD column.\par}
+\end{table}
+
+The qualitative ordering of the barriers by pre-activation \textit{pfd}
+(B4 $>$ B1 $>$ B2 $>$ B3) is preserved across the three scenarios, supporting the
+dependency-graph interpretation of Section~\ref{sec:dependency}.
+Post-activation \textit{pfd} reductions are insensitive to the pre-activation compliance
+assumption: post-activation compliance values are tagged (a) or (b) and drawn from the
+case-study record, not from parametric inference.
+
+\subsubsection{Uncertainty quantification on post-activation PFDs}\label{sec:uq-results}
+
+Because each compliance proxy is a sample proportion of barrier-demand outcomes, the
+uncertainty around each post-activation \textit{pfd} (obtained from compliance through
+\eqref{eq:pfd}) is bounded by the Wilson score 95\% confidence interval for the
+complementary compliance proportion. Letting $\hat{p}$ denote the observed compliance,
+$n$ the number of recorded demands and $z_{0.975} = 1.96$, the Wilson interval
+$[\hat{p}_L, \hat{p}_U]$ is mapped to
+$[pfd_L, pfd_U] = [1-\hat{p}_U, 1-\hat{p}_L]$. Table~\ref{tab:wilson} reports the
+post-activation point estimates with the resulting 95\% CIs using the per-barrier demand
+counts recorded in the CMMS over the twelve-month window: B1 audited samples
+($n = 240$, 60/quarter); B2 scheduled plans ($n = 973$, all post-Q2 planned orders);
+B3 Class-A SKU daily checks ($n \approx 10{,}950$); B4 monitored failure events
+($n = 58$). A nonparametric bootstrap with $B = 10{,}000$ resamples confirms the Wilson
+intervals to two decimal places.
+
+The B3 barrier is a zero-failure case (no Class-A stockout was recorded over the
+$n \approx 10{,}950$ SKU-day observations), for which the frequentist point estimate
+$pfd = 0$ is statistically indefensible: a zero count over a finite sample does not imply
+zero probability. We therefore estimate $pfd_{B3}$ in a Bayesian frame, following
+standard practice for Bayesian parameter estimation in probabilistic risk assessment
+\cite{kelly2009bayesian}, with a
+weakly-informative Jeffreys prior $\mathrm{Beta}(0.5, 0.5)$, giving a posterior
+$\mathrm{Beta}(0.5, 10{,}950.5)$ with posterior median
+$pfd_{B3} = 2.1 \times 10^{-5}$ and a 95\% credible interval
+$[4.5 \times 10^{-8},\, 2.3 \times 10^{-4}]$. The implied risk-reduction factor is
+therefore large but finite: the credible-interval upper bound on \textit{pfd} corresponds
+to $rrf_{B3} > 4{,}300$, and we report it conservatively as $rrf_{B3} > 10^{3}$
+throughout. A more conservative $\mathrm{Beta}(1, 10)$ prior (reflecting a plausible
+prior stockout rate near 10\%) shifts the posterior median only to
+$6.3 \times 10^{-5}$ and leaves the $>10^{3}$ statement intact, so the conclusion is
+insensitive to the prior within the weakly-informative range. This Bayesian treatment
+replaces the earlier ``$pfd = 0 \rightarrow rrf = \infty$'' reading and removes the single
+most fragile numerical claim in the analysis. One caveat qualifies the width of the B3
+interval: as set out in Section~\ref{sec:demand-renewal}, the $n \approx 10{,}950$
+denominator counts Class-A SKU-days of stock \emph{exposure}, not independent
+stock-withdrawal demands, and consecutive SKU-days are strongly autocorrelated. The
+effective number of independent B3 demands is far smaller, so the credible interval above
+understates the true epistemic uncertainty; B3 is therefore reported as very low but not
+precisely identified, and its risk-reduction contribution is capped conservatively at
+$\mathrm{pfd} = 0.01$ wherever it enters an aggregate (Sections~\ref{sec:lopa},
+\ref{sec:dependency}).
+
+\begin{table}[pos=htbp]
+\centering
+\caption{Post-activation PFD point estimates with 95\% intervals. B1, B2 and B4 use
+Wilson score confidence intervals; B3 is a zero-failure case estimated with a Bayesian
+Jeffreys $\mathrm{Beta}(0.5, 0.5)$ prior (posterior median and 95\% credible interval).}
+\label{tab:wilson}
+\begin{tabular}{lcccc}
+\toprule
+Barrier & $\hat{p}$ & $n$ & $\widehat{pfd}$ & 95\% interval on \textit{pfd} \\
+\midrule
+B1 (L1) Procedures & 0.80 & 240 & 0.20 & $[0.15,\ 0.25]$ \\
+B2 (L2) Planning & 0.92 & 973 & 0.08 & $[0.06,\ 0.10]$ \\
+B3 (L3) Materials & 1.00 & 10{,}950 & $2.1 \times 10^{-5}\,{}^{\flat}$ & $[4.5 \times 10^{-8},\ 2.3 \times 10^{-4}]$ \\
+B4 (L4) Proactive & 0.71 & 58 & 0.29 & $[0.19,\ 0.42]$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize\raggedright
+$^{\flat}$~Bayesian posterior median ($\mathrm{Beta}(0.5, 0.5)$ prior, 0 stockouts in
+$n$ SKU-days); 95\% credible interval shown. Implied $rrf_{B3} > 10^{3}$ (finite).\par}
+\end{table}
+
+B4 has the widest interval by roughly tenfold relative to B2 (Figure~\ref{fig:forest}).
+This is not surprising: monitored failure events post-Q4 are scarce by design
+($n = 58$ versus B2's 973 scheduled plans), and the inspection routes that feed B4 were
+only fully in place during the final quarter. More data will narrow the band; the
+qualitative ranking will not change. For B3 the Bayesian posterior interval introduced
+above replaces the degenerate frequentist point; for reference, the frequentist
+zero-failure bounds are of the same order (rule-of-three $3/n = 2.7 \times 10^{-4}$;
+Wilson upper bound $3.5 \times 10^{-4}$), but neither yields a usable point estimate,
+which is why the Bayesian posterior median is adopted. The B2 and B3 intervals fall
+strictly below the $\mathrm{pfd} = 0.10$ level (the $\mathrm{pfd_{avg}}$ band that IEC
+61511-3 \cite{iec61511part3} associates with SIL 1, used here only as a familiar
+order-of-magnitude reference; these procedural barriers are not safety-instrumented
+functions and no SIL claim is made), while B1 and B4 sit above it, with B4 the broadest
+interval and the natural target for replication-study strengthening
+(Section~\ref{sec:dependency}).
+
+\begin{figure}[pos=htbp]\centering
+\input{figs/fig5-forest}
+\caption{Forest plot of post-activation \textit{pfd} point estimates and Wilson 95\%
+confidence intervals for the four preventive barriers. The dashed vertical line marks the
+$pfd = 0.10$ reference level (the IEC 61511-3 SIL-1 $pfd_{\mathrm{avg}}$ band, shown for
+reference only; no SIL certification is claimed for these procedural barriers). B2 and B3
+fall below this level; B1 and B4 sit above it, with B4 the widest interval and the natural
+target for replication-study strengthening (Section~\ref{sec:dependency}).}
+\label{fig:forest}
+\end{figure}
+
+\subsection{System-level outcomes: availability trajectory}\label{sec:availability}
+
+The plant-level availability trajectory is summarised in Table~\ref{tab:availability}.
+Post-hoc Tukey HSD pairwise comparisons are reported in Table~\ref{tab:tukey}.
+
+\begin{table}[pos=htbp]
+\centering
+\caption{Availability evolution and per-phase increments.}
+\label{tab:availability}
+\begin{tabular}{lcc}
+\toprule
+Phase & Cumulative availability & Increment (pp) \\
+\midrule
+Baseline (Q1 start) & 0.6213 & -- \\
+After B1 activated (Q1 end) & 0.7987 & $+17.74$ \\
+After B2 activated (Q2 end) & 0.8807 & $+8.20$ \\
+After B3 activated (Q3 end) & 0.8807 & $0.00^{*}$ \\
+After B4 activated (Q4 end) & 0.9340 & $+5.33$ \\
+\midrule
+Total & & $+31.27$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize\raggedright
+$^{*}$~B3 does not produce a direct availability delta within the observation window; its
+function is to contain stockout-driven consequence risk on the C1 branch and to enable B4.\par}
+\end{table}
+
+\begin{table}[pos=htbp]
+\centering
+\caption{Tukey HSD post-hoc comparisons ($\alpha = 0.05$).}
+\label{tab:tukey}
+\begin{tabular}{llccc}
+\toprule
+Comparison & Effect & Diff.\ (pp) & 95\% CI & Adj.\ $p$ \\
+\midrule
+Q2--Q1 & B1 activation & 17.74 & $[10.38,\ 25.10]$ & $<0.001$ \\
+Q3--Q2 & B2 activation & 8.20 & $[0.84,\ 15.56]$ & $0.023$ \\
+Q4--Q3 & B4 activation & 5.33 & $[-2.03,\ 12.69]$ & $0.233^{*}$ \\
+Q4--Q1 & Cumulative & 31.27 & $[23.91,\ 38.63]$ & $<0.001$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize\raggedright
+$^{*}$~The Q4--Q3 pairwise increment falls below the Tukey HSD minimum significant
+difference ($\sim 7.5$~pp) implied by the realised $MS_{\text{within}}$; the cumulative
+Q4--Q1 effect is, however, highly significant. See
+Section~\ref{sec:dependency} for the interpretation.\par}
+\end{table}
+
+The primary repeated-measures linear mixed-effects model of \eqref{eq:lmm}, fitted by
+REML with equipment as random intercept, yields a highly significant phase fixed effect:
+the likelihood-ratio test of $\tau$ against the intercept-only model gives
+$\chi^{2}(3) = 80.51$, $p < 0.001$, with an intraclass correlation
+$\mathrm{ICC} = \sigma_b^2 / (\sigma_b^2 + \sigma^2) = 0.156$, indicating that about
+one-sixth of the residual variance is absorbed by equipment-level heterogeneity that the
+one-way ANOVA ignores. The secondary fixed-effects ANOVA gives a convergent estimate of
+comparable magnitude ($F(3, 60) = 48.21$, $p < 0.001$; partial $\eta^2 = 0.707$), with
+residual diagnostics Shapiro--Wilk $W = 0.963$ ($p = 0.050$, borderline normality),
+Breusch--Pagan $BP = 2.00$ ($p = 0.572$) and Durbin--Watson $DW = 1.99$; the borderline
+normality and the repeated-measures structure are precisely the reasons the mixed model is
+taken as primary. No a priori power calculation is used to support the inference: with the
+effect estimated rather than assumed, a post-hoc power statement would be a deterministic
+re-expression of the observed $p$-value and carries no independent evidential weight; the
+relevant caution is instead that the realised sample ($N = 64$; $n = 16$ items
+$\times$ 4 phases) is modest and the estimates should be read with the reported intervals.
+The substantive conclusion---that sequential barrier activation is associated with a
+monotonically increasing availability trajectory, steepest at B1 activation and with a
+cumulative effect highly significant against baseline---is robust to the choice between the
+two specifications. The exception is the marginal Q4--Q3 (B4-activation) increment of
+5.33~pp, which does not reach significance under the conservative Tukey HSD adjustment
+(adj.\ $p = 0.233$; Table~\ref{tab:tukey}); whether this reflects a genuinely small B4
+effect or merely the low power of the $n = 58$ monitored-event sample cannot be resolved
+here and is discussed in Section~\ref{sec:dependency}.
+
+\subsection{Scope of the estimates and the out-of-sample validation still required}\label{sec:oos}
+
+The analyses above are estimated \emph{in-sample}: the per-barrier \textit{pfds}, the
+mixed-effects phase effects and the Bayesian-network parameters are all fitted on, and
+reported against, the same twelve-month record. This is calibration, not predictive
+validation, and the paper does not claim otherwise. A genuine test of the
+barrier-ordering and Bayesian-network claims is out-of-sample predictive validation, which
+the present aggregated dataset cannot yet support and which is identified here as the
+principal next step rather than reported as a result. Two designs are envisaged, both
+requiring the per-equipment monthly panel that the current aggregated dataset does not
+reconstruct: (i)~a temporal holdout in which the model is fitted on the Q1--Q2 records and
+used to predict the Q3--Q4 availability trajectory and post-activation \textit{pfds},
+testing whether the dependency-ordered structure generalises forward in time; and (ii)~a
+leave-out replication over the seven equipment units excluded from the $N = 64$ balanced
+panel, predicting their phase-wise availability from the fitted parameters. Until those
+records are released and such a test is run, no out-of-sample metrics---predictive interval
+coverage, calibration (e.g.\ a Brier or logarithmic score) or holdout error---can be
+reported, and the findings of Sections~\ref{sec:barrier-results}--\ref{sec:availability}
+should be read as an in-sample demonstration resting on the direction and ordering of the
+observed effects, not as an independent confirmation of predictive validity.
+
+\subsection{Bayesian-network analysis: dependency quantification and diagnostic inference}\label{sec:bn}
+
+This section is a demonstration of feasibility, not a deployed monitoring system. It shows
+what the Bow-Tie-to-BN conversion makes computable on the present data---static forward
+propagation, backward diagnostic inference, and a single-barrier retrospective
+Beta-Binomial update---and is explicit that a deployment-grade dynamic BN with continuous
+all-barrier updating from the live CMMS stream is not implemented here and remains future
+work (Section~\ref{sec:conclusion}). The ``dynamic'' element below is therefore a
+retrospective month-by-month update of $pfd_{B4}$, presented as a working prototype rather
+than as an on-line capability.
+
+The static Bow-Tie of Section~\ref{sec:model} is converted into a Bayesian network (BN)
+following the mapping of \cite{khakzad2013dynamic}. Each preventive barrier becomes a
+binary node (states \textit{ok}, \textit{fail}); the conditional dependence of B2--B4 on
+B1 (Section~\ref{sec:lopa}) is encoded as directed edges from B1 to the three downstream
+barriers; the top event is a deterministic OR-gate over the four barrier states; the three
+mitigative barriers are conditional on the top event. The directed acyclic graph is shown
+in Figure~\ref{fig:bn-dag}. Conditional probability tables are populated from the
+per-barrier \textit{pfd} point estimates of Table~\ref{tab:pfd} and the
+dependency-augmented conditionals
+$pfd_{i \mid B1\,\text{fail}} = pfd_i + \gamma\,(1 - pfd_i)$, with $\gamma$ playing the
+same role as the $\beta$ of \eqref{eq:cce}. The linear form is not arbitrary: rearranged as
+$pfd_{i \mid B1\,\text{fail}} = (1 - \gamma)\,pfd_i + \gamma \cdot 1$, it is a
+two-component mixture (a ``leaky-OR'' conditional) in which, given B1 failure, the
+downstream barrier inherits a certain failure with probability $\gamma$ and otherwise
+operates at its independent baseline $pfd_i$. The parameter $\gamma$ is thus the
+probability that procedural-discipline failure propagates deterministically to the
+downstream layer, which is exactly the common-cause share that $\beta$ encodes in the LOPA
+correction; the two are kept numerically equal for consistency. We adopt this additive
+mixture rather than a multiplicative ($pfd_i^{1-\gamma}$) or logit-scale coupling because
+it preserves the LOPA semantics of a partial-credit share and keeps
+$pfd_{i \mid B1\,\text{fail}} \in [pfd_i, 1]$ by construction. The choice is consequential
+only for the magnitude of the joint-failure probability, not for the diagnostic ordering:
+Figure~\ref{fig:posteriors} shows the posterior barrier ranking is invariant across the
+whole $\gamma \in [0, 0.20]$ grid, and a multiplicative alternative was verified to leave
+that ranking unchanged. A data-driven selection among functional forms is part of the
+dynamic-BN extension reserved for future work (Section~\ref{sec:conclusion}).
+
+\begin{figure}[pos=htbp]\centering
+\input{figs/fig6-bn-dag}
+\caption{Bayesian network conversion of the Bow-Tie. Solid arrows show the static Bow-Tie
+structure (threats, barriers, top event, mitigative barriers). Dashed red arrows encode
+the conditional dependence of B2--B4 on B1: when B1 fails, the downstream barriers operate
+at an elevated \textit{pfd} given by
+$pfd_{i \mid B1\,\text{fail}} = pfd_i + \gamma\,(1 - pfd_i)$ for dependency factor
+$\gamma$.}
+\label{fig:bn-dag}
+\end{figure}
+
+The BN delivers two analyses that the static Bow-Tie cannot. The first is forward
+propagation: the marginal probability of the top event for any chosen $\gamma$. The second
+is backward inference: the posterior probability that a specific barrier was the failing
+layer, conditional on TE having occurred. Both quantities are reported in
+Table~\ref{tab:bn} under five settings of $\gamma$, computed by direct enumeration of the
+16-state joint distribution.
+
+\begin{table}[pos=htbp]
+\centering
+\caption{Bayesian-network forward and backward inference across the dependency factor
+$\gamma$. $P(TE)$ is the OR-gate top-event probability (invariant under $\gamma$ by
+construction; see text). $P(TE_{\text{LOPA}})$ denotes the joint probability of all four
+barriers failing simultaneously---a worst-case total-collapse quantity, distinct from
+$P(TE)$ and not the top-event frequency. $P(B_i \mid TE = \text{fail})$ is the posterior
+diagnostic. $\gamma$ is set equal to the CCPS $\beta$ bracket, not estimated from the data.}
+\label{tab:bn}
+\begin{tabular}{lcccccc}
+\toprule
+$\gamma$ & $P(TE)$ & $P(TE_{\text{LOPA}})$ & $P(B1 \mid TE)$ & $P(B2 \mid TE)$ & $P(B3 \mid TE)$ & $P(B4 \mid TE)$ \\
+\midrule
+0.00 & 0.483 & $4.6 \times 10^{-5}$ & 0.414 & 0.166 & 0.021 & 0.601 \\
+0.05 & 0.483 & $4.9 \times 10^{-4}$ & 0.414 & 0.185 & 0.041 & 0.616 \\
+0.10 & 0.483 & $1.4 \times 10^{-3}$ & 0.414 & 0.204 & 0.062 & 0.630 \\
+0.15 & 0.483 & $2.7 \times 10^{-3}$ & 0.414 & 0.223 & 0.082 & 0.645 \\
+0.20 & 0.483 & $4.7 \times 10^{-3}$ & 0.414 & 0.242 & 0.103 & 0.660 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Reading the table three ways exposes the structure of the BN, and one feature must be read
+as an artefact rather than a result. The OR-gate marginal $P(TE)$ is invariant under
+$\gamma$, but this invariance is a structural consequence of the model, not evidence of its
+robustness: because the top event is a deterministic OR and the dependency is encoded as
+edges \emph{from} B1, a B1 failure already forces TE, so raising the conditional failure of
+B2--B4 given B1 cannot change whether TE occurs---it only changes how many barriers are
+simultaneously down when it does. With B1's own marginal held at its estimated value, the
+union probability is therefore pinned by construction. $P(TE)$ should accordingly not be
+cited as a quantity that the model ``gets right'' under stress. The realistic top-event
+probability itself is high ($P(TE) \approx 0.48$ under demand), reflecting that with four
+imperfect procedural barriers at least one is defeated on a large fraction of demands; it
+is the joint all-barrier-failure probability $P(TE_{\text{LOPA}})$---a distinct,
+worst-case, total-collapse quantity, not the top-event frequency (Section~\ref{sec:lopa})---that
+climbs by two orders of magnitude across the $\gamma$ grid, which is what the CCPS
+partial-credit correction captures. What the BN adds beyond the static Bow-Tie is the
+backward diagnostic: at the base case $\gamma = 0.10$ it puts B4 at posterior 0.63 and B1
+at posterior 0.41, naming the two barriers most likely to have failed when TE occurred,
+with the conditional probability of B1- or B4-failure exceeding that of B2 or B3 by a
+factor of two to three (Figure~\ref{fig:posteriors}). Two cautions attach to this diagnostic.
+First, $\gamma$ is not estimated from these data; it is set equal to the CCPS-literature
+$\beta$ bracket (Section~\ref{sec:independence}), so the ranking is a consequence of the
+inserted marginal \textit{pfds} and the assumed coupling, not of an independently validated
+activation sequence. Second, the ranking is driven by the marginal \textit{pfds} of
+Table~\ref{tab:pfd} (B4 highest, B1 next); it is best read as an internally consistent
+re-expression of those inputs, and its predictive value awaits the out-of-sample test of
+Section~\ref{sec:oos}.
+
+\begin{figure}[pos=htbp]\centering
+\input{figs/fig7-posteriors}
+\caption{Posterior probability of barrier failure conditional on the top event,
+$P(B_i \mid TE = \text{fail})$, across the dependency-factor grid
+$\gamma \in \{0, 0.05, 0.10, 0.15, 0.20\}$ (data from Table~\ref{tab:bn}). The diagnostic
+ranking is invariant across the realistic range of $\gamma$, with B4 and B1 consistently
+the dominant failing layers and the conditional probability of B1- or B4-failure exceeding
+that of B2 or B3 by a factor of two to three at the base case
+($\gamma = 0.10$, dashed vertical line).}
+\label{fig:posteriors}
+\end{figure}
+
+A second extension that the BN makes possible---demonstrated retrospectively here as a
+prototype for on-line use---is sequential Bayesian updating. Each barrier node carries a
+Beta-Binomial conjugate prior; as monthly compliance observations accrue, the posterior
+contracts. Applied retrospectively to B4 by binning its $n = 58$ monitored early-detection
+events by calendar month across the observation window, the posterior median moves from
+0.43 in the first populated month (with a wide 95\% credible interval $[0.12, 0.78]$) to
+0.30 by the last (95\% CI $[0.19, 0.42]$); the exact per-month windowing follows the
+per-indicator provenance recorded in the supplementary data. The convergence reproduces the
+static Wilson interval of Table~\ref{tab:wilson} and gives a working prototype for the
+continuous CMMS-driven update reserved as future work in Section~\ref{sec:conclusion}.
+
+\subsection{Economic outcomes}\label{sec:economic}
+
+Programme-level ROI and payback are computed from investment (R\$~4.4125 million including
+an R\$~4.0 million strategic-spare allocation under B3) and gross annual benefit
+(R\$~34.513 million). Point-estimate results: ROI $= 682\%$; payback $= 47$~days. The
+deterministic combined adverse sensitivity scenario (gains $-20\%$ / costs $+30\%$)
+returns ROI $= 381\%$ and payback $= 76$~days, still above the 200--500\% international
+band for fully built-out WCM programmes
+\cite{wireman2003benchmarking,gulati2020maintenance,palmer2012maintenance} and well above
+the 150--300\% Brazilian-sector average \cite{abraman2019national}. A line-item breakdown
+of the investment and benefit figures will be provided in the reproducibility package (see Data
+availability).
+
+A Monte-Carlo propagation of input uncertainty is conducted with $B = 10{,}000$ replicates
+to convert these point estimates into a distribution. Investment is modelled as a
+triangular distribution with mode R\$~4.4125~M and bounds
+[R\$~4.0~M, R\$~5.7~M], reflecting the $+30\%$ upper-bound cost contingency adopted in the
+deterministic adverse case and a tighter downside informed by the realised supplier
+contracts. Annual benefit is modelled as a triangular distribution with mode
+R\$~34.513~M and bounds [R\$~27.6~M, R\$~38.0~M], reflecting the $-20\%$ adverse-scenario
+floor and a $+10\%$ upside cap. Under these assumptions the simulated distribution returns
+a median ROI of 614\% with an interquartile range [564\%, 665\%] and a 5th--95th
+percentile interval [497\%, 731\%]; the simulated payback distribution has a median of
+51~days with an interquartile range [48~d, 55~d] and a 5th--95th percentile interval
+[44~d, 61~d]. The fraction of replicates returning ROI below the 200\% lower edge of the
+WCM benchmark band is essentially zero, so the conclusion that the programme is financially
+advantageous is robust to the input-uncertainty range modelled here. The full distributions
+and the R script implementing the propagation will be released as part of the
+reproducibility package (see Data availability).

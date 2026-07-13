@@ -1,0 +1,10 @@
+barrier,benefit_category,annual_benefit_brl,assumption_basis,dataset_id,generator_seed,data_origin
+B1,Avoided rework,850000,Synthetic scenario assumption; not an observed avoided cost,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B1,Reduced downtime through standard work,1350000,Synthetic scenario assumption; not an observed avoided cost,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B2,Schedule and resource efficiency,1550000,Synthetic scenario assumption; not an observed avoided cost,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B2,Reduced overtime and emergency mobilisation,450000,Synthetic scenario assumption; not an observed avoided cost,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B3,Avoided waiting time for critical spares,1450000,Synthetic scenario assumption; not an observed avoided cost,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B3,Reduced emergency purchasing premium,350000,Synthetic scenario assumption; not an observed avoided cost,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B4,Avoided breakdown losses,1900000,Synthetic scenario assumption; not an observed avoided cost,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B4,Quality-loss reduction from early detection,400000,Synthetic scenario assumption; not an observed avoided cost,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+PROGRAMME_TOTAL,Total synthetic gross annual benefit,8300000,Derived sum of synthetic component assumptions,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE

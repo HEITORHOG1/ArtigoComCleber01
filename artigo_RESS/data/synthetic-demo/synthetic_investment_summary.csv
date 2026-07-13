@@ -1,0 +1,10 @@
+barrier,cost_category,amount_brl,assumption_basis,dataset_id,generator_seed,data_origin
+B1,Procedure standardisation and training,260000,Synthetic scenario assumption; not an invoice or accounting record,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B1,Audit design and deployment,190000,Synthetic scenario assumption; not an invoice or accounting record,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B2,CMMS planning module,260000,Synthetic scenario assumption; not an invoice or accounting record,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B2,Planner implementation time,190000,Synthetic scenario assumption; not an invoice or accounting record,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B3,Strategic Class-A spares,620000,Synthetic scenario assumption; not an invoice or accounting record,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B3,Catalogue and criticality review,130000,Synthetic scenario assumption; not an invoice or accounting record,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B4,Condition-monitoring tools,340000,Synthetic scenario assumption; not an invoice or accounting record,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B4,Inspection-route training,160000,Synthetic scenario assumption; not an invoice or accounting record,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+PROGRAMME_TOTAL,Total synthetic investment,2150000,Derived sum of synthetic component assumptions,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE

@@ -1,0 +1,118 @@
+﻿\section{Conclusion, limitations and future research}\label{sec:conclusion}
+
+\subsection{Summary of contribution}\label{sec:summary}
+This paper has developed and demonstrated a quantitative Bow-Tie
+barrier model of maintenance-programme failure, with per-barrier pfd estimates,
+a simplified fault-tree upstream decomposition of threats, an event-tree
+consequence analysis, and a lopa allocation screening the barrier configuration
+against a relative reference reduction target. Instantiation through a twelve-month
+longitudinal case study at a Brazilian discrete-manufacturing plant is associated
+with a fall in average preventive-barrier pfd from an estimated 0.61 to an
+observed 0.14, a rise in equipment availability from 0.6213 to 0.9340
+(repeated-measures mixed-effects $\chi^2(3) = 80.51$, $p < 0.001$; convergent
+fixed-effects $F(3, 60) = 48.21$), and an accumulated ROI of 682\,\% with 47-day
+payback. The upstream position of procedural discipline (B1) in the
+dependency-ordered graph and the strict decreasing profile of per-phase
+availability increments are consistent with the diminishing-returns
+prediction of a dependency-ordered preventive-barrier set. These findings are
+in-sample and associational: the study demonstrates the apparatus and reports the
+direction and ordering of the observed effects, and does not claim a causal test
+of individual barriers or predictive validation (Section~\ref{sec:oos}).
+
+\subsection{Limitations}\label{sec:limitations}
+Nine limitations qualify the findings. (1) Single-case design precludes
+statistical generalisation across plants and sectors. (2) The proxy-to-pfd
+transposition is semi-quantitative; a fully probabilistic estimation requires
+independent observation of barrier demand frequency and barrier state at
+compatible temporal resolution. Related to this, the barrier model is calibrated
+in-sample: the pfd estimates and the aggregate risk-reduction figures are fitted
+on the same twelve-month record used to report them, which is calibration, not
+predictive validation. No out-of-sample test has yet been performed; it is
+identified as the principal next step and requires the per-equipment panel that
+the present aggregated dataset does not reconstruct (Section~\ref{sec:oos}). The
+findings should therefore be read as an in-sample demonstration, not as an
+independent confirmation of predictive validity. (3)
+Independence screening is partial; residual common-cause factors (organisational
+culture, CMMS data quality) are mitigated but not fully eliminated, and the
+IPL-independence assumption underlying Eq.~\eqref{eq:fmit} is partially relaxed
+in Section~\ref{sec:lopa} (see the partial-product treatment). (4) Static
+cross-sectional pfd estimates are end-of-quarter snapshots; a dynamic Bow-Tie
+\cite{khakzad2012dynamic} with continuous updating would capture barrier
+degradation and recovery between measurement points. (5) The authors participated
+in the implementation as well as the evaluation, which is both a Hawthorne-type
+behavioural confound \cite{landsberger1958hawthorne} and a conflict of interest
+at the level of study design: an implementer-evaluator has an incentive to
+observe success, and the disclaimer of competing interests does not neutralise
+this methodologically. We do not claim the concern is resolved. Three features of
+the design partially mitigate it without eliminating it. First, the four
+quarterly activations resemble the segmentation points of an interrupted
+time-series---though four checkpoints fall well short of a formally powered
+interrupted-time-series design---each predicting a barrier-specific inflection
+(B1 the rework branch of T1; B2 schedule compliance; B4 early detection); the
+non-uniform profile of per-phase increments ($+17.74$, $+8.20$, $0$, $+5.33$~pp)
+is more consistent with these distinct mechanisms than with a uniform attentional
+uplift, which would tend to raise all phases together. Second, triangulation across CMMS records,
+semi-structured interviews and direct observation reduces the chance that any
+single channel reactively reports target compliance. Third, the aggregated
+dataset is released for independent re-analysis. We deliberately do not invoke a
+specific ``Hawthorne fade horizon'' as evidence: the original literature
+\cite{landsberger1958hawthorne} does not establish a fixed duration for observer
+effects in industrial settings, and asserting one would overstate the case. The
+residual confound---most acutely, selective attention to the audited equipment
+subset and the implementer-evaluator incentive---remains a genuine threat to
+internal validity that only an independent-evaluator, multi-site replication can
+remove. (6) Line-level effects are pooled in the primary analysis: the three
+production lines share equipment vintage and maintenance governance, and the
+intervention is applied to all lines simultaneously, so a line-by-phase
+interaction is not separately identifiable in the present design; a multi-plant
+replication enabling random line and plant intercepts is reserved for future
+work. (7) The design does not causally identify the effect of each individual
+barrier. Because every line received the four barriers in the same order and over
+the same periods, ``barrier'' is confounded with calendar time, organisational
+learning, seasonality, production load and mix, lagged effects of earlier
+barriers, regression to the mean, and the added attention the study itself
+created. An equipment-level random intercept absorbs cross-equipment
+heterogeneity but not temporal autocorrelation, and four to five checkpoints do
+not support a contemporaneous control or a staggered-rollout contrast. The results
+are therefore reported as a retrospective association between sequential barrier
+activation and the availability trajectory, not as an estimate of the causal
+effect of any single barrier; a monthly panel with a sufficient pre-intervention
+baseline, a contemporaneous or staggered control, and load, mix and asset-age
+covariates would be required to make a causal claim. (8) The model represents the
+barrier set at two levels that are not fully reconciled: the parallel-threat
+Bow-Tie and Bayesian network (each threat guarded by one barrier; top event as an
+OR) and the series product-of-$\mathrm{pfd}$ LOPA (the four barriers as
+defence-in-depth layers, whose product is the joint all-barrier-failure
+probability, not the top-event frequency; Section~\ref{sec:lopa}). A single
+per-threat-resolved model that returns the top-event frequency directly would
+require the individual initiating-event frequencies of the four threats, which the
+present aggregated data do not isolate. (9) The dependency factor $\gamma$ (set
+equal to the CCPS-literature $\beta$) is assumed rather than estimated from these
+data, so the Bayesian-network diagnostic ranking is an internally consistent
+re-expression of the inserted marginal $\mathrm{pfd}$s and the assumed coupling,
+and its predictive value awaits the out-of-sample test of Section~\ref{sec:oos}.
+
+\subsection{Future research}\label{sec:future}
+The most immediate extension is to operationalise the Bayesian-network conversion
+of Section~\ref{sec:bn} as an on-line monitoring system that consumes the monthly
+CMMS compliance stream and updates the joint posterior $P(B_1, \ldots, B_4)$ in
+real time, in the spirit of the dynamic Bow-Tie framework of
+\cite{khakzad2012dynamic,khakzad2013dynamic}. The Beta-Binomial update on B4 is
+demonstrated here, but a deployment-grade implementation requires CMMS
+instrumentation and a governance layer that the present case study did not put in
+place.
+
+Beyond a single site, the natural next step is multi-site probabilistic
+validation with Monte-Carlo uncertainty propagation over pfd estimates and ROI
+figures, across plants drawn from distinct sectors and maturity bands. The three
+replication configurations identified in Section~\ref{sec:external-validity} provide an
+analytical scaffold for such a programme.
+
+In the longer run, integration with maintenance-maturity procedures
+\cite{macchi2013maintenance,oliveira2019development,tortora2025assessment} would
+yield a combined maturity-plus-barrier-risk instrument that maintenance managers
+can deploy prospectively rather than retrospectively. A more exploratory
+direction is the application of the SHIPP methodology \cite{rathnayaka2011shipp}
+to maintenance-programme dynamics, treating the programme as a predictive
+accident-causation system in which barrier degradation precedes observable
+availability loss by a predictable lag.

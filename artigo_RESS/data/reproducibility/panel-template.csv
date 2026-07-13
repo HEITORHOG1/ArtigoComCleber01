@@ -1,0 +1,4 @@
+equipment_id,line,month_index,quarter,phase_active_barrier,availability,mtbf_hours,mttr_hours,retained_16,status
+EXAMPLE_DELETE,L1,1,Q1,baseline,0.500,100.0,100.0,1,EXEMPLO_APAGAR
+EXAMPLE_DELETE,L1,4,Q2,B1,0.900,90.0,10.0,1,EXEMPLO_APAGAR
+EXAMPLE_DELETE,L2,7,Q3,B2,0.800,80.0,20.0,0,EXEMPLO_APAGAR

@@ -1,0 +1,51 @@
+%% Figure 7 — posteriores P(Bi | TE=fail) vs fator de dependencia gamma.
+%% Dados EXATOS da Tabela 9 do manuscrito (nenhum ponto inventado):
+%%   gamma:  0.00   0.05   0.10   0.15   0.20
+%%   B1:     0.414  0.414  0.414  0.414  0.414
+%%   B2:     0.166  0.185  0.204  0.223  0.242
+%%   B3:     0.021  0.041  0.062  0.082  0.103
+%%   B4:     0.601  0.616  0.630  0.645  0.660
+%% Paleta Okabe-Ito (CVD-safe, validada) com marcadores distintos por serie
+%% (codificacao secundaria para impressao P&B); legenda abaixo do grafico.
+\definecolor{okblue}{HTML}{0072B2}
+\definecolor{okgreen}{HTML}{009E73}
+\definecolor{okorange}{HTML}{E69F00}
+\definecolor{okverm}{HTML}{D55E00}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.94\linewidth, height=7.0cm,
+  xmin=-0.006, xmax=0.206,
+  ymin=0, ymax=0.74,
+  xlabel={Dependency factor $\gamma$},
+  ylabel={Posterior $P(B_i \mid \mathrm{TE}=\text{fail})$},
+  xtick={0,0.05,0.10,0.15,0.20},
+  x tick label style={font=\footnotesize, /pgf/number format/fixed, /pgf/number format/precision=2},
+  y tick label style={font=\footnotesize, /pgf/number format/fixed, /pgf/number format/precision=1},
+  label style={font=\footnotesize},
+  xmajorgrids, ymajorgrids, grid style={black!10},
+  axis line style={black!55}, tick style={black!55},
+  legend style={at={(0.5,-0.24)}, anchor=north, legend columns=2,
+                font=\scriptsize, draw=black!30, /tikz/every even column/.append style={column sep=4mm}},
+  legend cell align=left,
+]
+% base case marker
+\draw[dashed, black!50] (axis cs:0.10,0) -- (axis cs:0.10,0.74);
+\node[right, font=\scriptsize, black!70] at (axis cs:0.101,0.71) {base case};
+% series (ordem fixa por entidade; cores Okabe-Ito + marcadores distintos)
+\addplot[color=okverm, mark=square*, mark size=1.8pt, line width=0.9pt]
+  coordinates {(0,0.601) (0.05,0.616) (0.10,0.630) (0.15,0.645) (0.20,0.660)};
+\addlegendentry{B4 Proactive}
+\addplot[color=okblue, mark=*, mark size=1.8pt, line width=0.9pt]
+  coordinates {(0,0.414) (0.05,0.414) (0.10,0.414) (0.15,0.414) (0.20,0.414)};
+\addlegendentry{B1 Procedures}
+\addplot[color=okgreen, mark=triangle*, mark size=2.1pt, line width=0.9pt]
+  coordinates {(0,0.166) (0.05,0.185) (0.10,0.204) (0.15,0.223) (0.20,0.242)};
+\addlegendentry{B2 Planning}
+\addplot[color=okorange, mark=diamond*, mark size=2.1pt, line width=0.9pt]
+  coordinates {(0,0.021) (0.05,0.041) (0.10,0.062) (0.15,0.082) (0.20,0.103)};
+\addlegendentry{B3 Materials}
+% nota de invariancia do ranking (presente na figura original)
+\node[font=\scriptsize, black!70, anchor=south east] at (axis cs:0.203,0.455)
+  {Ranking B4 $>$ B1 $>$ B2 $>$ B3 invariant across $\gamma \in [0, 0.20]$};
+\end{axis}
+\end{tikzpicture}

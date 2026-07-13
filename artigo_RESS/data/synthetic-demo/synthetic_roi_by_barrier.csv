@@ -1,0 +1,6 @@
+barrier,investment_brl,gross_annual_benefit_brl,net_annual_benefit_brl,roi_pct,simple_payback_days,calculation_note,dataset_id,generator_seed,data_origin
+B1,450000,2200000,1750000,388.889,74.659,Undiscounted synthetic illustration; no causal attribution implied,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B2,450000,2000000,1550000,344.444,82.125,Undiscounted synthetic illustration; no causal attribution implied,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B3,750000,1800000,1050000,140.000,152.083,Undiscounted synthetic illustration; no causal attribution implied,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+B4,500000,2300000,1800000,360.000,79.348,Undiscounted synthetic illustration; no causal attribution implied,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+PROGRAMME_TOTAL,2150000,8300000,6150000,286.047,94.548,Undiscounted synthetic illustration; no causal attribution implied,SYNTH-RESS-DEMO-v1,20260713,SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE

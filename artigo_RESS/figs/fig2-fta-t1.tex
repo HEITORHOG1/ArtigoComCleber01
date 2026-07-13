@@ -1,0 +1,16 @@
+%% Figure 2 — FTA exemplar de T1 (estrutura OR; conteudo exato da extracao p. 18).
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!70, rounded corners=2pt, align=center, inner sep=4pt, minimum height=8mm},
+  lk/.style={black!65, line width=0.5pt},
+]
+\node[box, fill=black!6, text width=58mm] (t1) at (0,0) {T1: Absence of standardised procedures};
+\node[draw=black!70, circle, inner sep=1.6pt, font=\scriptsize\bfseries, fill=black!3] (or) at (0,-1.35) {OR};
+\node[box, text width=33mm, fill=white] (s1) at (-4.7,-2.9) {(i) No written procedure exists};
+\node[box, text width=33mm, fill=white] (s2) at (0,-2.9)    {(ii) Procedure not followed};
+\node[box, text width=33mm, fill=white] (s3) at (4.7,-2.9)  {(iii) Procedure outdated};
+\draw[lk] (t1) -- (or);
+\draw[lk] (or) -- (s1.north);
+\draw[lk] (or) -- (s2.north);
+\draw[lk] (or) -- (s3.north);
+\end{tikzpicture}

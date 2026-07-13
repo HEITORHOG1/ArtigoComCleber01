@@ -1,0 +1,57 @@
+﻿\section{Per-barrier PFD derivation}\label{app:pfd}
+
+This appendix specifies, for each preventive and mitigative barrier, the compliance proxy, the demand denominator $n$, the observed compliance $\hat{p}$, the resulting point estimate $\mathrm{pfd} = 1 - \hat{p}$, and the data source. The mapping from compliance proxy to $\mathrm{pfd}$ follows \eqref{eq:pfd} and is the operational/procedural-IPL convention adopted in process safety \cite{ccps2018bowties}. Table~\ref{tab:appendix-denom} collects the denominators, counts and resulting estimates for all seven barriers; the paragraphs below record the provenance and estimator choice for each.
+
+\subsection*{Preventive barriers (post-activation)}
+
+\paragraph{B1 Procedures.} The internal-audit function samples task executions on a stratified-random schedule across the 45 SOPs and the 70 trained technicians. Across the twelve-month period the audit log records $n = 240$ procedural-adherence samples, of which 192 conformed to the relevant SOP, giving a compliance rate $\hat{p}_{\mathrm{B1}} = 0.80$ and a corresponding $\mathrm{pfd}_{\mathrm{B1}} = 0.20$ with a Wilson 95\,\% CI of $[0.15, 0.25]$. The estimate carries tag (b): the audit target was met within the routine, but no independent post-intervention measurement is available.
+
+\paragraph{B2 Planning.} What is measured here is the proportion of scheduled maintenance plans that close on time within the planning window. After Q2 activation the schedule absorbed $n = 973$ plans (the planned subset of the 1,247 in-window service orders), and 895 closed on time, giving $\hat{p}_{\mathrm{B2}} = 0.92$ and $\mathrm{pfd}_{\mathrm{B2}} = 0.08$ with a Wilson 95\,\% CI of $[0.06, 0.10]$. The estimate is tagged (a) and reads directly off the CMMS record.
+
+\paragraph{B3 Materials.} Over the twelve-month observation window the daily inventory check on the 30 Class-A SKUs recorded no Class-A stockout, i.e.\ ${\approx}\,10{,}950$ SKU-days of stock exposure ($30 \times 365$) with zero recorded stockout events, so the observed non-stockout compliance is $\hat{p}_{\mathrm{B3}} = 1.00$. As set out in Section~\ref{sec:demand-renewal}, a SKU-day is a unit of \emph{exposure}, not an independent stock-withdrawal demand, and consecutive SKU-days are strongly autocorrelated; the effective number of independent B3 demands is therefore far smaller than $10{,}950$ and the credible interval below understates the true epistemic uncertainty. The frequentist point estimate $\mathrm{pfd} = 0$ is not adopted because a zero count over a finite sample does not imply zero probability. Instead, $\mathrm{pfd}_{\mathrm{B3}}$ is estimated in a Bayesian frame with a Jeffreys $\mathrm{Beta}(0.5, 0.5)$ prior, yielding a posterior $\mathrm{Beta}(0.5,\ 10{,}950.5)$, posterior median $2.1 \times 10^{-5}$ and 95\,\% credible interval $[4.5 \times 10^{-8},\ 2.3 \times 10^{-4}]$. For reference, the frequentist zero-failure bounds are the rule-of-three $3/n = 2.7 \times 10^{-4}$ and the Wilson upper bound $3.5 \times 10^{-4}$, of the same order as the Bayesian credible-interval upper limit. The implied $\mathrm{rrf}_{\mathrm{B3}}$ is large but finite ($> 10^{3}$). The compliance observation is tagged (a), directly observed.
+
+\paragraph{B4 Proactive.} B4's denominator is the smallest of the four preventive barriers: $n = 58$ monitored failure events across the 12 condition-monitoring inspection routes during the post-Q4 window. Of these, 41 triggered an early-detection work order at least one shift before the failure mode escalated to unplanned downtime, giving $\hat{p}_{\mathrm{B4}} = 0.71$ and $\mathrm{pfd}_{\mathrm{B4}} = 0.29$ with a correspondingly wide Wilson 95\,\% CI of $[0.19, 0.42]$. The estimate is tagged (a), but the small sample size makes B4 the natural target for replication-study strengthening.
+
+\subsection*{Mitigative barriers (post-activation)}
+
+\paragraph{M1 Implementation protocol (gate-pass rate).} Compliance proxy: proportion of quarterly implementation gates passed within the planned cadence. Demand denominator: $n = 4$ gates. Observed compliance: $\hat{p}_{\mathrm{M1}} = 1.00$ (4/4, directly observed under tag (a)). Because a zero-failure count over four demands does not support a literal $\mathrm{pfd}=0$, the estimate is reported at screening level under the same Jeffreys convention used for B3: a $\mathrm{Beta}(0.5, 4.5)$ posterior gives a median of ${\approx}\,6 \times 10^{-2}$, retained only as a screening-level, small-denominator value rather than an informative estimate. % [porte: reconstruido da extracao — o texto-fonte traz "pfd_M1 = 0.00"; substituido pelo estimador de Jeffreys conforme correcao obrigatoria — conferir contra .tex original]
+
+\paragraph{M2 Metrics dashboard (alert-to-action rate).} Compliance proxy: proportion of dashboard alerts that triggered a documented corrective action within the agreed service-level. Demand denominator: $n \approx 50$ alerts in-window. Observed compliance: $\hat{p}_{\mathrm{M2}} = 0.92$ (directly observed under tag (a)). Resulting PFD: $\mathrm{pfd}_{\mathrm{M2}} = 0.08$.
+
+\paragraph{M3 $5\times10$ maturity matrix (maturity-balance rate).} Compliance proxy: proportion of the ten maturity dimensions reaching the target band by end of intervention. Demand denominator: $n = 10$ dimensions. Observed compliance: $\hat{p}_{\mathrm{M3}} = 0.80$ (calibrated benchmark, tag (c)). Resulting PFD: $\mathrm{pfd}_{\mathrm{M3}} = 0.20$. The small denominator is acknowledged; the value is robust to the central calibration under the sensitivity analysis reported in the main text.
+
+\begin{table}[pos=htbp]
+\centering
+\caption{Per-barrier compliance proxies, demand denominators, observed counts and resulting PFD point estimates. Tags: (a) directly observed; (b) audit target met, no independent post-intervention measurement; (c) calibrated benchmark.}
+\label{tab:appendix-denom}
+\footnotesize
+\begin{tabular}{llrrl l}
+\toprule
+Barrier & Compliance proxy & $n$ & Conforming & $\hat{p}$ & $\mathrm{pfd}$ (tag) \\
+\midrule
+B1 Procedures & Procedural-adherence audit    & 240    & 192  & 0.80 & 0.20 (b) \\
+B2 Planning   & On-time plan closure          & 973    & 895  & 0.92 & 0.08 (a) \\
+B3 Materials  & Class-A non-stockout state    & 10{,}950$^{\dagger}$ & 10{,}950 & 1.00 & $2.1\times10^{-5}$ (a) \\
+B4 Proactive  & Early-detection work order    & 58     & 41   & 0.71 & 0.29 (a) \\
+\midrule
+M1 Protocol   & Gate-pass rate                & 4      & 4    & 1.00 & ${\approx}\,6\times10^{-2}$ (a)$^{\ddagger}$ \\
+M2 Metrics    & Alert-to-action rate          & 50     & 46   & 0.92 & 0.08 (a) \\
+M3 Maturity   & Maturity-balance rate         & 10     & 8    & 0.80 & 0.20 (c) \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize $^{\dagger}$ SKU-day observations (30 Class-A SKUs over 365 days). Zero recorded stockout failures; $\mathrm{pfd}_{\mathrm{B3}}$ from a Jeffreys $\mathrm{Beta}(0.5, 0.5)$ posterior (median reported). $^{\ddagger}$ Screening-level Jeffreys estimate ($\mathrm{Beta}(0.5, 4.5)$ posterior median); the small denominator does not support an informative interval.\par}
+\end{table}
+
+\subsection*{Aggregate dependency-corrected risk-reduction factor}
+
+Combining the four preventive barriers under the CCPS partial-credit dependency correction \cite{ccps2018bowties} of \eqref{eq:cce}, with $\mathrm{pfd}_{\mathrm{B1}} = 0.20$, $\mathrm{pfd}_{\mathrm{B2}} = 0.08$, $\mathrm{pfd}_{\mathrm{B3}} = 0.01$ (conservative cap), and $\mathrm{pfd}_{\mathrm{B4}} = 0.29$:
+
+\begin{align*}
+\beta = 0.05: \quad & \mathrm{pfd}_{\mathrm{eff}} = 0.0100, \quad \mathrm{rrf}_{\mathrm{eff}} \approx 100, \quad \mathrm{rrf}_{\mathrm{eff}}/\mathrm{rrf}_{\mathrm{req}} \approx 25.0 \\
+\beta = 0.10: \quad & \mathrm{pfd}_{\mathrm{eff}} = 0.0200, \quad \mathrm{rrf}_{\mathrm{eff}} \approx 50,  \quad \mathrm{rrf}_{\mathrm{eff}}/\mathrm{rrf}_{\mathrm{req}} \approx 12.5 \\
+\beta = 0.20: \quad & \mathrm{pfd}_{\mathrm{eff}} = 0.0400, \quad \mathrm{rrf}_{\mathrm{eff}} \approx 25,  \quad \mathrm{rrf}_{\mathrm{eff}}/\mathrm{rrf}_{\mathrm{req}} \approx 6.3
+\end{align*}
+
+All three readings exceed the required $\mathrm{rrf}$ of 4.0 by margins between six- and twenty-five-fold.

@@ -1,0 +1,1 @@
+work_order_id,equipment_id,production_line,opened_at,closed_at,maintenance_type,planned_flag,unplanned_downtime_flag,downtime_start,downtime_end,downtime_hours,labor_hours,parts_cost_brl,source_system,source_record_id

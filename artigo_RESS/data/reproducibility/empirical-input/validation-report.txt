@@ -1,0 +1,18 @@
+Empirical input validation: FAIL
+The validator does not generate or impute observations.
+
+Row counts:
+- equipment-registry.csv: 0
+- equipment-monthly.csv: 0
+- phase-calendar.csv: 0
+- barrier-demands.csv: 0
+- service-orders.csv: 0
+- financial-records.csv: 0
+
+Blocking errors:
+- equipment-registry.csv: template vazio; fornecer dados empíricos
+- equipment-monthly.csv: template vazio; fornecer dados empíricos
+- phase-calendar.csv: template vazio; fornecer dados empíricos
+- barrier-demands.csv: template vazio; fornecer dados empíricos
+- service-orders.csv: template vazio; fornecer dados empíricos
+- financial-records.csv: template vazio; fornecer dados empíricos

@@ -105,26 +105,34 @@ Cap 6 - Resultados e Discussao (resultados por RQ, lei dos retornos decrescentes
 Cap 7 - Conclusao
 ```
 
-## O Artigo Derivado (Bow-Tie)
+## Os DOIS Artigos Derivados (atualizado 2026-07-13)
 
-**Titulo de trabalho:** "From 62% to 94% Availability: A Bow-Tie Risk Assessment of Sequential vs. Simultaneous Implementation of World-Class Maintenance Practices - A Longitudinal Case Study"
+Da dissertacao derivaram **dois manuscritos distintos**, com o mesmo caso empirico e contribuicoes diferentes. **Nao submeter os dois simultaneamente sem declaracao mutua e cross-citacao** (mesmos dados; politica anti-publicacao-redundante Elsevier/Emerald). Ordem de submissao: decidir com o Cleber.
 
-**Status:** **NAO INICIADO** - apenas planejamento. Aguardar instrucao explicita do usuario antes de comecar a escrever.
+### Artigo A - trilha JQME (lente qualitativa) - pasta `artigo/`
 
-**Autoria:** Cleber Mange Esteves (autor principal, dono da dissertacao) + Heitor Oliveira Goncalves (co-autor).
+- **Titulo (main.tex):** "From 62% to 94% Availability: A Bow-Tie Risk Assessment of Sequential Implementation of World-Class Maintenance Practices - A Longitudinal Case Study"
+- **Status:** draft COMPLETO e compilavel (~7,9k palavras, 8 secoes, Harvard/biblatex authoryear, 22 refs, abstract estruturado Emerald). Pendencias factuais com o Cleber marcadas no proprio codigo (etica, funding, ROI).
+- **Contribuicao:** estudo de caso com Bow-Tie como lente organizadora (sequencial vs. simultaneo).
+- **Venue:** Journal of Quality in Maintenance Engineering (JQME, Emerald, Q2) - regras na skill `submissao-jqme`.
 
-**Venue alvo definido:** **Journal of Quality in Maintenance Engineering (JQME)** - Emerald, Q2.
-- URL: https://www.emeraldgrouppublishing.com/journal/jqme
-- Editora: Emerald Group Publishing
-- Modelo: hibrido (Open Access opcional, sem APC se publicar via subscription)
-- Formato esperado: Harvard / Emerald house style (citacoes autor-data), abstract estruturado (Purpose / Design-methodology-approach / Findings / Originality/value), 5-10 keywords, secoes numeradas
-- Audiencia: gestores de manutencao + pesquisadores em qualidade/manutencao - encaixa diretamente com o foco pratico-empirico da dissertacao do Cleber
+### Artigo B - trilha RESS (metodologia quantitativa) - pasta `artigo_RESS/` **<- ALVO ATUAL**
 
-Venues que ja foram considerados e descartados em favor do JQME (manter apenas como referencia historica):
-- Reliability Engineering & System Safety (RESS, Elsevier Q1)
+- **Titulo:** "Quantitative Bow-Tie and Bayesian-Network Modelling of Maintenance-Programme Failure: A Barrier-Reliability Approach with Empirical Validation"
+- **Fonte:** `Manuscrito_JRESS.pdf` (raiz do repo; copia + texto extraido em `artigo_RESS/fonte/`). Rascunho avancado (~90-95%), elsarticle/coluna unica, refs numericas [1]-[22]. **O `.tex` original esta com o Cleber - pedir** (portar do PDF e o plano B).
+- **Contribuicao:** Bow-Tie quantitativo - PFD por barreira (Wilson/Bayes), LOPA com correcao de dependencia beta, conversao em rede Bayesiana com inferencia diagnostica. O caso (62%->93,4%) e a validacao, nao a contribuicao.
+- **Numeros proprios (base 16/23 equipamentos retidos, N=64):** 0,6213->0,9340 (+31,27 pp); LMM chi2(3)=80,51; ANOVA F(3,60)=48,21; **ROI 682%/47d** (terceiro valor - ver landmine abaixo). Reconciliar com a dissertacao e documentar a base antes de submeter.
+- **Venue:** Reliability Engineering & System Safety (RESS, Elsevier, Q1, IF 11.0) - regras na skill `submissao-ress`; plano completo em `artigo_RESS/PLANO-PUBLICACAO-RESS.md`.
+- **Autoria:** o manuscrito lista SO o Cleber (mas o texto usa "the authors"); inclusao do Heitor + CRediT = decisao pendente.
+
+**Landmine ROI atualizada:** a dissertacao diverge internamente (685% PT/Tabela 1.3 vs 8.582% EN). O Artigo A usa o canonico **685%/46d**; o Artigo B usa **682%/47d** (recalculado dos brutos R$34,513M/R$4,4125M, aritmetica consistente). 8.582% continua proibido nos dois. Decisao final 682 vs 685: Cleber.
+
+**Autoria (ambos):** Cleber Mange Esteves (autor principal, dono da dissertacao) + Heitor Oliveira Goncalves (co-autor; no Artigo B, pendente de confirmacao).
+
+Venues considerados e descartados na epoca do planejamento JQME (referencia historica; RESS foi promovida a alvo do Artigo B em 07/2026; PSEP/Safety Science/J. Loss Prevention/QREI agora sao a escada de fallback do Artigo B):
 - IEEE Transactions on Reliability (Q1)
 - RAMS 2027 (conferencia)
-- Process Safety and Environmental Protection, Safety Science, IJPE, Computers & Industrial Engineering
+- IJPE, Computers & Industrial Engineering
 
 **Hook do artigo:**
 - Quantitativo: 62% -> 94% disponibilidade
@@ -134,7 +142,7 @@ Venues que ja foram considerados e descartados em favor do JQME (manter apenas c
 
 **Lente analitica nova (em relacao a dissertacao):** Analise Bow-Tie aplicada ao risco de implementacao prematura de EC. **A dissertacao em si NAO usa Bow-Tie** - essa e a contribuicao adicional do artigo. A Piramide da Manutencao e o framework empirico vem da dissertacao; o Bow-Tie e a moldura de risco que organiza as barreiras (sequencial = barreiras preventivas adequadamente sequenciadas; falta de fundamentos = ausencia de barreiras que leva ao top event).
 
-**Top event candidato:** "Falha de programa de excelencia em manutencao por implementacao prematura de EC".
+**Top event:** no Artigo A, "failure of a maintenance excellence programme due to premature RE adoption"; no Artigo B, formalizado quantitativamente como **A < 0,85 sustentado em janela movel de 180 dias**.
 **Ameacas (causas, esquerda do Bow-Tie):** ausencia de procedimentos padronizados, planejamento ineficaz, gestao de materiais desestruturada, ausencia de manutencao proativa.
 **Consequencias (direita):** disponibilidade abaixo de classe mundial, ROI negativo, frustracao organizacional, custos elevados, perda de competitividade.
 **Barreiras preventivas:** as Linhas 1-4 implementadas sequencialmente.

@@ -1,0 +1,24 @@
+Synthetic dataset validation: PASS
+Dataset: SYNTH-RESS-DEMO-v1
+Seed: 20260713
+Origin: SYNTHETIC_DEMO_DO_NOT_USE_AS_EMPIRICAL_EVIDENCE
+
+Checks and row counts:
+- synthetic_metadata.csv: 12 data rows
+- synthetic_phase_calendar.csv: 5 data rows
+- synthetic_equipment_registry.csv: 23 data rows
+- synthetic_equipment_monthly_panel.csv: 552 data rows
+- synthetic_barrier_demand_events.csv: 946 data rows
+- synthetic_barrier_compliance_summary.csv: 4 data rows
+- synthetic_availability_phase_summary.csv: 15 data rows
+- synthetic_phase_contrasts.csv: 12 data rows
+- synthetic_service_orders_monthly.csv: 72 data rows
+- synthetic_investment_summary.csv: 9 data rows
+- synthetic_annual_benefits.csv: 9 data rows
+- synthetic_roi_by_barrier.csv: 5 data rows
+- programme synthetic ROI: 286.047%
+- final synthetic mean availability: 0.860542
+- barrier demand events: 946
+
+All structural, arithmetic, lineage and synthetic-labelling checks passed.
+These files remain simulated examples and are not empirical evidence.

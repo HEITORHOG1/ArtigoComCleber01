@@ -1,0 +1,44 @@
+% =====================================================================
+% Wireman Pyramid (TikZ) - World-Class Maintenance Pyramid
+% Three blocks: Foundational (L1-L4), Intermediate (L5-L7), Advanced (L8-L10)
+% Self-contained tikzpicture; embed inside a figure environment.
+% =====================================================================
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  every node/.style={align=center}
+]
+
+  % --- Foundational block (base, widest) ---
+  \filldraw[fill=blue!15, draw=blue!60!black, line width=0.9pt]
+    (-6,0) -- (6,0) -- (4,2) -- (-4,2) -- cycle;
+  \node[font=\sffamily\bfseries] at (0,1.45) {Foundational block (L1--L4)};
+  \node[font=\sffamily\footnotesize] at (0,0.7)
+    {L1 Procedures \,$\bullet$\, L2 Planning \,$\bullet$\, L3 Materials \,$\bullet$\, L4 Proactive};
+
+  % --- Intermediate block ---
+  \filldraw[fill=blue!30, draw=blue!60!black, line width=0.9pt]
+    (-4,2) -- (4,2) -- (2.4,4) -- (-2.4,4) -- cycle;
+  \node[font=\sffamily\bfseries] at (0,3.45) {Intermediate block (L5--L7)};
+  \node[font=\sffamily\footnotesize] at (0,2.7)
+    {L5 Predictive \,$\bullet$\, L6 RCA \,$\bullet$\, L7 Modification};
+
+  % --- Advanced block (top) ---
+  \filldraw[fill=blue!50, draw=blue!60!black, line width=0.9pt]
+    (-2.4,4) -- (2.4,4) -- (0,6) -- cycle;
+  \node[font=\sffamily\bfseries, text=white] at (0,4.85) {Advanced (L8--L10)};
+  \node[font=\sffamily\footnotesize, text=white] at (0,4.35)
+    {RE \,$\bullet$\, LCA \,$\bullet$\, Cost Opt.};
+
+  % --- Side annotation: study focus ---
+  \draw[decorate, decoration={brace, amplitude=6pt}, line width=0.8pt]
+    (6.4,2) -- (6.4,0)
+    node[midway, right=10pt, font=\sffamily\footnotesize, text width=3.4cm]
+    {\textbf{Case-study focus:} foundational lines L1--L4 implemented sequentially over four quarterly phases.};
+
+  % --- Side annotation: not deployed ---
+  \draw[decorate, decoration={brace, amplitude=6pt}, line width=0.8pt]
+    (-6.4,6) -- (-6.4,2)
+    node[midway, left=10pt, font=\sffamily\footnotesize, text width=3.4cm, align=right]
+    {\textbf{Not deployed} during the observation window: intermediate and advanced blocks (L5--L10).};
+
+\end{tikzpicture}

@@ -1,0 +1,62 @@
+﻿\section{Bow-Tie model specification}\label{sec:model}
+
+\subsection{Top event, initiating events and consequences}\label{sec:topevent}
+The top event is specified as:
+
+\begin{quote}
+\textbf{TE:} Sustained loss of equipment availability below the world-class threshold over a rolling 180-day window ($A < 0.85$ continuously for $\geq 180$ days, assessed monthly on the trailing 180-day mean).
+\end{quote}
+
+This specification is measurable, has a definite temporal horizon, and is anchored in published benchmarks \cite{abraman2024national,wireman2003benchmarking}. The 180-day window is selected for three reasons. First, it exceeds the typical mean time between failures of medium-criticality discrete-manufacturing equipment (60--120 days for the asset class represented in the case study), so the window aggregates at least one full failure--repair cycle per critical item and absorbs short-horizon noise from individual unplanned downtime events. Second, it matches the half-year reporting cadence used by ABRAMAN \cite{abraman2024national} and aligns with the typical quarter-by-quarter strategic review of plant performance, allowing the TE indicator to feed directly into the governance calendar. Third, a 180-day trailing-mean threshold filter implements the practitioner heuristic that distinguishes sustained loss of availability from a transient excursion that recovers within the same quarter; shorter windows (30--90 days) admit too many false positives from single major-failure events, while longer windows (12 months and above) admit too many false negatives by averaging out a sustained deterioration that takes more than 180 days to manifest but less than 365 to resolve.
+
+Four threats act as initiating-event categories:
+
+\begin{description}
+\item[T1] Absence of standardised procedures and operational discipline.
+\item[T2] Ineffective planning and scheduling.
+\item[T3] Unstructured materials and inventory management.
+\item[T4] Absence of proactive maintenance.
+\end{description}
+
+The initiating-event frequency for each threat is estimated from the pre-intervention baseline of the case organisation and from benchmark sector data \cite{abraman2024national,salonen2021practices}.
+
+Four consequences define the downstream branches: C1 $A < 0.85$ sustained (economic loss per downtime hour); C2 negative or marginal return on investment on advanced reliability-engineering capital expenditure; C3 organisational credibility loss (measurable in delayed future authorisations); C4 loss of market competitiveness (measurable in unit-cost drift and delivery-performance erosion). These are consequence \emph{dimensions} that may co-occur rather than mutually exclusive event-tree end-states; in particular C1 is the persistence of the top-event condition itself (the null-mitigation outcome), so the event tree below quantifies, for each dimension, the probability that it is realised given TE, and does not partition a unit probability mass across four disjoint states.
+
+A reference reduction target of $10^{-1}\,\text{event-year}^{-1}$ is adopted for TE as a relative benchmark (Section~\ref{sec:quantitative}), not as an absolute tolerable risk; it is read against the observed sector-level distribution of plants in the $A < 0.85$ band \cite{abraman2024national}, in which approximately 35--45\,\% of Brazilian discrete-manufacturing plants operate below the threshold, motivating the deployment of the four-barrier preventive layer.
+
+\subsection{Preventive and mitigative barriers}\label{sec:barriers}
+Four preventive barriers are positioned between the threats and the top event, one per threat (Figure~\ref{fig:bowtie}). Each barrier is of the operational/procedural class in Sklet's typology \cite{sklet2006safety} and meets the IPL criteria (specific, independent, dependable, auditable).
+
+\begin{description}
+\item[B1 (L1) Procedures] enforces consistent task execution and operational discipline; compliance measured by procedural-adherence audit.
+\item[B2 (L2) Planning] replaces reactive with planned execution; compliance measured by schedule-compliance rate.
+\item[B3 (L3) Materials] prevents stockout-driven extended downtime; compliance measured by one minus critical-SKU stockout rate.
+\item[B4 (L4) Proactive] detects and intercepts degradation before breakdown; compliance measured by early-detection rate on monitored failure modes.
+\end{description}
+
+Three mitigative barriers are positioned between the top event and the four consequences: M1 phased implementation protocol with gates (acts primarily on C1 and C2); M2 metrics dashboard (acts primarily on C1, C2 and C3); M3 $5\times10$ maturity matrix \cite{oliveira2019development} (acts primarily on C3 and C4).
+
+\begin{figure}[pos=htbp]\centering
+% [figura reconstruida da extracao (p. 17 do PDF-fonte) — conferir contra o TikZ original]
+\input{figs/fig1-bowtie}
+\caption{Bow-Tie barrier model of maintenance-programme failure with per-barrier PFD and RRF estimates. PFD values reported as pre-\,$\rightarrow$\,post-activation for preventive barriers. Pre-activation compliance rates are parametric estimates from the pre-intervention baseline (Section~\ref{sec:results}); post-activation values are drawn from the case-study instrumentation or from audited implementation targets. The mitigative barrier M1, on which zero failures were observed over $n=4$ gate demands, is reported via the screening-level Jeffreys Bayesian estimator ($\mathrm{Beta}(0.5,4.5)$ posterior median $\approx 6\times10^{-2}$; Appendix~\ref{app:pfd}) rather than a literal PFD of zero.}\label{fig:bowtie}
+\end{figure}
+
+\subsection{Fault-tree decomposition upstream of threats}\label{sec:fta}
+Each threat is decomposed upstream by a simplified fault tree with disjunctive (OR) structure. For T1 the sub-conditions are: (i) no written procedure exists for the task; (ii) procedure exists but is not followed; (iii) procedure exists and is followed but is outdated relative to equipment state. The same OR structure applies to T2--T4 with corresponding sub-conditions (details of T2: no planning function, planning not used, plans not followed; T3: no criticality classification, undifferentiated stocking policy, unmanaged supplier lead-time; T4: no preventive-maintenance plan, plan not executed, condition-monitoring signal absent).
+
+The disjunctive structure describes the qualitative failure logic of the threat: any one unaddressed sub-condition is sufficient for the threat to be live. It does not imply that the barrier is binary. Each barrier is partially effective, and its compliance proxy (Section~\ref{sec:quantitative}) is the demand-weighted fraction of occasions on which all applicable sub-conditions were met, so $\mathrm{pfd} = 1 - \text{compliance}$ (see \eqref{eq:pfd}) is the residual probability that at least one OR sub-branch fails on a given demand. This continuous reading is what reconciles the OR structure with the incremental availability data: activating B1 does not drive the T1 branch to zero (which a strict binary all-or-nothing gate would require) but lowers its pfd from 0.65 to 0.20, leaving the residual unaddressed sub-branches as the 0.20 failure mass, and that partial reduction is what produces the observed finite increment ($+17.74$~pp) rather than a step to perfect availability. Operationally, partial activation---deploying a planning function on paper without enforcing its use or execution---corresponds to a high residual pfd concentrated in the ``not followed'' and ``outdated'' sub-branches; the audit-measured compliance rate is precisely the quantity that tracks how much of the OR structure has actually been closed. A fully weighted fault tree, assigning a distinct probability to each of the three sub-branches, is the natural refinement of this continuous reading and is noted as future work where per-sub-condition audit data are available.
+
+\begin{figure}[pos=htbp]\centering
+\input{figs/fig2-fta-t1}
+\caption{Exemplar fault-tree decomposition upstream of threat T1. The same disjunctive (OR) structure applies to T2, T3 and T4 with the corresponding three sub-conditions.}\label{fig:fta-t1}
+\end{figure}
+
+\subsection{Event-tree consequence analysis}\label{sec:eta}
+Downstream of the top event, an event tree resolves TE into the four consequence dimensions conditional on the performance of the mitigative barriers (Figure~\ref{fig:eta}). A consequence progresses only when the mitigative barriers on its path \emph{fail}; accordingly, under the simplifying independence assumption, the probability of transitioning TE to a consequence $C_k$ is the product of the $\mathrm{pfd}$s of the mitigative barriers assigned to that path, $P(\mathrm{TE}\!\rightarrow\!C_k) = \prod_{m \in \text{path}(k)} \mathrm{pfd}_m$. Equivalently, each functioning mitigative barrier \emph{blocks} its path with probability $1-\mathrm{pfd}_m$: a perfectly reliable barrier ($\mathrm{pfd}=0$) drives the transition probability to zero, and a barrier that always fails ($\mathrm{pfd}=1$) leaves it unattenuated.
+
+\begin{figure}[pos=htbp]\centering
+% [layout reconstruido da semantica das sec. 3.2/3.4 — conferir contra o TikZ original]
+\input{figs/fig3-eta}
+\caption{Event-tree consequence decomposition downstream of the top event. The consequence at the end of a path is reached only when the mitigative barriers on that path fail, so the transition probability equals the product of their $\mathrm{pfd}$s; each functioning mitigative barrier blocks its path with probability $(1-\mathrm{pfd})$.}\label{fig:eta}
+\end{figure}

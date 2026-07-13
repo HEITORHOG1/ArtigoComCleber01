@@ -1,0 +1,42 @@
+%% Figure 3 — Event tree a jusante do TE.
+%% Layout reconstruido da semantica do texto (sec. 3.4: "the probability of
+%% transitioning TE to a consequence state Ck is multiplicative in the pfd of the
+%% upstream mitigative barriers ASSIGNED TO THAT PATH" + sec. 3.2: M1 age em
+%% C1,C2; M2 em C1,C2,C3; M3 em C3,C4) — conferir contra o TikZ original.
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  gate/.style={draw=black!70, rounded corners=1.5pt, fill=teal!9, inner sep=2.5pt, minimum width=9mm},
+  cons/.style={draw=black!70, rounded corners=2pt, align=center, inner sep=3pt, text width=23mm, fill=black!5, minimum height=8mm},
+  lk/.style={-{Stealth[length=1.8mm]}, black!60, line width=0.5pt},
+]
+% TE node spanning the four paths
+\node[draw=black!70, rounded corners=2pt, fill=red!10, align=center, text width=17mm,
+      minimum height=46mm, line width=0.8pt] (te) at (0,0) {\textbf{TE}\\ Sustained\\ $A<0.85$};
+% consequence rows: y = 1.95, 0.65, -0.65, -1.95
+\node[cons] (c1) at (10.4, 1.95) {C1: $A<0.85$ sustained};
+\node[cons] (c2) at (10.4, 0.65) {C2: Marginal or negative ROI};
+\node[cons] (c3) at (10.4,-0.65) {C3: Credibility loss};
+\node[cons] (c4) at (10.4,-1.95) {C4: Loss of competitiveness};
+% barrier gate columns: M1 x=3.4, M2 x=5.6, M3 x=7.8
+\node[font=\scriptsize\bfseries, black!60, align=center] at (3.4, 2.85) {M1 Protocol};
+\node[font=\scriptsize\bfseries, black!60, align=center] at (5.6, 2.85) {M2 Metrics};
+\node[font=\scriptsize\bfseries, black!60, align=center] at (7.8, 2.85) {M3 Maturity};
+\draw[dotted, black!30] (3.4,2.55) -- (3.4,-2.55);
+\draw[dotted, black!30] (5.6,2.55) -- (5.6,-2.55);
+\draw[dotted, black!30] (7.8,2.55) -- (7.8,-2.55);
+% paths with gates assigned per barrier-consequence mapping
+\draw[lk] (te.east |- c1) -- (c1);
+\node[gate] at (3.4, 1.95) {M1};  \node[gate] at (5.6, 1.95) {M2};
+\draw[lk] (te.east |- c2) -- (c2);
+\node[gate] at (3.4, 0.65) {M1};  \node[gate] at (5.6, 0.65) {M2};
+\draw[lk] (te.east |- c3) -- (c3);
+\node[gate] at (5.6,-0.65) {M2};  \node[gate] at (7.8,-0.65) {M3};
+\draw[lk] (te.east |- c4) -- (c4);
+\node[gate] at (7.8,-1.95) {M3};
+% annotation: consequence reached only if the path's gates FAIL -> product of pfd
+\node[font=\scriptsize, black!60, align=center] at (5.6,-2.95)
+  {consequence reached only if the path's gates fail: $P(\mathrm{TE}\!\rightarrow\!C_k)=\textstyle\prod\mathrm{pfd}$
+   \quad(each functioning gate blocks with prob.\ $1-\mathrm{pfd}$)};
+\end{tikzpicture}%
+}

@@ -1,0 +1,1914 @@
+
+===== PAGE 1 =====
+Graphical Abstract
+Quantitative Bow-Tie and Bayesian-Network Modelling of Maintenance-Programme
+Failure: A Barrier-Reliability Approach with Empirical Validation
+Cleber Mange Esteves
+Four threats
+T1–T4
+B1–B4 PFD
+0.61 →0.14
+TE: A < 0.85
+sustained
+M1–M3
+C1–C4
+Quantitative Bow-Tie barrier methodology for maintenance-programme risk
+Per-barrier pfd with uncertainty intervals; β-factor LOPA; Bayesian-network diagnostics. Single-case
+validation: availability 0.6213 →0.9340 (+31.3 pp; mixed-effects χ2(3) = 80.51, p < 10−15).
+
+===== PAGE 2 =====
+Highlights
+Quantitative Bow-Tie and Bayesian-Network Modelling of Maintenance-Programme
+Failure: A Barrier-Reliability Approach with Empirical Validation
+Cleber Mange Esteves
+• Quantitative Bow-Tie barrier methodology for maintenance-programme risk.
+• Proxy-to-PFD transposition with Wilson and Bayesian uncertainty inter-
+vals.
+• β-factor partial-credit LOPA and Bayesian-network diagnostic inference.
+• Barrier ranking invariant to PFD functional form and ±0.15 stress band.
+• Single-case empirical demonstration; multi-site replication required.
+
+===== PAGE 3 =====
+Quantitative Bow-Tie and Bayesian-Network Modelling
+of Maintenance-Programme Failure: A
+Barrier-Reliability Approach with Empirical Validation
+Cleber Mange Estevesa,∗
+aCatholic University of Petrópolis (Universidade Católica de Petrópolis), Rua Benjamin
+Constant, 213, Centro, Petrópolis, 25610-130, Rio de Janeiro, Brazil
+Abstract
+Bow-Tie analysis is a mature barrier-based risk-assessment technique in safety-
+critical industries, but its transposition to industrial maintenance-programme man-
+agement is rare and typically qualitative. This paper contributes a quantitative
+methodology: a Bow-Tie barrier model of maintenance-programme failure built
+around the top event sustained loss of equipment availability below the world-
+class threshold (A < 0.85 over 180 days), with per-barrier probability of failure on
+demand (pfd) estimated from operational compliance data, a layer-of-protection
+analysis (lopa) under an explicit dependency correction, and a Bayesian-network
+conversion supporting backward diagnostic inference. The methodological appa-
+ratus consists of four elements: a proxy-to-pfd transposition with a stated demand-
+renewal rationale and uncertainty quantification (Wilson and Bayesian intervals);
+a β-factor partial-credit treatment for the common-cause coupling between pro-
+cedural barriers; a relative lopa risk-comparison that avoids circularity in the
+∗Corresponding author.
+Email address: cleber.42540003@ucp.br (Cleber Mange Esteves)
+URL: https://orcid.org/0009-0002-2849-1465 (Cleber Mange Esteves)
+
+===== PAGE 4 =====
+tolerable-risk target; and a dependency-graph reading that orders the barriers by
+upstream conditioning. The framing is an operational/asset-management risk prob-
+lem; the consequences modelled are economic and operational rather than safety-
+critical, but the barrier-reliability apparatus is method-transparent and transportable
+to safety-instrumented contexts where procedural IPLs coexist with engineered
+ones. Four preventive barriers (procedural discipline; planning; materials; proac-
+tive maintenance) map to four causal threats; three mitigative barriers (protocol;
+metrics; maturity matrix) act on the consequence side. Empirical validation uses
+twelve months from a Brazilian plant (three lines; 23 critical items, of which
+16 retained after data-completeness screening; 1,247 service orders processed in-
+window). As a result of applying the method, sequential barrier activation is asso-
+ciated with average pfd falling 0.61→0.14 and availability rising 0.6213→0.9340
+(+31.27 pp; repeated-measures mixed-effects χ2(3) = 80.51, p < 10−15; con-
+vergent fixed-effects F(3, 60) = 48.21), with accumulated ROI of 682 % (381 %
+under the adverse −20 %/+30 % scenario). The qualitative barrier ranking is in-
+variant to the proxy-to-pfd functional form and to the ±0.15 stress band on pre-
+activation estimates. The design is single-case; the findings are an analytically
+generalisable demonstration of the methodology and require multi-site replication
+before use in regulatory or safety-critical decisions.
+Keywords: Bow-Tie analysis, Barrier-based risk assessment, Probability of
+failure on demand, Layer of protection analysis, Maintenance reliability,
+Longitudinal case study
+Nomenclature
+2
+
+===== PAGE 5 =====
+A
+Equipment availability, A = MTBF/(MTBF + MTTR)
+A0
+Pre-intervention plant-level availability (baseline)
+finitiating
+Initiating-event frequency (events per year)
+ftolerable
+Tolerable-risk target frequency (events per year)
+fmitigated
+Mitigated-event frequency after IPLs (Eq. 1)
+PFD
+Probability of failure on demand of a barrier or IPL
+PFDeff
+Effective aggregate PFD under dependency correction (Eq. 3)
+RRF
+Risk-reduction factor, RRF = 1/PFD
+β
+Common-cause dependency factor for procedural IPLs
+π
+Sector-level proportion of plants with A < 0.85
+¯T
+Mean duration of the below-threshold availability state
+τj
+Fixed effect of intervention phase j in Eq. (6)
+bi
+Equipment-specific random intercept in Eq. (6)
+σ2
+b
+Variance of the equipment random intercept
+ICC
+Intraclass correlation coefficient
+TE
+Top event (sustained A < 0.85 over 180-day rolling window)
+T1–T4
+Causal threats (procedures, planning, materials, proactive)
+B1–B4
+Preventive barriers (procedures, planning, materials, proactive)
+M1–M3
+Mitigative barriers (protocol, metrics, maturity matrix)
+C1–C4
+Consequence states (availability, ROI, credibility, competitive-
+ness)
+ABRAMAN
+Brazilian Association for Maintenance and Asset Management
+CBM
+Condition-based maintenance
+CCPS
+Center for Chemical Process Safety
+CMMS
+Computerised maintenance management system
+3
+
+===== PAGE 6 =====
+ETA
+Event-tree analysis
+FMEA
+Failure mode and effects analysis
+FTA
+Fault-tree analysis
+IEC
+International Electrotechnical Commission
+IEF
+Initiating-event frequency
+IPL
+Independent protection layer
+ISO
+International Organization for Standardization
+LOPA
+Layer of protection analysis
+MTBF
+Mean time between failures
+MTTR
+Mean time to repair
+RAM
+Reliability, availability and maintainability
+RCM
+Reliability-centred maintenance
+RRF
+Risk-reduction factor
+SHIPP
+System Hazard Identification, Prediction and Prevention
+SIL
+Safety integrity level
+SKU
+Stock-keeping unit
+WCM
+World-class maintenance
+1. Introduction
+1.1. Context and motivation
+Industrial maintenance programmes routinely fail to deliver world-class equip-
+ment availability despite substantial investment in advanced reliability-engineering
+techniques such as reliability-centred maintenance, condition-based maintenance
+and failure mode and effects analysis. Practitioner surveys and benchmark datasets
+4
+
+===== PAGE 7 =====
+document this gap persistently across geographies and sectors: [18] report that
+even mature Swedish manufacturers make limited use of the scientific state of
+the art when designing preventive-maintenance programmes, and [3] places aver-
+age Brazilian discrete-manufacturing availability in the 60–70 % band against the
+≥0.85 world-class threshold codified by [21]. The structural explanation most of-
+ten advanced in the maintenance literature is that advanced reliability techniques
+are deployed prematurely, before the foundational practices that condition their
+effectiveness have been consolidated [6, 21].
+Bow-Tie analysis, the barrier-based risk-assessment technique that organises
+a hazard scenario around a central top event with threats on the left bridged by
+preventive barriers and consequences on the right bridged by mitigative barriers
+[4, 10], provides exactly the analytical structure that premature-adoption diag-
+nostics lack. In safety-critical industries (oil and gas, nuclear power, aviation,
+chemical process), Bow-Tie analysis is codified by international standards [9, 7]
+and supported by a substantial body of methodological development including
+dynamic extensions [10], Bayesian-network transformations [11], classification
+frameworks for barriers [19, 13] and accident-causation models anchored in safety
+barriers [17]. Its transposition to maintenance-programme management is, how-
+ever, rare; the few available applications [5] stop short of an explicit Bow-Tie
+formulation, and no study the authors are aware of reports per-barrier reliability
+estimates for maintenance preventive controls.
+1.2. Scope and positioning
+The contribution of this paper is methodological: a transparent quantitative
+apparatus for barrier-reliability assessment of maintenance programmes. The em-
+pirical availability gain reported below is a result of applying the method to one
+5
+
+===== PAGE 8 =====
+site, not the contribution itself. We are explicit about the nature of the risk mod-
+elled. The top event is loss of equipment availability and the consequences are
+economic and operational (downtime cost, return on capital, competitiveness),
+not loss-of-containment, fatality or environmental damage. The paper is there-
+fore positioned as an industrial asset-management risk case study rather than a
+safety case. We nonetheless develop it with the full barrier-reliability machin-
+ery of process-safety practice (pfd, lopa, IPL independence screening, Bayesian-
+network conversion) for two reasons. First, maintenance-programme failure is a
+recognised precursor to safety-relevant degradation: where operational/procedural
+barriers and engineered safety-instrumented systems share the same maintenance
+organisation, the procedural-barrier reliability quantified here is an input to the
+dependability of the engineered layer, so the apparatus is transportable to mixed
+safety-critical configurations (the re-estimation of the dependency factor against
+partly-independent IPL classes is set out in Section 7.4). Second, the proxy-to-
+pfd estimation of operational/procedural IPLs is itself an open methodological
+problem in the process-safety literature [4, 13], on which the present compliance-
+data approach offers a worked, uncertainty-quantified treatment. Readers seeking
+a direct major-accident-hazard application will find the safety relevance indirect;
+readers concerned with the quantification of procedural-barrier reliability under
+dependency will find the apparatus directly usable.
+1.3. Contribution
+This paper develops a quantitative Bow-Tie barrier model of maintenance-
+programme failure and validates it empirically through a twelve-month longitudi-
+nal dataset from a Brazilian discrete-manufacturing plant. Four contributions are
+claimed.
+6
+
+===== PAGE 9 =====
+1. A formal specification of the top event as sustained loss of equipment avail-
+ability below A = 0.85 over a rolling 180-day window, screened by a rela-
+tive lopa risk comparison (a target-fold reduction from the as-is sector rate)
+rather than against an absolute safety-derived tolerable risk, which an eco-
+nomic top event does not admit (Section 4.3).
+2. A per-barrier probability of failure on demand (pfd) estimate for each of
+four preventive barriers (B1 procedures; B2 planning; B3 materials; B4
+proactive) and three mitigative barriers (implementation protocol; metrics
+dashboard; maturity matrix), derived from operational compliance indica-
+tors using a proxy-to-pfd transposition whose independence assumptions
+are explicitly screened.
+3. A simplified upstream fault-tree decomposition of each threat and a down-
+stream event-tree consequence analysis that support the barrier-reliability
+estimates and expose the dependency structure of the barrier set as a di-
+rected acyclic graph.
+4. A layer-of-protection analysis (lopa) screen that compares mitigated-event
+frequency to tolerable risk, framed as a semi-quantitative allocation of inde-
+pendent protection layers (IPL) consistent with the criteria of IEC 61511-3
+[8] and CCPS practice [4].
+Applied to the case data, the method yields per-barrier pfd estimates with un-
+certainty intervals and a dependency-ordered reading in which procedural disci-
+pline (B1) is the upstream enabler of the other three preventive barriers (full re-
+sults in Section 6). The contribution claimed is this apparatus and its dependency
+reading, not the site-specific availability gain it produces.
+7
+
+===== PAGE 10 =====
+1.4. Paper structure
+Section 2 reviews the relevant literature; Section 3 specifies the Bow-Tie model;
+Section 4 develops the quantitative layer (pfd estimation, independence screening,
+lopa); Section 5 describes the case-study design; Sections 6 and 7 present and dis-
+cuss the results; Section 8 concludes with limitations and a research agenda.
+2. Related work
+2.1. Bow-Tie analysis: static and dynamic formulations
+Bow-Tie analysis emerged from the chemical process industry as an inte-
+gration of fault-tree analysis (upstream of the top event) and event-tree analysis
+(downstream), with barriers positioned at the branching points of both trees [4].
+Its static formulation assumes fixed barrier-failure probabilities and is appropri-
+ate for system-level screening. [10] show how a Bow-Tie can be converted into
+a Bayesian network to support dynamic probability updating as operational data
+accumulate, relaxing the static assumption. [1] extend the Bayesian conversion to
+multi-state barriers. [17] propose the System Hazard Identification, Prediction and
+Prevention (SHIPP) methodology, in which barrier performance is modelled as a
+time-varying function of operational state and is the input to a predictive accident
+model.
+2.2. Barrier classification and performance
+[19] provides the canonical classification of safety barriers (physical or non-
+physical; passive or active; technical, human or operational), and [13] review
+state-of-the-art classification and performance assessment. The common perfor-
+mance metrics are the probability of failure on demand (pfd), the risk-reduction
+8
+
+===== PAGE 11 =====
+factor (rrf
+= 1/pfd), and the safety integrity level (SIL), the last mapped to
+pfdavg bands in IEC 61511-1 [7]. For operational and procedural barriers, the
+dominant class in maintenance-programme contexts, pfdavg is commonly esti-
+mated from compliance proxies rather than from independent failure distribu-
+tions; this paper adopts this convention, documents its assumptions, and screens
+for common-cause factors.
+2.3. Layer of protection analysis
+lopa is a semi-quantitative risk-assessment technique that allocates indepen-
+dent protection layers (IPLs) to a scenario and compares mitigated-event fre-
+quency to a tolerable-risk target [4, 8]. An IPL must be specific, independent,
+dependable and auditable. The mitigated-event frequency is
+fmitigated = finitiating ×
+n
+Y
+i=1
+pfdi
+(1)
+where finitiating is the frequency of the initiating event and pfdi is the probability of
+failure on demand of the i-th IPL.
+2.4. Choice of Bow-Tie versus alternative risk-assessment techniques
+Three alternatives compete with Bow-Tie as the framing for maintenance-
+programme risk, and none fits as well. FMEA extended to reliability, availability
+and maintainability (RAM) studies scores failure modes one by one without rep-
+resenting organisational defences, whereas Bow-Tie makes the barrier layer the
+central organising principle and maps it onto the practitioner concept of a main-
+tenance pillar [21, 6]. System-dynamics modelling handles plant-level feedback
+richly but resists per-barrier pfd estimation, while Bow-Tie’s upstream (FTA) and
+downstream (ETA) decompositions inherit the same barrier definitions and enable
+9
+
+===== PAGE 12 =====
+the dependency-graph reading of Section 7. A bare fault tree carries no conse-
+quence side, so the defence-in-depth reading of the mitigative barriers would not
+exist. Bow-Tie also pairs cleanly with lopa [4, 8] and with the procedural-IPL
+convention of process-safety practice, and the Bayesian-network path opened by
+Khakzad and colleagues [10, 11, 1] is the one this paper extends. The cost of these
+advantages is the multiplicative-independence assumption of the product-of-PFDs
+form, which Section 4 addresses with a partial-credit dependency correction.
+2.5. Maintenance management as a Bow-Tie application domain
+Applications of Bow-Tie analysis to maintenance decision making remain
+rare. [5] develop a risk-assessment selection methodology for asset maintenance
+using an analytic network process but do not use an explicit Bow-Tie. The World-
+Class Maintenance Pyramid [21] orders ten maintenance practices in a dependency-
+like hierarchy but is not articulated in risk-assessment terms. Maintenance-maturity
+models [14, 15, 20] provide multi-dimensional diagnostic instruments without
+articulating the causal chain by which immature practice produces programme
+failure. The present paper occupies this gap by formalising a Bow-Tie barrier
+model of maintenance-programme failure, estimating per-barrier pfd and perform-
+ing lopa allocation.
+2.6. Summary of prior contributions and the identified gap
+Table 2 consolidates the closest predecessor studies along six methodological
+dimensions that jointly characterise a complete quantitative Bow-Tie analysis: ex-
+plicit Bow-Tie barrier model, per-barrier pfd estimation, lopa aggregation under a
+dependency correction, Bayesian-network conversion with forward and backward
+10
+
+===== PAGE 13 =====
+Table 2: Methodological coverage of the closest predecessor studies versus the present contribu-
+tion. ✓: feature fully present; ◦: feature partially present (limited scope or analytical depth); —:
+feature absent.
+Reference
+Bow-Tie
+Per-barrier
+lopa +
+BN
+Dynamic
+Empirical
+barrier
+pfd
+dependency
+conversion
+BN
+longitudinal
+model
+estimation
+(β corr.)
++ inference
+update
+validation
+[19]
+✓
+—
+—
+—
+—
+—
+[17]
+✓
+✓
+◦
+—
+◦
+—
+[10]
+✓
+—
+—
+✓
+✓
+—
+[11]
+✓
+—
+—
+✓
+✓
+—
+[1]
+✓
+—
+—
+✓
+✓
+—
+[4]
+◦
+✓
+✓
+—
+—
+—
+[13]
+✓
+◦
+—
+—
+—
+—
+This study
+✓
+✓
+✓
+✓
+◦
+✓
+inference, dynamic on-line update of barrier posteriors, and empirical longitudi-
+nal validation against operational data. No predecessor combines the six. The
+maintenance-programme literature reviewed in Section 2.5 addresses the substan-
+tive domain but not the quantitative apparatus; the Bow-Tie / Bayesian-network
+strand initiated by [10, 11] and extended by [1, 17] addresses the quantitative
+apparatus but not the maintenance-programme domain and does not estimate per-
+barrier pfd from operational compliance data. The present paper integrates the two
+strands, with five of the six dimensions delivered in full and the sixth—dynamic
+on-line BN updating—demonstrated at feasibility level on a single barrier (Sec-
+tion 6.3) rather than deployed, as Table 2 records.
+11
+
+===== PAGE 14 =====
+3. Bow-Tie model specification
+3.1. Top event, initiating events and consequences
+The top event is specified as:
+TE: Sustained loss of equipment availability below the world-class
+threshold over a rolling 180-day window (A < 0.85 continuously for
+≥180 days, assessed monthly on the trailing 180-day mean).
+This specification is measurable, has a definite temporal horizon, and is an-
+chored in published benchmarks [3, 21]. The 180-day window is selected for
+three reasons. First, it exceeds the typical mean time between failures of medium-
+criticality discrete-manufacturing equipment (60–120 days for the asset class rep-
+resented in the case study), so the window aggregates at least one full failure–
+repair cycle per critical item and absorbs short-horizon noise from individual un-
+planned downtime events. Second, it matches the half-year reporting cadence
+used by ABRAMAN [3] and aligns with the typical quarter-by-quarter strategic
+review of plant performance, allowing the TE indicator to feed directly into the
+governance calendar. Third, a 180-day trailing-mean threshold filter implements
+the practitioner heuristic that distinguishes sustained loss of availability from a
+transient excursion that recovers within the same quarter; shorter windows (30–
+90 days) admit too many false positives from single major-failure events, while
+longer windows (12 months and above) admit too many false negatives by aver-
+aging out a sustained deterioration that takes more than 180 days to manifest but
+less than 365 to resolve. Four threats act as initiating-event categories:
+T1 Absence of standardised procedures and operational discipline.
+12
+
+===== PAGE 15 =====
+T2 Ineffective planning and scheduling.
+T3 Unstructured materials and inventory management.
+T4 Absence of proactive maintenance.
+The initiating-event frequency for each threat is estimated from the pre-intervention
+baseline of the case organisation and from benchmark sector data [3, 18].
+Four consequences define the downstream branches: C1 A < 0.85 sustained
+(economic loss per downtime hour); C2 negative or marginal return on invest-
+ment on advanced reliability-engineering capital expenditure; C3 organisational
+credibility loss (measurable in delayed future authorisations); C4 loss of market
+competitiveness (measurable in unit-cost drift and delivery-performance erosion).
+A reference reduction target of 10−1 event-year−1 is adopted for TE as a rela-
+tive benchmark (Section 4.3), not as an absolute tolerable risk; it is read against
+the observed sector-level distribution of plants in the A < 0.85 band [3], in which
+approximately 35–45 % of Brazilian discrete-manufacturing plants operate below
+the threshold, motivating the deployment of the four-barrier preventive layer.
+3.2. Preventive and mitigative barriers
+Four preventive barriers are positioned between the threats and the top event,
+one per threat (Figure 1). Each barrier is of the operational/procedural class in
+Sklet’s typology [19] and meets the IPL criteria (specific, independent, depend-
+able, auditable).
+B1 (L1) Procedures enforces consistent task execution and operational discipline;
+compliance measured by procedural-adherence audit.
+13
+
+===== PAGE 16 =====
+B2 (L2) Planning replaces reactive with planned execution; compliance mea-
+sured by schedule-compliance rate.
+B3 (L3) Materials prevents stockout-driven extended downtime; compliance mea-
+sured by one minus critical-SKU stockout rate.
+B4 (L4) Proactive detects and intercepts degradation before breakdown; compli-
+ance measured by early-detection rate on monitored failure modes.
+Three mitigative barriers are positioned between the top event and the four
+consequences: M1 phased implementation protocol with gates (acts primarily on
+C1 and C2); M2 metrics dashboard (acts primarily on C1, C2 and C3); M3 5×10
+maturity matrix [15] (acts primarily on C3 and C4).
+3.3. Fault-tree decomposition upstream of threats
+Each threat is decomposed upstream by a simplified fault tree with disjunctive
+(OR) structure. For T1 the sub-conditions are: (i) no written procedure exists for
+the task; (ii) procedure exists but is not followed; (iii) procedure exists and is fol-
+lowed but is outdated relative to equipment state. The same OR structure applies
+to T2–T4 with corresponding sub-conditions (details of T2: no planning func-
+tion, planning not used, plans not followed; T3: no criticality classification, un-
+differentiated stocking policy, unmanaged supplier lead-time; T4: no preventive-
+maintenance plan, plan not executed, condition-monitoring signal absent).
+The disjunctive structure describes the qualitative failure logic of the threat:
+any one unaddressed sub-condition is sufficient for the threat to be live. It does
+not imply that the barrier is binary. Each barrier is partially effective, and its com-
+pliance proxy (Section 4) is the demand-weighted fraction of occasions on which
+14
+
+===== PAGE 17 =====
+T1: No standard-
+ised procedures
+T2: Ineffec-
+tive planning
+T3: Unstructured
+materials
+T4: No proactive
+maintenance
+B1 Procedures
+PFD
+0.65 →0.20
+RRF = 5.0
+B2 Planning
+PFD
+0.60 →0.08
+RRF = 12.5
+B3 Materials
+PFD
+0.45 →<10−3
+RRF >103
+B4 Proactive
+PFD
+0.75 →0.29
+RRF = 3.4
+TOP EVENT
+Sustained A < 0.85
+over 180 days
+M1 Protocol
+PFD = 0.00
+M2 Metrics
+PFD = 0.08
+M3 Maturity
+PFD = 0.20
+C1: A < 0.85
+sustained
+C2: Marginal
+or negative ROI
+C3: Cred-
+ibility loss
+C4: Loss of
+competitiveness
+Threats
+Preventive barriers
+Top event
+Mitigative barriers
+Consequences
+Figure 1: Bow-Tie barrier model of maintenance-programme failure with per-barrier PFD and
+RRF estimates.
+PFD values reported as pre →post-activation for preventive barriers.
+Pre-
+activation compliance rates are parametric estimates from the pre-intervention baseline (Sec-
+tion 6); post-activation values are drawn from the case-study instrumentation or from audited
+implementation targets.
+all applicable sub-conditions were met, so pfd = 1 −compliance is the residual
+probability that at least one OR sub-branch fails on a given demand. This contin-
+uous reading is what reconciles the OR structure with the incremental availability
+data: activating B1 does not drive the T1 branch to zero (which a strict binary
+all-or-nothing gate would require) but lowers its pfd from 0.65 to 0.20, leaving
+the residual unaddressed sub-branches as the 0.20 failure mass, and that partial
+reduction is what produces the observed finite increment (+17.74 pp) rather than
+a step to perfect availability. Operationally, partial activation—deploying a plan-
+15
+
+===== PAGE 18 =====
+T1: Absence of standardised procedures
+OR
+(i) No written
+procedure exists
+(ii) Procedure
+not followed
+(iii) Procedure outdated
+Figure 2: Exemplar fault-tree decomposition upstream of threat T1. The same disjunctive (OR)
+structure applies to T2, T3 and T4 with the corresponding three sub-conditions.
+ning function on paper without enforcing its use or execution—corresponds to a
+high residual pfd concentrated in the “not followed” and “outdated” sub-branches;
+the audit-measured compliance rate is precisely the quantity that tracks how much
+of the OR structure has actually been closed. A fully weighted fault tree, assigning
+a distinct probability to each of the three sub-branches, is the natural refinement
+of this continuous reading and is noted as future work where per-sub-condition
+audit data are available.
+3.4. Event-tree consequence analysis
+Downstream of the top event, an event tree partitions TE into the four conse-
+quence states conditional on the activation of mitigative barriers (Figure 3). Under
+the simplifying independence assumption, the probability of transitioning TE to a
+consequence state Ck is multiplicative in the pfd of the upstream mitigative barri-
+ers assigned to that path.
+16
+
+===== PAGE 19 =====
+TE
+M1 Protocol
+M2 Metrics
+M3 Maturity
+C1 A < 0.85
+C2 Marginal ROI
+C3 Credibility loss
+C4 Competi-
+tiveness loss
+Figure 3: Event-tree consequence decomposition downstream of the top event. Each mitigative
+barrier reduces the probability of transitioning TE to its associated consequence state by a factor
+of (1 −pfd).
+4. Quantitative barrier analysis
+4.1. Proxy-to-PFD transposition
+Direct estimation of pfd for operational barriers from independently observed
+failure distributions is not feasible in the maintenance context. This paper adopts
+a proxy-to-pfd transposition in which the pfd of an operational barrier is estimated
+as the complement of its compliance rate:
+pfd = 1 −compliance rate,
+(2)
+where compliance rate is the proportion of demands on the barrier that were ex-
+ecuted consistent with the barrier’s specification. The proxy used per barrier is:
+B1 procedural-adherence rate (audited sample); B2 schedule-compliance rate; B3
+complement of the critical-SKU stockout rate; B4 early-detection rate on moni-
+17
+
+===== PAGE 20 =====
+tored failure modes. For mitigative barriers: M1 gate-pass rate; M2 alert-to-action
+rate; M3 maturity-balance rate. This transposition is consistent with process-
+safety practice for procedural IPLs [4], but the CCPS guidance does not endorse
+it for operational/procedural IPLs without an explicit statement of the demand
+model that links the compliance proxy to a probability of failure on demand; we
+supply that statement here.
+4.1.1. Demand-renewal rationale and its assumptions
+Consider a barrier exposed to a renewal stream of demands, where a demand
+is any task occasion on which the barrier must perform to its specification (a pro-
+cedure to be followed, a planned order to be closed on time, a Class-A SKU to
+be available, a degradation signal to be acted on). Let the barrier occupy a non-
+compliant state for a long-run fraction q of demands. If a demand that arrives
+while the barrier is non-compliant is a failed demand, and demands arrive inde-
+pendently of the compliant/non-compliant state, then the probability of failure on
+a randomly-timed demand is exactly q = 1−p, which is Eq. (2). Two assumptions
+are thereby made explicit. First, demand-state independence: the rate at which
+true demands arrive must not be correlated with the barrier state, otherwise the
+audited compliance rate is a biased estimator of the on-demand failure probabil-
+ity. Second, audit–demand exchangeability: the audited or instrumented sample
+of demands (the denominator n in Section 6.1.3) must be representative of the true
+demand population in both rate and conditions. Where these hold, Eq. (2) is the
+maximum-likelihood estimator of pfd under a Bernoulli demand model and in-
+herits the Wilson/Bayesian intervals of Section 6.1.3. Where they are doubtful—
+most plausibly for B4, whose monitored-event denominator is small and whose
+demands cluster in the final quarter—the linear map may misstate pfd, motivating
+18
+
+===== PAGE 21 =====
+the functional-form sensitivity below.
+4.1.2. Sensitivity to the proxy functional form
+The linear map of Eq. (2) is the k = 1 case of the family pfd = (1 −p)k,
+in which k < 1 models a barrier whose non-compliant states only intermittently
+produce a failed demand (compliance understates protection) and k > 1 a barrier
+whose compliance proxy overstates protection. Re-evaluating the post-activation
+estimates under k ∈{0.5, 1, 2} leaves the qualitative barrier ranking unchanged.
+By pre-activation pfd the order is B4 > B1 > B2 > B3 at every k (e.g. at k = 0.5
+the values are 0.87, 0.81, 0.78, 0.67; at k = 2 they are 0.56, 0.42, 0.36, 0.20). The
+aggregate independence-product risk-reduction factor (with B3 capped at pfd =
+0.01) is rrf ≈1,470 at k = 0.5, ≈21,600 at k = 1 and ≈4.6 × 106 at k = 2; even
+the most adverse concave case (k = 0.5) clears the required rrf = 4.0 (Section 4.3)
+by more than two orders of magnitude. The substantive conclusions are therefore
+robust to the linear-proxy assumption; what the functional form changes is the
+absolute pfd level, not the ranking or the LOPA verdict.
+4.2. Independence screening
+For the product-of-pfds form of Eq. (1) to hold, barriers must be independent:
+failure of one barrier must not systematically cause failure of another. Two plau-
+sible common-cause factors apply to the four preventive barriers: organisational
+culture (may drive simultaneous compliance reduction across all procedural barri-
+ers) and CMMS data quality (may drive simultaneous degradation of compliance
+measurement across B1–B4). Both are mitigated in the case study: organisational-
+culture dependence is reduced by partitioning compliance measurement across
+different functions (B1 internal audit; B2 planning function; B3 inventory gover-
+19
+
+===== PAGE 22 =====
+nance; B4 inspection function); CMMS data-quality dependence is addressed by
+cross-validation against independent observation data (Section 5).
+Residual dependence remains, however, in the dependency-ordered graph:
+failure of B1 degrades the inputs to B2–B4 because procedural-discipline data
+feed the planning function (B2), the criticality classification underlying materials
+policy (B3), and the inspection-route definitions of proactive maintenance (B4).
+To prevent the independence assumption from inflating the aggregate rrf, we
+adopt the CCPS partial-credit treatment for dependent IPLs [4]: an upper-bound
+dependency factor β is introduced so that the effective aggregate pfd is bounded
+below by
+pfdeff = β pfdB1 + (1 −β)
+4
+Y
+i=1
+pfdi,
+(3)
+where β ∈[0, 1] is the share of common-cause variance attributable to procedural-
+discipline failure. The β values are not free parameters: they are taken from
+the published common-cause-failure literature for independent protection layers.
+CCPS LOPA guidance [4] reports β in the range 0.03–0.10 for diverse IPLs and
+materially higher values for similar IPLs that share design, environment or oper-
+ating personnel; the IEC 61511 series [7] adopts the same diverse-versus-similar
+distinction in its β-factor model for common-cause failure. The four preventive
+barriers here are of a single class (operational/procedural) and share an organisa-
+tional culture and a common CMMS, which places them toward the “similar” end
+and warrants β at or above the upper edge of the diverse-IPL band. We therefore
+take β = 0.10 as the base case, β = 0.05 as an optimistic (more-diverse) read-
+ing, and β = 0.20 as a conservative (strongly-similar) reading. These are stated
+as a justified bracket, not a point estimate; the full-independence reading (β = 0)
+is reported only as an upper bound on aggregate risk-reduction credit, and the
+20
+
+===== PAGE 23 =====
+partial-credit results are the headline LOPA outputs (Section 7). Estimating β di-
+rectly from the observed cross-barrier correlation of compliance failures requires
+a longer panel than the four quarterly snapshots available here and is reserved for
+the multi-site work of Section 7.4; the present analysis instead reports the full
+β-sensitivity so that no conclusion rests on a single chosen value.
+4.3. LOPA allocation
+lopa is applied at the scenario level, with the initiating event defined as an or-
+ganisational attempt to sustain a maintenance programme under premature-adoption
+conditions. The as-is initiating-event frequency finitiating is derived from the steady-
+state distribution of Brazilian discrete-manufacturing plants in the below-threshold
+band reported in [3]. Letting π denote the proportion of plants observed with avail-
+ability A < 0.85 in any cross-sectional snapshot of the sector and ¯T the average
+duration that a plant spends in that state, the per-plant rate of entry into the below-
+threshold state under a stationary renewal assumption is
+finitiating = π
+¯T .
+(4)
+Setting π = 0.40 (the central value of the 0.35–0.45 sector band) and ¯T = 1 year
+(the typical duration of an availability cycle in maintenance-programme man-
+agement documented by [18]) gives finitiating ≈0.4 year−1, which is used as the
+base case throughout. The robustness of this estimate is bracketed by finitiating ∈
+[0.35, 0.45] year−1 from the upper and lower bounds of π, which is propagated into
+the required-rrf bracket in Section 7.
+A tolerable-risk target cannot be derived independently here, and we are care-
+ful not to manufacture one. A safety-derived absolute criterion (loss-of-containment,
+fatality or environmental-damage frequency) does not apply to an economic top
+21
+
+===== PAGE 24 =====
+event, and a site-specific corporate risk-tolerance frequency for production-loss
+events is not available under the case-organisation anonymity agreement. To set
+ftolerable as a fixed fraction of finitiating would be circular, since both would then rest
+on the same π. The lopa is therefore framed as a relative risk comparison rather
+than as a claim of absolute tolerability: the requirement is that the barrier set de-
+liver at least a target-fold reduction in the rate of entering the below-threshold
+state. Adopting a reference reduction target of ftolerable = 10−1 event-year−1—a
+round figure in the broadly-acceptable band of IEC 61511-3 [8], used here as a
+benchmark and not as a site risk criterion—the required relative risk-reduction
+factor is
+rrfrequired = finitiating
+ftolerable
+= 0.4
+0.1 = 4.0,
+(5)
+to be read as “a four-fold reduction relative to the as-is sector rate” rather than as
+attainment of an externally certified tolerable risk. The substantive results below
+are reported as multiples of this reference, so that a reader adopting a different
+target can rescale them directly. With four preventive barriers acting as IPLs, the
+maximum allowable average pfd per barrier under the independence assumption
+with all barriers active is (1/4)1/4 ≈0.71, a bound that the observed post-activation
+pfds (< 10−3 to 0.29) clear by a wide margin. The principal lopa outputs in this
+analysis are three: (i) the per-barrier ranking of risk-reduction burden, which iden-
+tifies B1 and B2 as the dominant contributors under the dependency-corrected
+reading of Eq. (3); (ii) the demonstration that early activation of B1 and B2
+alone already clears the tolerable-risk target by a sixteen-fold margin, providing a
+quantitative warrant for the dependency-ordered activation sequence; and (iii) the
+bracketed rrf interval under the β ∈{0.05, 0.10, 0.20} readings (Section 7), which
+positions the barrier configuration safely within the broadly-acceptable region of
+22
+
+===== PAGE 25 =====
+1. Case setup
+16 critical
+equipment
+× 4 quarters
+2. Bow-Tie model
+4 preventive +
+3 mitigative
+barriers
+3. PFD estimation
+Compliance proxy
+→Wilson
+95 % CI
+4. LOPA + β
+Aggregate rrf;
+β ∈{0.05, 0.10, 0.20}
+5. Statistical val.
+ANOVA F(3, 60) +
+LMM random
+intercept
+6. Bayesian network
+Forward + backward
+inference;
+B4 dynamic update
+7. Monte Carlo ROI
+B = 10 000 triangular
+replicates →
+ROI / payback distr.
+Figure 4: End-to-end analytical pipeline of the present study, organised as a seven-step sequence.
+Case-study setup (Step 1, Section 5) feeds into the Bow-Tie barrier identification (Step 2, Sec-
+tion 3); per-barrier pfds are estimated from compliance proxies with Wilson 95 % confidence in-
+tervals (Step 3, Section 4) and aggregated through lopa under the CCPS partial-credit dependency
+correction (Step 4, Section 4); the availability trajectory is validated by fixed-effects ANOVA and a
+linear mixed-effects model with equipment-level random intercept (Step 5, Section 5.4); the static
+Bow-Tie is converted into a Bayesian network for forward propagation, backward diagnostic in-
+ference and Beta-Binomial dynamic updating of pfdB4 (Step 6, Section 6.3); financial outcomes
+are propagated through a triangular Monte-Carlo simulation with B = 10 000 replicates (Step 7,
+Section 6).
+IEC 61511-3.
+5. Case-study design
+5.1. Case selection and unit of analysis
+The case is a Brazilian discrete-manufacturing plant with approximately 850
+staff distributed across operations and maintenance functions, with the mainte-
+nance function organised as a shared service across three production lines. The
+plant operates a multi-shift regime typical of mid-to-large discrete-manufacturing
+operations in the Brazilian sector benchmarked by [3]; specific sector code, rev-
+23
+
+===== PAGE 26 =====
+enue band and equipment-vintage detail are not reported under the anonymity
+agreement with the case organisation. The plant is selected as a critical case [22]
+matching the boundary conditions of the premature-adoption pattern documented
+in the literature [18, 3]: prior investment in advanced reliability-engineering tools
+(condition monitoring, predictive maintenance pilots, an installed CMMS) coex-
+isting with a baseline availability (A0 = 0.6213) deep in the below-threshold band
+identified by [3]. Of the 23 items classified as critical under the ABC-criticality
+scheme adopted during the planning phase (Table 3, Q2), n = 16 items satisfied
+the data-completeness criterion (continuous monthly availability series across the
+twelve months in the CMMS). Unit of analysis is the equipment-quarter; the re-
+tained n = 16 items pooled across four quarters yield N = 64 observations. The
+seven excluded items were either commissioned mid-period, undergoing major
+refurbishment, or had chronic CMMS recording gaps. Because the three lines are
+exposed to identical phases of the intervention and share the same maintenance or-
+ganisation, the primary analysis pools across lines; line-level effects are reported
+only descriptively and the limitation that this introduces is discussed in Section 8.
+5.2. Intervention protocol
+The intervention is structured in four quarterly phases with one preventive
+barrier activated per phase. Activation is instrumented with specific deliverables
+(Table 3) and measured by the compliance proxy defined in Section 4.
+5.3. Data sources and triangulation
+Three data sources are combined: (i) CMMS data covering equipment avail-
+ability, mean time between failures (MTBF), mean time to repair (MTTR), and
+a population of 1,247 service orders processed in the twelve-month observation
+24
+
+===== PAGE 27 =====
+Table 3: Intervention phasing and deliverables.
+Phase
+Barrier
+Principal deliverables
+Compliance
+target
+Q1
+B1 (L1)
+127 tasks mapped; 45 standard operating procedures
+written; 70 technicians trained; audit routine launched
+Procedural
+adherence ≥
+80 %
+Q2
+B2 (L2)
+ABC-criticality classification of 300 items; 847-order
+pre-intervention backlog prioritised (subset of the 1,247
+total orders processed in-window); weekly schedule;
+planning meetings
+Schedule
+compliance
+≥90 %
+Q3
+B3 (L3)
+Full inventory; 2,347 SKUs ABC-classified; differenti-
+ated min/max stock policies; supplier contracts
+Critical-SKU
+stockout
+≤
+2 %
+Q4
+B4 (L4)
+Preventive plans on all critical equipment; 12 inspection
+routes; CBM-driven work-order generation
+Early-
+detection rate
+≥70 %
+window (of which 342 originate from unplanned-downtime events and 847 repre-
+sent the pre-intervention backlog prioritised during Q2); (ii) semi-structured inter-
+views at the end of each phase; (iii) direct observation on-site during each phase.
+The three streams are cross-validated to mitigate single-source bias and CMMS
+data-quality dependence (Section 4).
+5.4. Statistical validation strategy
+Because the same n = 16 equipment items are measured across four quar-
+terly phases, the availability trajectory has a repeated-measures structure that vi-
+olates the independence assumption of one-way ANOVA. The primary analy-
+sis is therefore the linear mixed-effects model of Eq. (6), which represents the
+25
+
+===== PAGE 28 =====
+repeated-measures dependence explicitly through an equipment-level random in-
+tercept; the one-way ANOVA is retained only as a secondary, sensitivity analysis,
+reported because it remains the convention in the maintenance literature [18, 15]
+and because its residual diagnostics (Shapiro–Wilk for normality; Breusch–Pagan
+for homoscedasticity; Durbin–Watson for residual auto-correlation) and post-hoc
+Tukey HSD pairwise comparisons document where the simpler model is and is not
+adequate. Effect size is reported as partial η2 for the ANOVA and through the vari-
+ance components (intraclass correlation) for the mixed model. The mixed-effects
+phase effect is re-estimated under the model
+Aij = µ + τj + bi + εi j,
+bi ∼N(0, σ2
+b), εi j ∼N(0, σ2),
+(6)
+where Aij is the availability of equipment i in phase j, τj is the fixed effect of
+phase j, bi is an equipment-specific random intercept and εi j is the residual. The
+Durbin–Watson statistic from the one-way ANOVA is the primary diagnostic of
+the residual auto-correlation that the random-intercept term in Eq. (6) is intended
+to absorb. All analyses are implemented in R 4.1.2 (stats, car, lmtest, lme4,
+lmerTest, emmeans).
+6. Results
+6.1. Barrier performance outcomes
+Table 4 reports the per-barrier pfd and rrf before and after activation. Val-
+ues are classified by epistemic source: (a) directly extracted from the case-study
+record; (b) implementation target observed to have been met; (c) parametric esti-
+mate from the pre-intervention baseline (stress-tested in Section 6.1.2).
+All post-activation preventive-barrier pfds lie well below the lopa threshold of
+0.71 derived in Section 4. The dominant barrier in the dependency-ordered graph
+26
+
+===== PAGE 29 =====
+Table 4: Per-barrier PFD and RRF before and after activation.
+Barrier
+Pre-act. compl.
+Pre-act. PFD
+Post-act. compl.
+Post-act. PFD
+Post-act. RRF
+B1 (L1) Procedures
+0.35(c)
+0.65
+0.80(b)
+0.20
+5.0
+B2 (L2) Planning
+0.40(c)
+0.60
+0.92(a)
+0.08
+12.5
+B3 (L3) Materials
+0.55(c)
+0.45
+1.00(a,b)
+< 10−3
+> 103
+B4 (L4) Proactive
+0.25(c)
+0.75
+0.71(a)
+0.29
+3.4
+Average (preventive)
+0.39
+0.61
+0.86
+0.14
+7.0†
+M1 Protocol
+–
+–
+1.00(a)
+< 10−3
+> 103
+M2 Metrics
+–
+–
+0.92(a)
+0.08
+12.5
+M3 Maturity
+–
+–
+0.80(c)
+0.20
+5.0
+(a) Directly extracted from the case-study record. (b) Implementation target met. (c) Calibrated
+benchmark estimate against the pre-intervention baseline (Section 6.1.1); stress-tested in Sec-
+tion 6.1.2. † Arithmetic mean over the finitely-computable RRF (B1, B2, B4), reported for
+comparability only; because RRF is a reciprocal scale on which the arithmetic mean is dom-
+inated by the largest term, the geometric mean (6.0) is the more appropriate summary. B3 is
+excluded from both as its RRF is bounded but not point-identified (Section 6.1.3).
+is B1 in the sense of ordering (B2–B4 are conditional on B1 inputs), although its
+individual post-activation rrf is the lowest of the preventive set; this is consistent
+with the structural reading of Section 7.
+6.1.1. Provenance of compliance values
+The compliance values in Table 4 are not all of equal evidential weight. Three
+tags in the body of the table flag the distinction. The strongest are the directly
+observed metrics (tag (a)): the case-study record shows 92 % of scheduled main-
+tenance plans completed on time, post-intervention coverage of 100 % on Class-A
+SKUs with zero stockout rate, a reversal of the maintenance-hours mix to 78 %
+planned post-intervention (from 22 % planned at baseline, i.e. the mirror image
+of the 78 % reactive pre-intervention share noted below), and 4/4 quarterly gates
+27
+
+===== PAGE 30 =====
+of the implementation protocol met. Next come the implementation targets met
+within the auditing routine (tag (b)): where a target was cited as met but no in-
+dependent post-intervention measurement is available, the target value itself is
+used with a conservative bias (compliance equal to the target, not the full 100 %).
+The weakest entries are the calibrated benchmark estimates (tag (c)), and the
+manuscript demarcates them explicitly. Pre-activation compliance values for the
+four preventive barriers could not be directly measured during the baseline be-
+cause the relevant audit instruments had not yet been deployed. They are cal-
+ibrated against two anchors, the observed pre-intervention plant-level availabil-
+ity (A0 = 0.6213) and the reactive-to-planned service-order mix in the CMMS
+pre-intervention (78 % reactive, 22 % planned), and then benchmarked against the
+Brazilian-sector distribution of compliance proxies in [3]. The (c) values are there-
+fore best read as calibrated benchmarks rather than measurements; they provide
+the upstream end-point of the trajectory in Table 4 rather than a directly observed
+initial state. The uncertainty they carry is epistemic (limited knowledge of the
+unobserved baseline state), not aleatory (sampling variability of a measured pro-
+portion), and we treat the two sources separately: the post-activation pfds carry
+aleatory intervals (Wilson/Bayesian, Section 6.1.3), whereas the pre-activation (c)
+values carry an epistemic interval represented by the ±0.15 scenario band of Sec-
+tion 6.1.2 rather than by a sampling distribution, because no baseline sample exists
+to bound. This is the honest probabilistic-safety-assessment reading: the conclu-
+sions are made to rest on the aleatory-quantified post-activation estimates and on
+the direction of change, never on the precise level of the epistemic (c) end-point.
+Section 6.1.2 accordingly shows that the qualitative ordering of the barriers and
+the magnitude of the post-activation gains are insensitive to the central calibration
+28
+
+===== PAGE 31 =====
+Table 5: Sensitivity of pre-activation PFD estimates.
+Barrier
+Low compl. bound
+Central estimate
+High compl. bound
+Low PFD
+Central PFD
+High PFD
+B1
+0.20
+0.35
+0.50
+0.80
+0.65
+0.50
+B2
+0.25
+0.40
+0.55
+0.75
+0.60
+0.45
+B3
+0.40
+0.55
+0.70
+0.60
+0.45
+0.30
+B4
+0.10
+0.25
+0.40
+0.90
+0.75
+0.60
+Avg preventive PFD
+0.76
+0.61
+0.46
+value across the band.
+6.1.2. Sensitivity of PFD estimates to pre-activation assumptions
+Pre-activation compliance values are stress-tested in Table 5 for a ±0.15 range
+around the baseline estimate.
+The qualitative ordering of the barriers by pre-activation pfd (B4 > B1 > B2 >
+B3) is preserved across the three scenarios, supporting the dependency-graph in-
+terpretation of Section 7. Post-activation pfd reductions are insensitive to the pre-
+activation compliance assumption: post-activation compliance values are tagged
+(a) or (b) and drawn from the case-study record, not from parametric inference.
+6.1.3. Uncertainty quantification on post-activation PFDs
+Because each compliance proxy is a sample proportion of barrier-demand out-
+comes, the uncertainty around each post-activation pfd is bounded by the Wil-
+son score 95 % confidence interval for the complementary compliance propor-
+tion. Letting ˆp denote the observed compliance, n the number of recorded de-
+mands and z0.975 = 1.96, the Wilson interval [ ˆpL, ˆpU] is mapped to [pfdL, pfdU] =
+[1 −ˆpU, 1 −ˆpL]. Table 6 reports the post-activation point estimates with the re-
+sulting 95 % CIs using the per-barrier demand counts recorded in the CMMS over
+the twelve-month window: B1 audited samples (n = 240, 60/quarter); B2 sched-
+29
+
+===== PAGE 32 =====
+uled plans (n = 973, all post-Q2 planned orders); B3 Class-A SKU daily checks
+(n ≈10,950); B4 monitored failure events (n = 58). A nonparametric bootstrap
+with B = 10,000 resamples confirms the Wilson intervals to two decimal places.
+The B3 barrier is a zero-failure case (no Class-A stockout was recorded over
+the n ≈10,950 SKU-day observations), for which the frequentist point estimate
+pfd = 0 is statistically indefensible: a zero count over a finite sample does not
+imply zero probability. We therefore estimate pfdB3 in a Bayesian frame with a
+weakly-informative Jeffreys prior Beta(0.5, 0.5), giving a posterior Beta(0.5, 10,950.5)
+with posterior median pfdB3 = 2.1 × 10−5 and a 95 % credible interval [4.5 ×
+10−8, 2.3 × 10−4]. The implied risk-reduction factor is therefore large but finite:
+the credible-interval upper bound on pfd corresponds to rrfB3 > 4,300, and we re-
+port it conservatively as rrfB3 > 103 throughout. A more conservative Beta(1, 10)
+prior (reflecting a plausible prior stockout rate near 10 %) shifts the posterior me-
+dian only to 6.3 × 10−5 and leaves the > 103 statement intact, so the conclusion is
+insensitive to the prior within the weakly-informative range. This Bayesian treat-
+ment replaces the earlier “pfd = 0 →rrf = ∞” reading and removes the single
+most fragile numerical claim in the analysis.
+B4 has the widest interval by roughly tenfold relative to B2 (Figure 5). This is
+not surprising: monitored failure events post-Q4 are scarce by design (n = 58 ver-
+sus B2’s 973 scheduled plans), and the inspection routes that feed B4 were only
+fully in place during the final quarter. More data will narrow the band; the quali-
+tative ranking will not change. For B3 the Bayesian posterior interval introduced
+above replaces the degenerate frequentist point; for reference, the frequentist zero-
+failure bounds are of the same order (rule-of-three 3/n = 2.7×10−4; Wilson upper
+bound 3.5 × 10−4), but neither yields a usable point estimate, which is why the
+30
+
+===== PAGE 33 =====
+Table 6: Post-activation PFD point estimates with 95 % intervals. B1, B2 and B4 use Wilson score
+confidence intervals; B3 is a zero-failure case estimated with a Bayesian Jeffreys Beta(0.5, 0.5)
+prior (posterior median and 95 % credible interval).
+Barrier
+ˆp
+n
+ˆ
+pfd
+95 % interval on pfd
+B1 (L1) Procedures
+0.80
+240
+0.20
+[0.15, 0.25]
+B2 (L2) Planning
+0.92
+973
+0.08
+[0.06, 0.10]
+B3 (L3) Materials
+1.00
+10,950
+2.1 × 10−5♭
+[4.5 × 10−8, 2.3 × 10−4]
+B4 (L4) Proactive
+0.71
+58
+0.29
+[0.19, 0.42]
+♭Bayesian posterior median (Beta(0.5, 0.5) prior, 0 stockouts in n SKU-days); 95 % cred-
+ible interval shown. Implied rrfB3 > 103 (finite).
+SIL-1 ceiling (pfd = 0.10)
+B1 Procedures
+B2 Planning
+B3 Materials
+B4 Proactive
+0.20 [0.15, 0.25]
+0.08 [0.06, 0.10]
+2×10−5 (Bayes; CrI < 10−3)
+0.29 [0.19, 0.42]
+0.00
+0.10
+0.20
+0.30
+0.40
+0.50
+Post-activation pfd with Wilson 95 % confidence interval
+Figure 5: Forest plot of post-activation pfd point estimates and Wilson 95 % confidence intervals
+for the four preventive barriers. The dashed vertical line marks the IEC 61511-3 SIL-1 ceiling
+(pfd = 0.10). B2 and B3 fall strictly below the ceiling; B1 and B4 lie in the sub-SIL-1 band, with
+B4 the widest interval and the natural target for replication-study strengthening (Section 7).
+Bayesian posterior median is adopted. The B2 and B3 intervals fall strictly below
+the IEC 61511-3 [8] SIL-1 ceiling of 0.10; B1 and B4 lie entirely in the sub-SIL-
+1 band, with B4 the broadest interval and the natural target for replication-study
+strengthening (Section 7).
+31
+
+===== PAGE 34 =====
+Table 7: Availability evolution and per-phase increments.
+Phase
+Cumulative availability
+Increment (pp)
+Baseline (Q1 start)
+0.6213
+–
+After B1 activated (Q1 end)
+0.7987
++17.74
+After B2 activated (Q2 end)
+0.8807
++8.20
+After B3 activated (Q3 end)
+0.8807
+0.00∗
+After B4 activated (Q4 end)
+0.9340
++5.33
+Total
++31.27
+∗B3 does not produce a direct availability delta
+within the observation window; its function is
+to contain stockout-driven consequence risk on
+the C1 branch and to enable B4.
+Table 8: Tukey HSD post-hoc comparisons (α = 0.05).
+Comparison
+Effect
+Diff. (pp)
+95 % CI
+Adj. p
+Q2–Q1
+B1 activation
+17.74
+[10.38, 25.10]
+< 10−6
+Q3–Q2
+B2 activation
+8.20
+[0.84, 15.56]
+0.023
+Q4–Q3
+B4 activation
+5.33
+[−2.03, 12.69]
+0.233∗
+Q4–Q1
+Cumulative
+31.27
+[23.91, 38.63]
+< 10−10
+∗The Q4–Q3 pairwise increment falls below
+the Tukey HSD minimum significant difference
+(∼7.5 pp) implied by the realised MSwithin; the
+cumulative Q4–Q1 effect is, however, highly
+significant. See Section 7 for the interpretation.
+6.2. System-level outcomes: availability trajectory
+The plant-level availability trajectory is summarised in Table 7.
+Post-hoc
+Tukey HSD pairwise comparisons are reported in Table 8.
+The primary repeated-measures linear mixed-effects model of Eq. (6), fitted by
+32
+
+===== PAGE 35 =====
+REML with equipment as random intercept, yields a highly significant phase fixed
+effect: the likelihood-ratio test of τ against the intercept-only model gives χ2(3) =
+80.51, p < 10−16, with an intraclass correlation ICC = σ2
+b/(σ2
+b+σ2) = 0.156, indi-
+cating that about one-sixth of the residual variance is absorbed by equipment-level
+heterogeneity that the one-way ANOVA ignores.
+The secondary fixed-effects
+ANOVA gives a convergent estimate of comparable magnitude (F(3, 60) = 48.21,
+p < 10−15; partial η2 = 0.707), with residual diagnostics Shapiro–Wilk W = 0.963
+(p = 0.050, borderline normality), Breusch–Pagan BP = 2.00 (p = 0.572) and
+Durbin–Watson DW = 1.99; the borderline normality and the repeated-measures
+structure are precisely the reasons the mixed model is taken as primary. No a pri-
+ori power calculation is used to support the inference: with the effect estimated
+rather than assumed, a post-hoc power statement would be a deterministic re-
+expression of the observed p-value and carries no independent evidential weight;
+the relevant caution is instead that the realised sample (N = 64; n = 16 items
+× 4 phases) is modest and the estimates should be read with the reported inter-
+vals. The substantive conclusion—that sequential barrier activation is associated
+with a monotonically increasing availability trajectory, steepest at B1 activation
+and with a cumulative effect highly significant against baseline—is robust to the
+choice between the two specifications. The exception is the marginal Q4–Q3 (B4-
+activation) increment of 5.33 pp, which does not reach significance under the con-
+servative Tukey HSD adjustment (adj. p = 0.233; Table 8); whether this reflects a
+genuinely small B4 effect or merely the low power of the n = 58 monitored-event
+sample cannot be resolved here and is discussed in Section 7.
+33
+
+===== PAGE 36 =====
+6.3. Bayesian-network analysis: dependency quantification and diagnostic infer-
+ence
+This section is a demonstration of feasibility, not a deployed monitoring sys-
+tem. It shows what the Bow-Tie-to-BN conversion makes computable on the
+present data—static forward propagation, backward diagnostic inference, and a
+single-barrier retrospective Beta-Binomial update—and is explicit that a deployment-
+grade dynamic BN with continuous all-barrier updating from the live CMMS
+stream is not implemented here and remains future work (Section 8). The “dy-
+namic” element below is therefore a retrospective month-by-month update of
+pfdB4, presented as a working prototype rather than as an on-line capability.
+The static Bow-Tie of Section 3 is converted into a Bayesian network (BN) fol-
+lowing the mapping of [11]. Each preventive barrier becomes a binary node (states
+ok, fail); the conditional dependence of B2–B4 on B1 (Section 4) is encoded as
+directed edges from B1 to the three downstream barriers; the top event is a de-
+terministic OR-gate over the four barrier states; the three mitigative barriers are
+conditional on the top event. The directed acyclic graph is shown in Figure 6. Con-
+ditional probability tables are populated from the per-barrier pfd point estimates of
+Table 4 and the dependency-augmented conditionals pfdi|B1 fail = pfdi +γ (1−pfdi),
+with γ playing the same role as the β of Eq. (3). The linear form is not arbi-
+trary: rearranged as pfdi|B1 fail = (1 −γ) pfdi + γ · 1, it is a two-component mixture
+(a “leaky-OR” conditional) in which, given B1 failure, the downstream barrier in-
+herits a certain failure with probability γ and otherwise operates at its independent
+baseline pfdi. The parameter γ is thus the probability that procedural-discipline
+failure propagates deterministically to the downstream layer, which is exactly the
+common-cause share that β encodes in the LOPA correction; the two are kept
+34
+
+===== PAGE 37 =====
+T1
+T2
+T3
+T4
+B1
+B2
+B3
+B4
+TE
+M1
+M2
+M3
+Figure 6: Bayesian network conversion of the Bow-Tie. Solid arrows show the static Bow-Tie
+structure (threats, barriers, top event, mitigative barriers). Dashed red arrows encode the condi-
+tional dependence of B2–B4 on B1: when B1 fails, the downstream barriers operate at an elevated
+pfd given by pfdi|B1 fail = pfdi + γ (1 −pfdi) for dependency factor γ.
+numerically equal for consistency. We adopt this additive mixture rather than a
+multiplicative (pfd1−γ
+i
+) or logit-scale coupling because it preserves the LOPA se-
+mantics of a partial-credit share and keeps pfdi|B1 fail ∈[pfdi, 1] by construction.
+The choice is consequential only for the magnitude of the joint-failure probabil-
+ity, not for the diagnostic ordering: Figure 7 shows the posterior barrier ranking
+is invariant across the whole γ ∈[0, 0.20] grid, and a multiplicative alternative
+was verified to leave that ranking unchanged. A data-driven selection among
+functional forms is part of the dynamic-BN extension reserved for future work
+(Section 8).
+The BN delivers two analyses that the static Bow-Tie cannot. The first is
+forward propagation: the marginal probability of the top event for any chosen
+γ. The second is backward inference: the posterior probability that a specific
+barrier was the failing layer, conditional on TE having occurred. Both quantities
+35
+
+===== PAGE 38 =====
+Table 9: Bayesian-network forward and backward inference across the dependency factor γ.
+P(TELOPA) denotes the LOPA-equivalent probability of all four barriers failing simultaneously;
+P(Bi | TE = fail) is the posterior diagnostic.
+γ
+P(TE)
+P(TELOPA)
+P(B1 | TE)
+P(B2 | TE)
+P(B3 | TE)
+P(B4 | TE)
+0.00
+0.483
+4.6 × 10−5
+0.414
+0.166
+0.021
+0.601
+0.05
+0.483
+4.9 × 10−4
+0.414
+0.185
+0.041
+0.616
+0.10
+0.483
+1.4 × 10−3
+0.414
+0.204
+0.062
+0.630
+0.15
+0.483
+2.7 × 10−3
+0.414
+0.223
+0.082
+0.645
+0.20
+0.483
+4.7 × 10−3
+0.414
+0.242
+0.103
+0.660
+are reported in Table 9 under five settings of γ, computed by direct enumeration
+of the 16-state joint distribution.
+Reading the table three ways exposes the structure of the BN. The OR-gate
+marginal of TE is, perhaps surprisingly, invariant under γ — but only at first
+glance. Under the convention that any single barrier failure produces TE, depen-
+dence between barriers leaves the union probability unchanged; it only changes
+which subset of barriers contributes when TE happens. By contrast, P(TELOPA)
+— the joint probability that all four barriers fail simultaneously — climbs by two
+orders of magnitude across the γ grid, which is what the CCPS partial-credit cor-
+rection is meant to capture quantitatively. At the base case γ = 0.10 the backward
+inference puts B4 at posterior 0.63 and B1 at posterior 0.41, naming the two bar-
+riers most likely to have failed when TE occurred — a quantitative warrant for
+the dependency-ordered activation sequence, with the conditional probability of
+B1- or B4-failure exceeding that of B2 or B3 by a factor of two to three. Figure 7
+confirms that this diagnostic ranking is invariant across the full γ grid.
+A second extension that the BN makes possible—demonstrated retrospec-
+36
+
+===== PAGE 39 =====
+base case
+0.00
+0.05
+0.10
+0.15
+0.20
+Dependency factor γ
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+Posterior P(Bi | TE = fail)
+B4 Proactive
+B1 Procedures
+B2 Planning
+B3 Materials
+Ranking B4 > B1 > B2 > B3 invariant across γ ∈[0, 0.20]
+Figure 7: Posterior probability of barrier failure conditional on the top event, P(Bi | TE = fail),
+across the dependency-factor grid γ ∈{0, 0.05, 0.10, 0.15, 0.20} (data from Table 9). The diagnos-
+tic ranking is invariant across the realistic range of γ, with B4 and B1 consistently the dominant
+failing layers and the conditional probability of B1- or B4-failure exceeding that of B2 or B3 by a
+factor of two to three at the base case (γ = 0.10, dashed vertical line).
+tively here as a prototype for on-line use—is sequential Bayesian updating. Each
+barrier node carries a Beta-Binomial conjugate prior; as monthly compliance ob-
+servations accrue, the posterior contracts. Applied to B4 across the twelve months
+post-Q4 — with the n = 58 early-detection events split into monthly buckets —
+the posterior median moves from 0.43 in month 1 (with a wide 95 % credible in-
+terval [0.12, 0.78]) to 0.30 in month 12 (95 % CI [0.19, 0.42]). The convergence
+reproduces the static Wilson interval of Table 6 and gives a working prototype for
+37
+
+===== PAGE 40 =====
+the continuous CMMS-driven update reserved as future work in Section 8.
+6.4. Economic outcomes
+Programme-level ROI and payback are computed from investment (R$ 4.4125
+million including an R$ 4.0 million strategic-spare allocation under B3) and gross
+annual benefit (R$ 34.513 million). Point-estimate results: ROI = 682 %; payback
+= 47 days. The deterministic combined adverse sensitivity scenario (gains −20 %
+/ costs +30 %) returns ROI = 381 % and payback = 76 days, still above the 200–
+500 % international band for fully built-out WCM programmes [21, 6, 16] and
+well above the 150–300 % Brazilian-sector average [2]. A line-item breakdown
+of the investment and benefit figures is provided in the supplementary materials
+(see Data availability).
+A Monte-Carlo propagation of input uncertainty is conducted with B = 10,000
+replicates to convert these point estimates into a distribution. Investment is mod-
+elled as a triangular distribution with mode R$ 4.4125 M and bounds [R$ 4.0 M,
+R$ 5.7 M], reflecting the +30 % upper-bound cost contingency adopted in the de-
+terministic adverse case and a tighter downside informed by the realised sup-
+plier contracts. Annual benefit is modelled as a triangular distribution with mode
+R$ 34.513 M and bounds [R$ 27.6 M, R$ 38.0 M], reflecting the −20 % adverse-
+scenario floor and a +10 % upside cap. Under these assumptions the simulated dis-
+tribution returns a median ROI of 614 % with an interquartile range [564 %, 665 %]
+and a 5th–95th percentile interval [497 %, 731 %]; the simulated payback distri-
+bution has a median of 51 days with an interquartile range [48 d, 55 d] and a
+5th–95th percentile interval [44 d, 61 d]. The fraction of replicates returning ROI
+below the 200 % lower edge of the WCM benchmark band is essentially zero,
+so the conclusion that the programme is financially advantageous is robust to the
+38
+
+===== PAGE 41 =====
+input-uncertainty range modelled here. The full distributions and the R script im-
+plementing the propagation are released alongside the aggregated dataset.
+7. Discussion
+7.1. Dependency structure of the preventive-barrier set
+The empirical pfd trajectory in Table 4 and the availability trajectory in Table 7
+are consistent with a dependency-ordered interpretation of the preventive barriers.
+Pre-activation pfds cluster between 0.45 (B3) and 0.75 (B4), with B1 and B2 in
+the 0.60–0.65 range. Post-activation pfds span a wider band than the pre-activation
+range: B3 falls to 0.00 (stockouts fully eliminated on Class-A SKUs), B2 to 0.08
+(observed schedule-compliance), B1 to 0.20 (target adherence ≥0.80) and B4 to
+0.29 (observed early-detection rate 0.71).
+The data tell two stories at once. The availability gains drop step by step in the
+order the barriers were activated: +17.74 pp from B1, +8.20 pp from B2, nothing
+from B3 within this observation window, and +5.33 pp from B4. This is exactly
+the shape the dependency-ordered graph predicts. The per-barrier pfd reductions,
+by contrast, cluster narrowly (0.45 for B1, 0.52 for B2, 0.45 for B3, 0.46 for B4),
+so the dependency story is not visible in those shifts. What carries the signal is
+the directional compatibility between the availability increments and the fault-tree
+branches: B1 attacks the OR branch of T1 that dominates task variability, and that
+branch translates directly into availability through rework elimination.
+The final increment requires an explicit caveat. The +5.33 pp attributed to
+B4 activation does not reach statistical significance under the conservative Tukey
+HSD adjustment (adj. p = 0.233; Table 8), so it cannot be claimed as a detectable
+effect on the present data. Two readings are compatible with the evidence and
+39
+
+===== PAGE 42 =====
+cannot be separated here: a genuinely small marginal contribution of proactive
+maintenance once procedures, planning and materials are already in place (con-
+sistent with the diminishing-returns prediction of the dependency-ordered set), or
+a real effect that the design is underpowered to detect, the B4 estimate resting
+on only n = 58 monitored events confined to the final quarter. The wide B4 pfd
+interval (Figure 5) is consistent with the second reading. Disentangling the two
+is a specific objective for the multi-site replication of Section 7.4; the cumulative
+B1–B4 effect remains highly significant regardless.
+7.2. Comparison with safety-critical Bow-Tie applications
+Two properties of the maintenance-programme Bow-Tie developed here are
+worth contrasting with safety-critical applications. First, all four preventive bar-
+riers and all three mitigative barriers are of the operational/procedural class [19];
+there are no engineered barriers. This is typical of maintenance-programme man-
+agement and is also its distinctive feature: the pfds observed (0.00–0.29) span
+SIL-0 to the upper edge of SIL-1 banding in IEC 61511-3 [8] for procedural IPLs,
+with the best-performing barrier (B3) at pfd = 0.00 and the weakest (B4) at pfd =
+0.29 (sub-SIL-1), which indicates substantial room for strengthening in replication
+studies. Second, the initiating-event frequency for maintenance-programme fail-
+ure is high (≈0.4 year−1), reflecting that premature-adoption is a frequent organi-
+sational choice rather than a rare event. The required rrf is consequently modest
+(≈4.0), and the four-barrier preventive set overperforms substantially once acti-
+vated. The aggregate rrf depends sensitively on the dependency factor, and three
+readings bracket the realistic range (all conservatively capping B3 at pfd = 0.01,
+equivalent to one stockout allowed per year). At one extreme, the textbook inde-
+pendence reading (β = 0, Eq. 1 only) gives rrf = 1/(0.20 × 0.08 × 0.01 × 0.29) ≈
+40
+
+===== PAGE 43 =====
+21,280, four orders of magnitude above the threshold, but the underlying assump-
+tion is plainly violated by the dependency graph. In the base case β = 0.10 (Eq. 3),
+pfdeff = 0.10 × 0.20 + 0.90 × 4.7 × 10−5 ≈0.0200, so rrf ≈49.9, still twelve-
+fold above the target and absorbing most of its weight into the contribution of
+procedural-discipline failure (B1). A conservative reading at β = 0.20 keeps
+the effective pfd at 0.040 and the rrf at 25.0, six-fold above. Even the conser-
+vative partial-credit reading places the four-barrier preventive set well above the
+tolerable-risk target, and the early-activation reading is similarly robust. If only
+B1 and B2 are active and β = 0.10 applies, the aggregate rrf is approximately
+50/(1 + credit for inactive layers), which under no credit for B3 and B4 collapses
+to the strict B1×B2 product 1/(0.20 × 0.08) = 62.5, sixteen-fold above threshold.
+These features suggest that the maintenance-programme Bow-Tie is best un-
+derstood as a defence-in-depth architecture against a frequent-but-recoverable or-
+ganisational failure mode, analogous to how process-safety layered protection is
+designed against frequent-but-recoverable operational upsets [4].
+7.3. Implications for quantitative Bow-Tie practice
+Three implications follow. Proxy-to-pfd transposition is viable but requires
+explicit independence screening, with the compliance measurement instrumented
+on a function independent of barrier execution. lopa allocation exposes redun-
+dancy and is useful in this domain less for SIL allocation and more for identifying
+which barriers carry most of the risk-reduction burden at each stage of activa-
+tion. Dynamic extensions come naturally: the pfds reported are cross-sectional
+snapshots at end-of-quarter, and the Bayesian-network conversion [10, 11] would
+allow continuous updating as compliance data accumulate.
+41
+
+===== PAGE 44 =====
+7.4. External validity and cross-plant benchmarks
+Single-case designs do not support statistical generalisation [22], but the an-
+alytical generalisability of the present findings can be assessed against three in-
+dependent benchmarks. First, the pre-intervention availability (A0 = 0.6213) is
+within the 0.60–0.70 band reported for Brazilian discrete-manufacturing plants
+below the world-class threshold by [3], confirming that the case organisation is
+not anomalous within its sector. Second, the post-intervention availability (A =
+0.9340) clears the 0.85 threshold codified by [21] and aligns with the 0.92–0.95
+band achieved by mature Swedish discrete-manufacturing operations documented
+in [18] for plants whose maintenance programme has consolidated the founda-
+tional pillars. Third, the accumulated ROI (682 %) and payback (47 days) lie
+within the 200–500 % / 60–120-day band reported for fully built-out WCM pro-
+grammes by [21, 6, 16] on the upper side, and well above the 150–300 % / 90–180-
+day Brazilian-sector average from [2], suggesting that the case implementation is
+more efficient than the sector mean but not implausibly so given the high base-
+line gap that the four barriers had to close. For the multi-site work reserved as
+future research, three configurations would be most informative. Plants with low
+baseline availability (A0 in the 0.60–0.75 band) would test whether the per-phase
+increment ordering survives at the bottom of the sector distribution. Plants where
+materials management (B3) is already mature pre-intervention would isolate the
+B1→B2→B4 sub-sequence. And plants that already operate engineered safety-
+instrumented systems alongside the operational barriers analysed here would al-
+low the dependency factor β to be re-estimated against partly-independent IPL
+classes.
+42
+
+===== PAGE 45 =====
+7.5. Managerial implications
+For plant and corporate maintenance managers, the quantitative Bow-Tie pro-
+duces four usable outputs: (i) a barrier map identifying which causal threats are
+unmitigated; (ii) a per-barrier pfd estimate that quantifies barrier reliability; (iii) a
+lopa screen comparing mitigated-event frequency to a tolerable-risk target; (iv) a
+dependency-ordered activation sequence (B1 →B2 →B3 →B4). The readiness
+criteria for transitioning from the foundational preventive-barrier set to advanced
+reliability-engineering capital expenditure are now re-expressible in quantitative
+terms:
+• availability ≥0.85 sustained for six months;
+• per-barrier pfd ≤0.20 on B1–B4;
+• aggregate rrf ≥4.0;
+• cmms data-quality completeness ≥95 %;
+• approved business case with projected ROI > 2.0.
+An implementation protocol for practitioners.. A maintenance organisation can
+operationalise the model in five steps without specialised software. (1) Barrier
+inventory and threat mapping: enumerate the operational layers of protection al-
+ready in place and the causal threats each is meant to intercept, producing the
+barrier map of output (i). (2) Instrument a compliance proxy per barrier on a
+function independent of barrier execution (Section 4): procedural-adherence au-
+dits for B1, schedule-compliance for B2, critical-SKU stockout rate for B3, early-
+detection rate for B4 — each recorded as a sample proportion of barrier demands
+so that a Wilson interval can be attached. (3) Convert to pfd via Eq. 2 and rank
+43
+
+===== PAGE 46 =====
+the barriers; the upstream barrier in the dependency order (here procedural dis-
+cipline, B1) is the first investment target regardless of which barrier shows the
+worst raw pfd. (4) Screen with relative lopa (Section 4.3): express the aggregate
+rrf as a multiple of the prevailing sector-baseline failure rate rather than against
+an absolute safety target, and read it as the order-of-magnitude headroom the bar-
+rier set provides. (5) Gate advanced capital expenditure on the readiness criteria
+above: condition-based or predictive technologies are deferred until the founda-
+tional set clears them, which protects against the marginal-ROI failure mode (C2)
+of premature adoption.
+Minimum data requirements.. The proxy-to-pfd transposition is only as trustwor-
+thy as the demand counts behind each compliance proportion.
+Two practical
+thresholds follow from the width of the Wilson interval. A barrier whose recorded
+demand count is below roughly fifty over the observation window (as for B4
+here, n = 58) yields a pfd interval too wide to carry a capital decision on its
+own, and should be flagged for longer observation rather than acted upon; barri-
+ers with hundreds to thousands of demands (B1, B2, B3) support decision-grade
+intervals. A cmms-completeness floor of 95 % on the fields feeding the proxies
+— work-order status, scheduled-versus-executed dates, stockout flags, condition-
+monitoring alerts — is therefore a precondition for the analysis, not a later refine-
+ment.
+Independence-violation warning signs.. The transposition assumes the compli-
+ance instrument is not itself a by-product of barrier execution. Three field signals
+indicate the assumption is breaking down and the pfds should be read as coupled
+rather than independent: (i) audit scores that move in lockstep across barriers
+from period to period, pointing to a common procedural-discipline driver rather
+44
+
+===== PAGE 47 =====
+than four separate reliabilities — the common-cause coupling that the β-factor
+of Eq. 3 is meant to absorb; (ii) compliance recorded by the same team that ex-
+ecutes the barrier, which inflates the proxy and calls for an independent audit
+function; and (iii) zero-failure counts on small samples (as for B3), which require
+the Bayesian treatment of Section 6.1.3 rather than a pfd of zero. Where these
+signals are present, the dependency-corrected aggregate rrf (β ≥0.10) should be
+reported in preference to the independence reading.
+8. Conclusion, limitations and future research
+8.1. Summary of contribution
+This paper has developed and empirically validated a quantitative Bow-Tie
+barrier model of maintenance-programme failure, with per-barrier pfd estimates,
+a simplified fault-tree upstream decomposition of threats, an event-tree conse-
+quence analysis, and a lopa allocation screening the barrier configuration against
+a tolerable-risk target. Instantiation through a twelve-month longitudinal case
+study at a Brazilian discrete-manufacturing plant is associated with a fall in aver-
+age preventive-barrier pfd from an estimated 0.61 to an observed 0.14, a rise in
+equipment availability from 0.6213 to 0.9340 (repeated-measures mixed-effects
+χ2(3) = 80.51, p < 10−15; convergent fixed-effects F(3, 60) = 48.21), and an
+accumulated ROI of 682 % with 47-day payback. The upstream position of pro-
+cedural discipline (B1) in the dependency-ordered graph and the strict decreas-
+ing profile of per-phase availability increments provide empirical support for the
+diminishing-returns prediction of a dependency-ordered preventive-barrier set.
+45
+
+===== PAGE 48 =====
+8.2. Limitations
+Six limitations qualify the findings. (1) Single-case design precludes statisti-
+cal generalisation across plants and sectors. (2) The proxy-to-pfd transposition is
+semi-quantitative; a fully probabilistic estimation requires independent observa-
+tion of barrier demand frequency and barrier state at compatible temporal reso-
+lution. (3) Independence screening is partial; residual common-cause factors (or-
+ganisational culture, CMMS data quality) are mitigated but not fully eliminated,
+and the IPL-independence assumption underlying Eq. (1) is partially relaxed in
+Section 4 (see the partial-product treatment). (4) Static cross-sectional pfd es-
+timates are end-of-quarter snapshots; a dynamic Bow-Tie [10] with continuous
+updating would capture barrier degradation and recovery between measurement
+points. (5) The author participated in the implementation as well as the evalua-
+tion, which is both a Hawthorne-type behavioural confound [12] and a conflict of
+interest at the level of study design: an implementer-evaluator has an incentive
+to observe success, and the disclaimer of competing interests does not neutralise
+this methodologically. We do not claim the concern is resolved. Three features
+of the design partially mitigate it without eliminating it. First, the four quarterly
+activations function as the segmentation points of an interrupted time-series, each
+predicting a barrier-specific inflection (B1 the rework branch of T1; B2 schedule
+compliance; B4 early detection); the non-uniform profile of per-phase increments
+(+17.74, +8.20, 0, +5.33 pp) is more consistent with these distinct mechanisms
+than with a uniform attentional uplift, which would tend to raise all phases to-
+gether. Second, triangulation across CMMS records, semi-structured interviews
+and direct observation reduces the chance that any single channel reactively re-
+ports target compliance. Third, the aggregated dataset is released for independent
+46
+
+===== PAGE 49 =====
+re-analysis. We deliberately do not invoke a specific “Hawthorne fade horizon”
+as evidence: the original literature [12] does not establish a fixed duration for ob-
+server effects in industrial settings, and asserting one would overstate the case.
+The residual confound—most acutely, selective attention to the audited equip-
+ment subset and the implementer-evaluator incentive—remains a genuine threat
+to internal validity that only an independent-evaluator, multi-site replication can
+remove. (6) Line-level effects are pooled in the primary analysis: the three pro-
+duction lines share equipment vintage and maintenance governance, and the in-
+tervention is applied to all lines simultaneously, so a line-by-phase interaction is
+not separately identifiable in the present design; a multi-plant replication enabling
+random line and plant intercepts is reserved for future work.
+8.3. Future research
+The most immediate extension is to operationalise the Bayesian-network con-
+version of Section 6.3 as an on-line monitoring system that consumes the monthly
+CMMS compliance stream and updates the joint posterior P(B1, . . . , B4) in real
+time, in the spirit of the dynamic Bow-Tie framework of [10, 11]. The Beta-
+Binomial update on B4 is demonstrated here, but a deployment-grade implemen-
+tation requires CMMS instrumentation and a governance layer that the present
+case study did not put in place.
+Beyond a single site, the natural next step is multi-site probabilistic validation
+with Monte-Carlo uncertainty propagation over pfd estimates and ROI figures,
+across plants drawn from distinct sectors and maturity bands. The three replication
+configurations identified in Section 7.4 provide an analytical scaffold for such a
+programme.
+In the longer run, integration with maintenance-maturity procedures [14, 15,
+47
+
+===== PAGE 50 =====
+20] would yield a combined maturity-plus-barrier-risk instrument that mainte-
+nance managers can deploy prospectively rather than retrospectively. A more ex-
+ploratory direction is the application of the SHIPP methodology [17] to maintenance-
+programme dynamics, treating the programme as a predictive accident-causation
+system in which barrier degradation precedes observable availability loss by a
+predictable lag.
+Appendix A. Per-barrier PFD derivation
+This appendix specifies, for each preventive and mitigative barrier, the compli-
+ance proxy, the demand denominator n, the observed compliance ˆp, the resulting
+point estimate pfd = 1 −ˆp, and the data source. The mapping from compli-
+ance proxy to pfd follows Eq. (2) and is the operational/procedural-IPL convention
+adopted in process safety [4].
+Preventive barriers (post-activation)
+B1 Procedures. The internal-audit function samples task executions on a
+stratified-random schedule across the 45 SOPs and the 70 trained technicians.
+Across the twelve-month period the audit log records n = 240 procedural-adherence
+samples, of which 192 conformed to the relevant SOP, giving a compliance rate
+ˆpB1 = 0.80 and a corresponding pfdB1 = 0.20 with a Wilson 95 % CI of [0.15, 0.25]
+(Table 6). The estimate carries tag (b): the audit target was met within the routine,
+but no independent post-intervention measurement is available.
+B2 Planning. What is measured here is the proportion of scheduled mainte-
+nance plans that close on time within the planning window. After Q2 activation
+the schedule absorbed n = 973 plans (the planned subset of the 1,247 in-window
+service orders), and 895 closed on time, giving ˆpB2 = 0.92 and pfdB2 = 0.08 with
+48
+
+===== PAGE 51 =====
+a Wilson 95 % CI of [0.06, 0.10]. The estimate is tagged (a) and reads directly off
+the CMMS record.
+B3 Materials. Across the 365 days post-Q3, the daily inventory check on
+the 30 Class-A SKUs returned a non-stockout state every time, so the observed
+compliance is ˆpB3 = 1.00 over the ≈10,950 SKU-day observations with zero
+recorded failures. The frequentist point estimate pfd = 0 is not adopted because
+a zero count over a finite sample does not imply zero probability. Instead, pfdB3
+is estimated in a Bayesian frame with a Jeffreys Beta(0.5, 0.5) prior, yielding a
+posterior Beta(0.5, 10,950.5), posterior median 2.1 × 10−5 and 95 % credible in-
+terval [4.5 × 10−8, 2.3 × 10−4] (Section 6.1.3). For reference, the frequentist zero-
+failure bounds are the rule-of-three 3/n = 2.7 × 10−4 and the Wilson upper bound
+3.5 × 10−4, of the same order as the Bayesian credible-interval upper limit. The
+implied rrfB3 is large but finite (> 103). The compliance observation is tagged
+(a), directly observed.
+B4 Proactive. B4’s denominator is the smallest of the four: n = 58 mon-
+itored failure events across the 12 condition-monitoring inspection routes dur-
+ing the post-Q4 window. Of these, 41 triggered an early-detection work order at
+least one shift before the failure mode escalated to unplanned downtime, giving
+ˆpB4 = 0.71 and pfdB4 = 0.29 with a correspondingly wide Wilson 95 % CI of
+[0.19, 0.42]. The estimate is tagged (a), but the small sample size makes B4 the
+natural target for replication-study strengthening.
+Mitigative barriers (post-activation)
+M1 Implementation protocol (gate-pass rate). Compliance proxy: propor-
+tion of quarterly implementation gates passed within the planned cadence. De-
+mand denominator: n = 4 gates. Observed compliance: ˆpM1 = 1.00 (4/4, directly
+49
+
+===== PAGE 52 =====
+observed under tag (a)). Resulting PFD: pfdM1 = 0.00. The small denominator
+does not support an informative interval; this estimate is reported as a screening-
+level value.
+M2 Metrics dashboard (alert-to-action rate). Compliance proxy: propor-
+tion of dashboard alerts that triggered a documented corrective action within the
+agreed service-level.
+Demand denominator: n ≈50 alerts in-window.
+Ob-
+served compliance: ˆpM2 = 0.92 (directly observed under tag (a)). Resulting PFD:
+pfdM2 = 0.08.
+M3 5×10 maturity matrix (maturity-balance rate).
+Compliance proxy:
+proportion of the ten maturity dimensions reaching the target band by end of in-
+tervention. Demand denominator: n = 10 dimensions. Observed compliance:
+ˆpM3 = 0.80 (calibrated benchmark, tag (c)). Resulting PFD: pfdM3 = 0.20. The
+small denominator is acknowledged; the value is robust to the central calibration
+under the sensitivity analysis of Section 6.1.2.
+Aggregate dependency-corrected risk-reduction factor
+Combining the four preventive barriers under the CCPS partial-credit depen-
+dency correction [4] of Eq. (3) with pfdB1 = 0.20, pfdB2 = 0.08, pfdB3 = 0.01
+(conservative cap), pfdB4 = 0.29:
+β = 0.05 :
+pfdeff = 0.0100, rrfeff ≈100, rrfeff/rrfreq ≈25.0
+β = 0.10 :
+pfdeff = 0.0200, rrfeff ≈50,
+rrfeff/rrfreq ≈12.5
+β = 0.20 :
+pfdeff = 0.0400, rrfeff ≈25,
+rrfeff/rrfreq ≈6.3
+All three readings exceed the required rrf of 4.0 by margins between six- and
+twenty-five-fold.
+50
+
+===== PAGE 53 =====
+CRediT authorship contribution statement
+Cleber Mange Esteves: Conceptualization, Methodology, Formal analysis,
+Investigation, Data curation, Writing – original draft, Writing – review & editing,
+Visualization, Project administration.
+Declaration of competing interest
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work reported in
+this paper.
+Funding
+This research did not receive any specific grant from funding agencies in the
+public, commercial, or not-for-profit sectors.
+Data availability
+The aggregated dataset supporting the findings (the quarterly availability se-
+ries, per-barrier compliance inputs to the pfd computation, Tukey HSD compar-
+isons, per-line ROI inputs, and aggregated service-order counts) is openly avail-
+able in ⟨Mendeley Data / Zenodo / OSF ⟩at DOI ⟨10.xxxx/xxxxxx⟩(release tag
+⟨v1.0⟩). Code for the bootstrap and mixed-effects analyses (R 4.1.2) is archived
+alongside the data. Equipment-level CMMS records and individual interview tran-
+scripts are withheld under the case-organisation anonymity agreement and are
+available from the corresponding author upon reasonable request, subject to a
+non-disclosure agreement.
+51
+
+===== PAGE 54 =====
+Declaration of generative AI and AI-assisted technologies in the manuscript
+preparation process
+During the preparation of this work the author used generative AI tools (Claude,
+Anthropic) limited to English-language editing and verification of LaTeX/typographic
+consistency. All research design, data collection, statistical analysis, methodolog-
+ical choices, interpretation, and argumentative structure are the author’s own. The
+author reviewed and edited any AI-suggested wording and takes full responsibility
+for the content of the publication.
+References
+[1] Abimbola M, Khan FI, Khakzad N, Butt S. Safety and risk analysis of
+managed pressure drilling operation using Bayesian network. Safety Science
+2015;76:133–44. https://doi.org/10.1016/j.ssci.2015.01.010
+[2] ABRAMAN. Documento Nacional de Manutenção. Technical Report. Rio
+de Janeiro: Associação Brasileira de Manutenção e Gestão de Ativos; 2019.
+[3] ABRAMAN. Documento Nacional de Manutenção. Technical Report. Rio
+de Janeiro: Associação Brasileira de Manutenção e Gestão de Ativos; 2024.
+[4] Center for Chemical Process Safety (CCPS). Bow Ties in Risk Management:
+A Concept Book for Process Safety. Hoboken (NJ): Wiley/AIChE; 2018.
+[5] Chemweno P, Pintelon L, Van Horenbeek A, Muchiri PN. Development of a
+risk assessment selection methodology for asset maintenance decision mak-
+ing: an analytic network process (ANP) approach. International Journal of
+52
+
+===== PAGE 55 =====
+Production Economics 2015;170:663–76. https://doi.org/10.1016/j.
+ijpe.2015.03.017
+[6] Gulati R. Maintenance and Reliability Best Practices. 3rd ed. New York:
+Industrial Press; 2020.
+[7] International Electrotechnical Commission. IEC 61511-1:2016 Functional
+safety — Safety instrumented systems for the process industry sector — Part
+1: Framework, definitions, system, hardware and application programming
+requirements. Geneva: IEC; 2016.
+[8] International Electrotechnical Commission. IEC 61511-3:2016 Functional
+safety — Safety instrumented systems for the process industry sector — Part
+3: Guidance for the determination of the required safety integrity levels.
+Geneva: IEC; 2016.
+[9] International Organization for Standardization. Petroleum and natural gas
+industries — Offshore production installations — Major accident hazard
+management during the design of new installations. International Standard
+ISO 17776:2016. Geneva: ISO; 2016.
+[10] Khakzad N, Khan F, Amyotte P. Dynamic risk analysis using bow-tie ap-
+proach. Reliability Engineering and System Safety 2012;104:36–44. https:
+//doi.org/10.1016/j.ress.2012.04.003
+[11] Khakzad N, Khan F, Amyotte P. Dynamic safety analysis of process systems
+by mapping bow-tie into Bayesian network. Process Safety and Environmen-
+tal Protection 2013;91(1–2):46–53. https://doi.org/10.1016/j.psep.
+2012.01.005
+53
+
+===== PAGE 56 =====
+[12] Landsberger HA. Hawthorne Revisited: Management and the Worker, Its
+Critics, and Developments in Human Relations in Industry. Ithaca (NY):
+Cornell University; 1958.
+[13] Landucci G, Argenti F, Cozzani V, Reniers G. Safety barriers in the chemi-
+cal process industries: a state-of-the-art review on their classification, assess-
+ment, and management. Journal of Loss Prevention in the Process Industries
+2021;73:104611. https://doi.org/10.1016/j.jlp.2021.104611
+[14] Macchi M, Fumagalli L. A maintenance maturity assessment method for
+the manufacturing industry. Journal of Quality in Maintenance Engineering
+2013;19(3):295–315. https://doi.org/10.1108/JQME-05-2013-0027
+[15] Oliveira M, Lopes I, Rodrigues A. Development of a maturity model for
+maintenance management. Production Planning & Control 2019;30(7):564–
+78. https://doi.org/10.1080/09537287.2018.1542175
+[16] Palmer D. Maintenance Planning and Scheduling Handbook. 3rd ed. New
+York: McGraw-Hill; 2012.
+[17] Rathnayaka S, Khan FI, Amyotte P. SHIPP methodology: predictive acci-
+dent modeling approach. Part I: methodology and model description. Pro-
+cess Safety and Environmental Protection 2011;89(3):151–64. https://
+doi.org/10.1016/j.psep.2011.01.002
+[18] Salonen A, Gopalakrishnan M. Practices of preventive maintenance plan-
+ning in discrete manufacturing industry. Journal of Quality in Main-
+tenance Engineering 2021;27(2):331–50. https://doi.org/10.1108/
+JQME-04-2019-0041
+54
+
+===== PAGE 57 =====
+[19] Sklet S. Safety barriers: definition, classification, and performance. Journal
+of Loss Prevention in the Process Industries 2006;19(5):494–506. https:
+//doi.org/10.1016/j.jlp.2005.12.004
+[20] Tortora AMR, Di Pasquale V, Luisi G, Ferretti M, Iannone R. An as-
+sessment procedure to measure and improve the maintenance manage-
+ment information practices maturity:
+a case study. Journal of Quality
+in Maintenance Engineering 2025;31(5):43–67. https://doi.org/10.
+1108/JQME-02-2024-0018
+[21] Wireman T. Benchmarking Best Practices in Maintenance Management. 2nd
+ed. New York: Industrial Press; 2003.
+[22] Yin RK. Case Study Research and Applications: Design and Methods. 6th
+ed. Los Angeles: SAGE Publications; 2018.
+55
